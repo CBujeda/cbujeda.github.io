@@ -10,7 +10,9 @@ cmake --build "$PROJECT_DIR/.build" --parallel
 "$PROJECT_DIR/.build/wikib" \
     --config "$PROJECT_DIR/wikib.conf" \
     --views "$PROJECT_DIR/views" \
-    --output "$PROJECT_DIR/_site" \
+    --output "$PROJECT_DIR/docs" \
     --templates "$PROJECT_DIR/templates" \
     --assets "$PROJECT_DIR/assets" \
     --clean
+
+touch "$PROJECT_DIR/docs/.nojekyll"

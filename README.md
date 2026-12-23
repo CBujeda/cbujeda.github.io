@@ -9,7 +9,7 @@ Este repositorio contiene el contenido y la configuración del sitio en la raíz
 - `assets/`: CSS, JavaScript e imágenes del sitio.
 - `wikib.conf`: configuración de WikiB.
 - `wikib/`: código fuente de WikiB (submódulo).
-- `_site/`: sitio generado.
+- `docs/`: sitio generado para GitHub Pages.
 
 ## Compilar
 
@@ -17,4 +17,4 @@ Este repositorio contiene el contenido y la configuración del sitio en la raíz
 ./build.sh
 ```
 
-GitHub Actions ejecuta el mismo script y publica `_site/` en GitHub Pages al subir cambios a `main`.
+El sitio se compila localmente en `docs/` (con `.nojekyll`) y se publica en GitHub Pages desde la rama `main` y la carpeta `/docs`.
