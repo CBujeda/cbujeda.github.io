@@ -1,0 +1,177 @@
+% !TEX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\ifdefined\HCode
+  \usepackage{fontspec}
+\else
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \setmainfont{Noto Sans}
+  \setmainjfont{Noto Sans CJK JP}
+  \usepackage[a4paper,margin=2.5cm]{geometry}
+\fi
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Módulo 0 — Lección 1\\El sistema de escritura, sonidos y ritmo}
+\author{Curso de Japonés (JLPT N5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+Antes de memorizar tablas de caracteres, conviene entender \textbf{cómo suena y cómo se escribe} el japonés. Para hispanohablantes hay una gran ventaja: el sistema vocálico japonés es muy similar al español y la pronunciación es regular casi siempre.
+
+\section{Los tres sistemas de escritura}
+
+En una misma oración japonesa pueden convivir tres sistemas distintos (además de los números arábigos). Como el japonés \textbf{no separa las palabras con espacios}, cada sistema cumple una función visual concreta que facilita la lectura.
+
+\begin{center}
+\begin{tabular}{@{}lccp{6.4cm}@{}}
+  \toprule
+  \textbf{Sistema} & \textbf{Cantidad aprox.} & \textbf{Ejemplo} & \textbf{Función principal} \\
+  \midrule
+  Hiragana & 46 + deriv. & 食べます / の / です & Palabras nativas, terminaciones verbales, partículas y guías de lectura (\emph{furigana}). \\
+  Katakana & 46 + deriv. & コーヒー / ホテル & Extranjerismos, nombres extranjeros, onomatopeyas, menús y énfasis. \\
+  Kanji & ~2\,136 uso común & 日本 / 食 / 人 & Núcleo de significado (sustantivos y raíces). En N5 se aprenden ~110. \\
+  \emph{Rōmaji} & Alfabeto latino & \emph{nihongo} & Solo apoyo inicial. Se abandona al cerrar este Módulo 0. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{quote}
+\textbf{Por qué abandonamos el \emph{rōmaji} cuanto antes:} si te acostumbras a leer en alfabeto latino, aplicarás hábitos del español (leer la \emph{h} como muda o la \emph{z} como en ``zapato''). Leer directamente en \emph{hiragana} y \emph{katakana} desde el principio ahorra meses de trabajo y aclara la gramática.
+\end{quote}
+
+\section{Las cinco vocales japonesas}
+
+El japonés posee exactamente cinco vocales puras, sin diptongos impredecibles ni vocales reducidas.
+
+\begin{center}
+\begin{tabular}{@{}cclp{6.8cm}@{}}
+  \toprule
+  \textbf{Kana} & \textbf{\emph{Rōmaji}} & \textbf{Referencia} & \textbf{Matiz de pronunciación} \\
+  \midrule
+  あ & \emph{a} & \textbf{a} de \emph{casa} & Breve y abierta. \\
+  い & \emph{i} & \textbf{i} de \emph{isla} & Tensa y clara, igual que en español. \\
+  う & \emph{u} & \textbf{u} suave & Labios casi planos, sin proyectarlos hacia fuera. \\
+  え & \emph{e} & \textbf{e} de \emph{mesa} & Clara y constante. \\
+  お & \emph{o} & \textbf{o} de \emph{sol} & Labios ligeramente redondeados, corta. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Moras: el verdadero ritmo del japonés}
+
+En español dividimos las palabras en \textbf{sílabas}. En japonés se miden en \textbf{moras} (拍, \emph{haku}): golpes de igual duración, como un metrónomo. Cada \emph{kana} básico equivale a \textbf{1 mora}, y también valen 1 mora:
+\begin{itemize}
+  \item La prolongación de una vocal larga (ー en \emph{katakana} o la vocal añadida en \emph{hiragana}).
+  \item La pausa de una consonante doble (っ / ッ).
+  \item La consonante nasal final (ん / ン).
+\end{itemize}
+En cambio, las combinaciones con \emph{yōon} pequeño (きゃ, しょ, ちゅ, etc.) cuentan como \textbf{una sola mora}.
+
+\begin{center}
+\begin{tabular}{@{}lcll@{}}
+  \toprule
+  \textbf{Palabra} & \textbf{Moras} & \textbf{Desglose rítmico} & \textbf{Significado} \\
+  \midrule
+  にほん & 3 & に · ほ · ん & Japón \\
+  とうきょう & 4 & と · う · きょ · う & Tokio \\
+  にっぽん & 4 & に · っ · ぽ · ん & Japón (enfático) \\
+  おねえさん & 5 & お · ね · え · さ · ん & Hermana mayor \\
+  コーヒー & 4 & コ · ー · ヒ · ー & Café \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Vocales largas (\emph{chōon})}
+
+En español, alargar una vocal solo aporta énfasis. En japonés, \textbf{cambia el significado de la palabra}.
+
+\begin{itemize}
+  \item \textbf{En \emph{katakana}:} se indica siempre con el trazo largo ー (en vertical se dibuja vertical).
+  \item \textbf{En \emph{hiragana}:}
+    \begin{itemize}
+      \item \emph{a} larga $\rightarrow$ あ (おかあさん, \emph{okāsan})
+      \item \emph{i} larga $\rightarrow$ い (おにいさん, \emph{onīsan})
+      \item \emph{u} larga $\rightarrow$ う (ゆうき, \emph{yūki})
+      \item \emph{e} larga $\rightarrow$ normalmente い (せんせい, \emph{sensei} $\approx$ \emph{sensē}); excepciones con え (おねえさん, ええ)
+      \item \emph{o} larga $\rightarrow$ normalmente う (とうきょう, \emph{tōkyō}); excepciones con お (おおきい, とおい, こおり)
+    \end{itemize}
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  \textbf{Corta} & \textbf{Significado} & \textbf{Larga} & \textbf{Significado} \\
+  \midrule
+  おばさん & tía / señora & おばあさん & abuela \\
+  おじさん & tío / señor & おじいさん & abuelo \\
+  ゆき & nieve & ゆうき & valentía \\
+  ここ & aquí & こうこう & instituto (\emph{kōkō}) \\
+  ビル & edificio & ビール & cerveza \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Consonantes dobles (\emph{sokuon}: っ / ッ)}
+
+Un \emph{tsu} pequeño (っ en \emph{hiragana}, ッ en \emph{katakana}) \textbf{no se pronuncia ``tsu''}. Marca una breve pausa oclusiva de \textbf{1 mora} manteniendo la boca preparada para la consonante siguiente.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  \textbf{Sin っ} & \textbf{Significado} & \textbf{Con っ} & \textbf{Significado} \\
+  \midrule
+  きて (\emph{kite}) & ven (imperativo suave) & きって (\emph{kitte}) & sello postal \\
+  さか (\emph{saka}) & cuesta / pendiente & さっか (\emph{sakka}) & escritor \\
+  おと (\emph{oto}) & sonido & おっと (\emph{otto}) & marido \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Consonantes especiales para hispanohablantes}
+
+\begin{itemize}
+  \item \textbf{ら・り・る・れ・ろ (\emph{r}):} siempre es una \textbf{r suave}, como en ``pero'' o ``caro''. Nunca vibra fuerte como la \emph{rr} de ``perro'', ni siquiera al principio de palabra (ラーメン lleva \emph{r} suave).
+  \item \textbf{は・ひ・へ・ほ (\emph{h}):} \textbf{no es muda}. Se aspira suavemente, similar a la \emph{h} inglesa de \emph{hello}.
+  \item \textbf{ふ (\emph{fu}):} no se pronuncia con los dientes sobre el labio inferior. Se sopla suavemente entre ambos labios relajados, entre \emph{f} y \emph{h}.
+  \item \textbf{ざ・ず・ぜ・ぞ (\emph{z}) y じ (\emph{ji}):} son consonantes \textbf{sonoras} (vibra la garganta), como la \emph{z} y la \emph{j} inglesas (\emph{zoo}, \emph{juice}). Nunca suenan como la \emph{z} de ``zapato''.
+  \item \textbf{し (\emph{shi}), ち (\emph{chi}), つ (\emph{tsu}):} \emph{shi} equivale a \emph{sh} inglesa (\emph{show}); \emph{chi} a la ``ch'' española; \emph{tsu} une \emph{t} y \emph{s} en un solo golpe (final de \emph{cats}).
+  \item \textbf{ん (\emph{n}):} siempre vale 1 mora y se adapta al sonido siguiente (suena \emph{m} antes de \emph{b}, \emph{p} o \emph{m}, por ejemplo さんぽ, \emph{sampo}).
+  \item \textbf{Vocales ensordecidas:} entre consonantes sordas o al final de formas corteses, la \emph{u} e \emph{i} casi se susurran. Por eso です suena cerca de \emph{des}, ます cerca de \emph{mas} y すき (\emph{suki}) cerca de \emph{ski}.
+\end{itemize}
+
+\section{Primer vistazo al acento tonal (\emph{pitch accent})}
+
+El español marca el acento con \textbf{intensidad} (golpe de voz más fuerte: \textbf{CA}-sa). El japonés lo marca con \textbf{altura tonal}: tono alto (\textbf{H}) frente a tono bajo (\textbf{L}). No es necesario dominarlo el primer día, pero conviene reconocer su existencia y escuchar audio nativo desde el inicio.
+
+En este curso usamos la notación textual con flecha \textbf{↓} para indicar dónde cae el tono (de alto a bajo) y las etiquetas \textbf{[H]} / \textbf{[L]}:
+
+\begin{center}
+\begin{tabular}{@{}lcll@{}}
+  \toprule
+  \textbf{Palabra} & \textbf{Patrón} & \textbf{Lectura tonal} & \textbf{Significado} \\
+  \midrule
+  はし & \textbf{[HL]} & は↓し (\emph{há-shi}, alto $\rightarrow$ bajo) & palillos \\
+  はし & \textbf{[LH]} & はし↓ (\emph{ha-shí}, bajo $\rightarrow$ alto $\rightarrow$ cae) & puente \\
+  あめ & \textbf{[HL]} & あ↓め (\emph{á-me}, alto $\rightarrow$ bajo) & lluvia \\
+  あめ & \textbf{[LH]} & あめ (\emph{a-mé}, bajo $\rightarrow$ alto plano) & caramelo \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{quote}
+\textbf{Cuidado:} en japonés no se grita más fuerte la mora alta; simplemente suena ligeramente más aguda, manteniendo exactamente la misma duración en todas las moras.
+\end{quote}
+
+\end{document}
