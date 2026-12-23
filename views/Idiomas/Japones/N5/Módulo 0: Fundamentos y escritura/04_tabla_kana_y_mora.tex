@@ -1,0 +1,155 @@
+% !TEX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\ifdefined\HCode
+  \usepackage{fontspec}
+\else
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \setmainfont{Noto Sans}
+  \setmainjfont{Noto Sans CJK JP}
+  \usepackage[a4paper,top=1.2cm,bottom=1.2cm,left=1.4cm,right=1.4cm]{geometry}
+\fi
+
+\usepackage{array}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+\newcommand{\kc}[2]{{\normalsize #1}\newline{\footnotesize #2}}
+\newcommand{\kcs}[2]{{\small #1}\newline{\scriptsize #2}}
+
+\begin{document}
+
+{\large\bfseries Pronunciación del japonés — Kana y Mora}\par
+\vspace{8pt}
+
+% -----------------------------------------------------------------------------
+% BLOQUE 1: Tabla básica (gojūon) + leyenda superior derecha + yōon básicos
+% -----------------------------------------------------------------------------
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}p{1.55cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.45cm}|p{0.65cm}|>{\centering\arraybackslash}p{1.95cm}|>{\centering\arraybackslash}p{1.95cm}|>{\centering\arraybackslash}p{1.95cm}|}
+  \cline{1-6}
+  & \small\textbf{Col. あ} & \small\textbf{Col. い} & \small\textbf{Col. う} & \small\textbf{Col. え} & \small\textbf{Col. お}
+  & \multicolumn{1}{c}{} & \multicolumn{3}{l}{\footnotesize\textbf{Ejemplo:}} \\
+  \cline{1-6}
+  \kcs{Fila あ}{} & \kc{あ ア}{a} & \kc{い イ}{i} & \kc{う ウ}{u} & \kc{え エ}{e} & \kc{お オ}{o}
+  & \multicolumn{1}{c}{}
+  & \multicolumn{3}{l}{%
+    \begin{tabular}{@{}c@{\hspace{6pt}}l@{}}
+      \begin{tabular}{|c|}
+        \hline
+        \small あ ア \\
+        \footnotesize a \\
+        \hline
+      \end{tabular}
+      &
+      {\renewcommand{\arraystretch}{0.95}\begin{tabular}{@{}l@{}}
+        \scriptsize — escritura \emph{hiragana} \\[-1pt]
+        \scriptsize — escritura \emph{katakana} \\[-1pt]
+        \scriptsize — alfabeto latino
+      \end{tabular}}
+    \end{tabular}%
+  } \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila か}{k} & \kc{か カ}{ka} & \kc{き キ}{ki} & \kc{く ク}{ku} & \kc{け ケ}{ke} & \kc{こ コ}{ko}
+  & \multicolumn{1}{c|}{} & \kc{きゃ キャ}{kya} & \kc{きゅ キュ}{kyu} & \kc{きょ キョ}{kyo} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila さ}{s} & \kc{さ サ}{sa} & \kc{し シ}{shi} & \kc{す ス}{su} & \kc{せ セ}{se} & \kc{そ ソ}{so}
+  & \multicolumn{1}{c|}{} & \kc{しゃ シャ}{sha} & \kc{しゅ シュ}{shu} & \kc{しょ ショ}{sho} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila た}{t} & \kc{た タ}{ta} & \kc{ち チ}{chi} & \kc{つ ツ}{tsu} & \kc{て テ}{te} & \kc{と ト}{to}
+  & \multicolumn{1}{c|}{} & \kc{ちゃ チャ}{cha} & \kc{ちゅ チュ}{chu} & \kc{ちょ チョ}{cho} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila な}{n} & \kc{な ナ}{na} & \kc{に ニ}{ni} & \kc{ぬ ヌ}{nu} & \kc{ね ネ}{ne} & \kc{の ノ}{no}
+  & \multicolumn{1}{c|}{} & \kc{にゃ ニャ}{nya} & \kc{にゅ ニュ}{nyu} & \kc{にょ ニョ}{nyo} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila は}{h} & \kc{は ハ}{ha} & \kc{ひ ヒ}{hi} & \kc{ふ フ}{fu} & \kc{へ ヘ}{he} & \kc{ほ ホ}{ho}
+  & \multicolumn{1}{c|}{} & \kc{ひゃ ヒャ}{hya} & \kc{ひゅ ヒュ}{hyu} & \kc{ひょ ヒョ}{hyo} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila ま}{m} & \kc{ま マ}{ma} & \kc{み ミ}{mi} & \kc{む ム}{mu} & \kc{め メ}{me} & \kc{も モ}{mo}
+  & \multicolumn{1}{c|}{} & \kc{みゃ ミャ}{mya} & \kc{みゅ ミュ}{myu} & \kc{みょ ミョ}{myo} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila や}{y} & \kc{や ヤ}{ya} & \kc{(い イ)}{(i)} & \kc{ゆ ユ}{yu} & \kc{(え エ)}{(e)} & \kc{よ ヨ}{yo}
+  & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila ら}{r} & \kc{ら ラ}{ra} & \kc{り リ}{ri} & \kc{る ル}{ru} & \kc{れ レ}{re} & \kc{ろ ロ}{ro}
+  & \multicolumn{1}{c|}{} & \kc{りゃ リャ}{rya} & \kc{りゅ リュ}{ryu} & \kc{りょ リョ}{ryo} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila わ}{w} & \kc{わ ワ}{wa} & \kc{(い イ)}{(i)} & \kc{(う ウ)}{(u)} & \kc{(え エ)}{(e)} & \kc{を ヲ}{o}
+  & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+  \cline{1-6}
+  \multicolumn{1}{c|}{} & \kc{ん ン}{n} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{}
+  & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+  \cline{2-2}
+\end{tabular}
+\end{center}
+}
+
+\vspace{0.35cm}
+
+% -----------------------------------------------------------------------------
+% BLOQUE 2: Sonidos derivados (dakuten / handakuten) + yōon correspondientes
+% -----------------------------------------------------------------------------
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}p{1.55cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.45cm}|>{\centering\arraybackslash}p{1.45cm}|p{0.65cm}|>{\centering\arraybackslash}p{1.95cm}|>{\centering\arraybackslash}p{1.95cm}|>{\centering\arraybackslash}p{1.95cm}|}
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila が}{g} & \kc{が ガ}{ga} & \kc{ぎ ギ}{gi} & \kc{ぐ グ}{gu} & \kc{げ ゲ}{ge} & \kc{ご ゴ}{go}
+  & \multicolumn{1}{c|}{} & \kc{ぎゃ ギャ}{gya} & \kc{ぎゅ ギュ}{gyu} & \kc{ぎょ ギョ}{gyo} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila ざ}{z} & \kc{ざ ザ}{za} & \kc{じ ジ}{ji} & \kc{ず ズ}{zu} & \kc{ぜ ゼ}{ze} & \kc{ぞ ゾ}{zo}
+  & \multicolumn{1}{c|}{} & \kc{じゃ ジャ}{ja} & \kc{じゅ ジュ}{ju} & \kc{じょ ジョ}{jo} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila だ}{d} & \kc{だ ダ}{da} & \kc{ぢ ヂ}{ji} & \kc{づ ヅ}{zu} & \kc{で デ}{de} & \kc{ど ド}{do}
+  & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} & \multicolumn{1}{c}{} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila ば}{b} & \kc{ば バ}{ba} & \kc{び ビ}{bi} & \kc{ぶ ブ}{bu} & \kc{べ ベ}{be} & \kc{ぼ ボ}{bo}
+  & \multicolumn{1}{c|}{} & \kc{びゃ ビャ}{bya} & \kc{びゅ ビュ}{byu} & \kc{びょ ビョ}{byo} \\
+  \cline{1-6}\cline{8-10}
+  \kcs{Fila ぱ}{p} & \kc{ぱ パ}{pa} & \kc{ぴ ピ}{pi} & \kc{ぷ プ}{pu} & \kc{ぺ ペ}{pe} & \kc{ぽ ポ}{po}
+  & \multicolumn{1}{c|}{} & \kc{ぴゃ ピャ}{pya} & \kc{ぴゅ ピュ}{pyu} & \kc{ぴょ ピョ}{pyo} \\
+  \cline{1-6}\cline{8-10}
+\end{tabular}
+\end{center}
+}
+
+\vspace{0.45cm}
+
+% -----------------------------------------------------------------------------
+% BLOQUE 3: Combinaciones de katakana para préstamos extranjeros
+% -----------------------------------------------------------------------------
+\begin{center}
+\begin{minipage}[t]{6.0cm}
+  \vspace{0pt}
+  \small
+  Las combinaciones de \emph{katakana} del recuadro de la derecha no aparecen en las tablas anteriores. Se emplean para transcribir sonidos ajenos al japonés tradicional que resultan necesarios al escribir préstamos de otros idiomas.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{11.0cm}
+  \vspace{0pt}
+  \centering
+  {\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.15}
+  \begin{tabular}[t]{|lllll|}
+    \hline
+    \rule{0pt}{1.15em} & ウィ wi & & ウェ we & ウォ wo \\
+    & & & シェ she & \\
+    & & & チェ che & \\
+    ツァ tsa & & & ツェ tse & ツォ tso \\
+    & ティ ti & トゥ tu & & \\
+    ファ fa & フィ fi & & フェ fe & フォ fo \\
+    & & & ジェ je & \\
+    & ディ di & ドゥ du & & \\
+    & & デュ dyu & & \rule[-0.45em]{0pt}{1em} \\
+    \hline
+  \end{tabular}
+  }
+\end{minipage}
+\end{center}
+
+\end{document}

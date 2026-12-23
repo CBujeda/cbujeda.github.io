@@ -1,0 +1,227 @@
+% !TEX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\ifdefined\HCode
+  \usepackage{fontspec}
+\else
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \setmainfont{Noto Sans}
+  \setmainjfont{Noto Sans CJK JP}
+  \usepackage[a4paper,margin=2.5cm]{geometry}
+\fi
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Módulo 0 — Lección 3\\Katakana completo}
+\author{Curso de Japonés (JLPT N5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+El \textbf{katakana} (カタカナ) representa exactamente los mismos sonidos que el \emph{hiragana}, pero con trazos más rectos y angulosos. Permite leer de inmediato menús, carteles y cientos de palabras internacionales adaptadas al japonés.
+
+\section{Cuándo se usa el katakana}
+
+\begin{itemize}
+  \item \textbf{Préstamos extranjeros (\emph{gairaigo}):} コーヒー (café), ホテル (hotel), タクシー (taxi).
+  \item \textbf{Nombres extranjeros de personas, ciudades y países:} スペイン (España), マドリード (Madrid), メキシコ (México).
+  \item \textbf{Onomatopeyas y efectos sonoros:} ドキドキ (latido rápido), ピカピカ (brillante).
+  \item \textbf{Énfasis visual} (equivalente a cursivas o negritas) y nombres científicos de especies.
+\end{itemize}
+
+\section{Tabla maestra de Katakana (46 caracteres básicos)}
+
+\begin{center}
+\begin{tabular}{@{}l|ccccc@{}}
+  \toprule
+  \textbf{Fila} & \textbf{a} & \textbf{i} & \textbf{u} & \textbf{e} & \textbf{o} \\
+  \midrule
+  Vocales & ア (\emph{a}) & イ (\emph{i}) & ウ (\emph{u}) & エ (\emph{e}) & オ (\emph{o}) \\
+  k- & カ (\emph{ka}) & キ (\emph{ki}) & ク (\emph{ku}) & ケ (\emph{ke}) & コ (\emph{ko}) \\
+  s- & サ (\emph{sa}) & シ (\emph{shi}) & ス (\emph{su}) & セ (\emph{se}) & ソ (\emph{so}) \\
+  t- & タ (\emph{ta}) & チ (\emph{chi}) & ツ (\emph{tsu}) & テ (\emph{te}) & ト (\emph{to}) \\
+  n- & ナ (\emph{na}) & ニ (\emph{ni}) & ヌ (\emph{nu}) & ネ (\emph{ne}) & ノ (\emph{no}) \\
+  h- & ハ (\emph{ha}) & ヒ (\emph{hi}) & フ (\emph{fu}) & ヘ (\emph{he}) & ホ (\emph{ho}) \\
+  m- & マ (\emph{ma}) & ミ (\emph{mi}) & ム (\emph{mu}) & メ (\emph{me}) & モ (\emph{mo}) \\
+  y- & ヤ (\emph{ya}) & — & ユ (\emph{yu}) & — & ヨ (\emph{yo}) \\
+  r- & ラ (\emph{ra}) & リ (\emph{ri}) & ル (\emph{ru}) & レ (\emph{re}) & ロ (\emph{ro}) \\
+  w- & ワ (\emph{wa}) & — & — & — & ヲ (\emph{wo/o}) \\
+  Nasal / larga & \multicolumn{5}{c}{ン (\emph{n}) \quad | \quad Vocal larga: ー (\emph{chōonpu}, vale 1 mora)} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Derivados (\emph{dakuten / handakuten}) y combinaciones \emph{yōon}}
+
+\begin{center}
+\begin{tabular}{@{}l|ccccc@{}}
+  \toprule
+  \textbf{Fila} & \textbf{a} & \textbf{i} & \textbf{u} & \textbf{e} & \textbf{o} \\
+  \midrule
+  g- & ガ (\emph{ga}) & ギ (\emph{gi}) & グ (\emph{gu}) & ゲ (\emph{ge}) & ゴ (\emph{go}) \\
+  z- & ザ (\emph{za}) & ジ (\emph{ji}) & ズ (\emph{zu}) & ゼ (\emph{ze}) & ゾ (\emph{zo}) \\
+  d- & ダ (\emph{da}) & ヂ (\emph{ji*}) & ヅ (\emph{zu*}) & デ (\emph{de}) & ド (\emph{do}) \\
+  b- & バ (\emph{ba}) & ビ (\emph{bi}) & ブ (\emph{bu}) & ベ (\emph{be}) & ボ (\emph{bo}) \\
+  p- & パ (\emph{pa}) & ピ (\emph{pi}) & プ (\emph{pu}) & ペ (\emph{pe}) & ポ (\emph{po}) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lll|lll@{}}
+  \toprule
+  キャ (\emph{kya}) & キュ (\emph{kyu}) & キョ (\emph{kyo}) & ギャ (\emph{gya}) & ギュ (\emph{gyu}) & ギョ (\emph{gyo}) \\
+  シャ (\emph{sha}) & シュ (\emph{shu}) & ショ (\emph{sho}) & ジャ (\emph{ja}) & ジュ (\emph{ju}) & ジョ (\emph{jo}) \\
+  チャ (\emph{cha}) & チュ (\emph{chu}) & チョ (\emph{cho}) & ビャ (\emph{bya}) & ビュ (\emph{byu}) & ビョ (\emph{byo}) \\
+  ニャ (\emph{nya}) & ニュ (\emph{nyu}) & ニョ (\emph{nyo}) & ピャ (\emph{pya}) & ピュ (\emph{pyu}) & ピョ (\emph{pyo}) \\
+  ヒャ (\emph{hya}) & ヒュ (\emph{hyu}) & ヒョ (\emph{hyo}) & ミャ (\emph{mya}) & ミュ (\emph{myu}) & ミョ (\emph{myo}) \\
+  リャ (\emph{rya}) & リュ (\emph{ryu}) & リョ (\emph{ryo}) & & & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Combinaciones extendidas para extranjerismos}
+
+Para representar sonidos extranjeros que no existían en el japonés clásico se emplean vocales pequeñas (ァ・ィ・ゥ・ェ・ォ).
+
+\begin{center}
+\begin{tabular}{@{}lllp{4.0cm}@{}}
+  \toprule
+  \textbf{Combinación} & \textbf{Sonido} & \textbf{Ejemplo} & \textbf{Significado} \\
+  \midrule
+  ティ / ディ & \emph{ti / di} & パーティー / ディズニー & fiesta / Disney \\
+  ファ / フィ / フェ / フォ & \emph{fa / fi / fe / fo} & カフェ / フォーク & cafetería / tenedor \\
+  ウィ / ウェ / ウォ & \emph{wi / we / wo} & ウィンドウ / ウォーター & ventana / agua \\
+  シェ / ジェ / チェ & \emph{she / je / che} & シェフ / チェック & chef / comprobar \\
+  ヴァ / ヴィ / ヴ & \emph{va / vi / vu} & ヴァイオリン & violín (también バイオリン) \\
+  ツァ / ツォ & \emph{tsa / tso} & モーツァルト & Mozart \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Guía anti-confusión: シ / ツ y ソ / ン}
+
+La clave para no confundir estos cuatro caracteres no es memorizar dónde caen los puntos, sino fijarse en la \textbf{dirección y el ángulo del trazo}.
+
+\begin{center}
+\begin{tabular}{@{}cp{3.8cm}p{8.2cm}@{}}
+  \toprule
+  \textbf{Carácter} & \textbf{Dirección} & \textbf{Truco visual} \\
+  \midrule
+  \textbf{シ} (\emph{shi}) & Horizontal (sube de izquierda a derecha) & Los dos tracitos están alineados verticalmente a la izquierda y el trazo largo \textbf{sube} desde abajo. \\
+  \textbf{ツ} (\emph{tsu}) & Vertical (baja de arriba abajo) & Los dos tracitos están alineados arriba y el trazo largo \textbf{baja} desde arriba a la derecha. \\
+  \textbf{ソ} (\emph{so}) & Vertical (baja de arriba abajo) & El trazo corto cae vertical; el largo \textbf{baja} con pendiente empinada (forma una ``V'' inclinada). \\
+  \textbf{ン} (\emph{n}) & Horizontal (sube de izquierda a derecha) & El trazo corto es casi horizontal y el largo \textbf{sube} tumbado desde abajo a la izquierda. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Otras parejas a vigilar:}
+\begin{itemize}
+  \item ノ (\emph{no}) frente a メ (\emph{me}, lleva un trazo cruzado).
+  \item ク (\emph{ku}) frente a ケ (\emph{ke}) y タ (\emph{ta}, con trazo cruzado).
+  \item コ (\emph{ko}) frente a ユ (\emph{yu}, la línea inferior sobresale) y ヨ (\emph{yo}, tres líneas).
+  \item ウ (\emph{u}, lleva rayita arriba) frente a ワ (\emph{wa}) y フ (\emph{fu}).
+  \item ア (\emph{a}) frente a マ (\emph{ma}).
+\end{itemize}
+
+\section{Lecturas rápidas del mundo real}
+
+Lee estas 24 palabras de cafetería, hotel y ciudad tapando la columna de significado.
+
+\begin{center}
+\begin{tabular}{@{}ll@{\hspace{3em}}ll@{}}
+  \toprule
+  \textbf{Katakana} & \textbf{Significado} & \textbf{Katakana} & \textbf{Significado} \\
+  \midrule
+  コーヒー & café & ホテル & hotel \\
+  メニュー & menú & トイレ & aseo / baño \\
+  ケーキ & pastel & レストラン & restaurante \\
+  アイス & helado & コンビニ & tienda 24 h \\
+  ジュース & zumo & スーパー & supermercado \\
+  パン & pan & デパート & grandes almacenes \\
+  サラダ & ensalada & ドア & puerta \\
+  ミルク & leche & テーブル & mesa \\
+  タクシー & taxi & カメラ & cámara \\
+  バス & autobús & スマホ & smartphone \\
+  パスポート & pasaporte & テレビ & televisión \\
+  エレベーター & ascensor & プレゼント & regalo \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Tabla completa de Katakana (resumen)}
+
+\subsection{Básicos, \emph{dakuten} y \emph{handakuten}}
+
+\begin{center}
+\begin{tabular}{@{}l|ccccc@{}}
+  \toprule
+  \textbf{Fila} & \textbf{a} & \textbf{i} & \textbf{u} & \textbf{e} & \textbf{o} \\
+  \midrule
+  Vocales & ア (\emph{a}) & イ (\emph{i}) & ウ (\emph{u}) & エ (\emph{e}) & オ (\emph{o}) \\
+  k- & カ (\emph{ka}) & キ (\emph{ki}) & ク (\emph{ku}) & ケ (\emph{ke}) & コ (\emph{ko}) \\
+  s- & サ (\emph{sa}) & シ (\emph{shi}) & ス (\emph{su}) & セ (\emph{se}) & ソ (\emph{so}) \\
+  t- & タ (\emph{ta}) & チ (\emph{chi}) & ツ (\emph{tsu}) & テ (\emph{te}) & ト (\emph{to}) \\
+  n- & ナ (\emph{na}) & ニ (\emph{ni}) & ヌ (\emph{nu}) & ネ (\emph{ne}) & ノ (\emph{no}) \\
+  h- & ハ (\emph{ha}) & ヒ (\emph{hi}) & フ (\emph{fu}) & ヘ (\emph{he}) & ホ (\emph{ho}) \\
+  m- & マ (\emph{ma}) & ミ (\emph{mi}) & ム (\emph{mu}) & メ (\emph{me}) & モ (\emph{mo}) \\
+  y- & ヤ (\emph{ya}) & — & ユ (\emph{yu}) & — & ヨ (\emph{yo}) \\
+  r- & ラ (\emph{ra}) & リ (\emph{ri}) & ル (\emph{ru}) & レ (\emph{re}) & ロ (\emph{ro}) \\
+  w- & ワ (\emph{wa}) & — & — & — & ヲ (\emph{wo/o}) \\
+  Nasal / larga & \multicolumn{5}{c}{ン (\emph{n}) \quad | \quad Vocal larga: ー (\emph{chōonpu})} \\
+  \midrule
+  g- & ガ (\emph{ga}) & ギ (\emph{gi}) & グ (\emph{gu}) & ゲ (\emph{ge}) & ゴ (\emph{go}) \\
+  z- & ザ (\emph{za}) & ジ (\emph{ji}) & ズ (\emph{zu}) & ゼ (\emph{ze}) & ゾ (\emph{zo}) \\
+  d- & ダ (\emph{da}) & ヂ (\emph{ji*}) & ヅ (\emph{zu*}) & デ (\emph{de}) & ド (\emph{do}) \\
+  b- & バ (\emph{ba}) & ビ (\emph{bi}) & ブ (\emph{bu}) & ベ (\emph{be}) & ボ (\emph{bo}) \\
+  p- & パ (\emph{pa}) & ピ (\emph{pi}) & プ (\emph{pu}) & ペ (\emph{pe}) & ポ (\emph{po}) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Combinaciones \emph{yōon} (33 combinaciones)}
+
+\begin{center}
+\begin{tabular}{@{}lll|lll@{}}
+  \toprule
+  キャ (\emph{kya}) & キュ (\emph{kyu}) & キョ (\emph{kyo}) & ギャ (\emph{gya}) & ギュ (\emph{gyu}) & ギョ (\emph{gyo}) \\
+  シャ (\emph{sha}) & シュ (\emph{shu}) & ショ (\emph{sho}) & ジャ (\emph{ja}) & ジュ (\emph{ju}) & ジョ (\emph{jo}) \\
+  チャ (\emph{cha}) & チュ (\emph{chu}) & チョ (\emph{cho}) & ビャ (\emph{bya}) & ビュ (\emph{byu}) & ビョ (\emph{byo}) \\
+  ニャ (\emph{nya}) & ニュ (\emph{nyu}) & ニョ (\emph{nyo}) & ピャ (\emph{pya}) & ピュ (\emph{pyu}) & ピョ (\emph{pyo}) \\
+  ヒャ (\emph{hya}) & ヒュ (\emph{hyu}) & ヒョ (\emph{hyo}) & ミャ (\emph{mya}) & ミュ (\emph{myu}) & ミョ (\emph{myo}) \\
+  リャ (\emph{rya}) & リュ (\emph{ryu}) & リョ (\emph{ryo}) & & & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Resumen de combinaciones extendidas para préstamos}
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+  \toprule
+  \textbf{a} & \textbf{i} & \textbf{u} & \textbf{e} & \textbf{o} \\
+  \midrule
+  & ウィ (\emph{wi}) & & ウェ (\emph{we}) & ウォ (\emph{wo}) \\
+  & & & シェ (\emph{she}) / チェ (\emph{che}) & \\
+  ツァ (\emph{tsa}) & & & ツェ (\emph{tse}) & ツォ (\emph{tso}) \\
+  & ティ (\emph{ti}) & トゥ (\emph{tu}) & & \\
+  ファ (\emph{fa}) & フィ (\emph{fi}) & & フェ (\emph{fe}) & フォ (\emph{fo}) \\
+  & & & ジェ (\emph{je}) & \\
+  & ディ (\emph{di}) & ドゥ (\emph{du}) / デュ (\emph{dyu}) & & \\
+  ヴァ (\emph{va}) & ヴィ (\emph{vi}) & ヴ (\emph{vu}) & & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

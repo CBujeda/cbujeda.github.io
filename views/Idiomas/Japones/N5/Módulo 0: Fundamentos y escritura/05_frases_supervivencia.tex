@@ -1,0 +1,118 @@
+% !TEX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\ifdefined\HCode
+  \usepackage{fontspec}
+\else
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \setmainfont{Noto Sans}
+  \setmainjfont{Noto Sans CJK JP}
+  \usepackage[a4paper,margin=2.5cm]{geometry}
+\fi
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Módulo 0 — Lección 4\\Saludos, cortesía y frases de clase}
+\author{Curso de Japonés (JLPT N5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+En el Módulo 0 todavía no se estudian conjugaciones verbales, pero sí conviene manejar \textbf{saludos, fórmulas de cortesía y frases de aula} para comunicarse desde la primera semana.
+
+\section{Saludos del día y despedidas}
+
+\begin{center}
+\begin{tabular}{@{}lp{3.4cm}p{6.8cm}@{}}
+  \toprule
+  \textbf{Japonés} & \textbf{Español} & \textbf{Uso y matiz} \\
+  \midrule
+  おはようございます & Buenos días & Forma cortés (aprox. hasta las 10:00--11:00). Informal: おはよう. \\
+  こんにちは & Hola / buenas tardes & Saludo general durante el día. Termina en \textbf{は} (\emph{wa}). \\
+  こんばんは & Buenas noches & Al llegar o saludar al anochecer. Termina en \textbf{は} (\emph{wa}). \\
+  おやすみなさい & Buenas noches & Solo al despedirse para dormir. Informal: おやすみ. \\
+  さようなら & Adiós & Despedida formal o cuando no verás a la persona pronto. \\
+  じゃあ、また & Hasta luego & Despedida cotidiana. Variante frecuente: またあした (hasta mañana). \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Cortesía esencial}
+
+\begin{center}
+\begin{tabular}{@{}lp{3.6cm}p{6.4cm}@{}}
+  \toprule
+  \textbf{Japonés} & \textbf{Español} & \textbf{Uso y matiz} \\
+  \midrule
+  ありがとうございます & Muchas gracias & Cortés. Informal: ありがとう. Pasado: ありがとうございました. \\
+  どういたしまして & De nada & Respuesta estándar a un agradecimiento. \\
+  すみません & Disculpe / perdón / gracias & Muy versátil: pedir paso, llamar al camarero o disculparse. \\
+  ごめんなさい & Lo siento & Disculpa más personal o cercana. \\
+  おねがいします & Por favor & Al pedir un favor, un objeto o un plato. \\
+  いただきます & ¡Buen provecho! & Antes de empezar a comer o beber. \\
+  ごちそうさまでした & Gracias por la comida & Al terminar de comer o al salir de un restaurante. \\
+  いってきます & Me voy (y volveré) & Al salir de casa. Respuesta: いってらっしゃい. \\
+  ただいま & Ya estoy en casa & Al volver a casa. Respuesta: おかえりなさい. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Frases de aula y aprendizaje}
+
+\begin{center}
+\begin{tabular}{@{}lp{4.2cm}p{5.4cm}@{}}
+  \toprule
+  \textbf{Japonés} & \textbf{Español} & \textbf{Situación} \\
+  \midrule
+  わかりました & Entendido / lo entendí & Confirmar que comprendiste. \\
+  わかりません & No lo entiendo & Pedir aclaración sin miedo. \\
+  もういちど おねがいします & Otra vez, por favor & Pedir que repitan una frase. \\
+  ゆっくり はなしてください & Hable despacio, por favor & Al escuchar japonés a ritmo natural. \\
+  〜は にほんごで なんですか & ¿Cómo se dice ``…'' en japonés? & Preguntar vocabulario nuevo. \\
+  しつもんが あります & Tengo una pregunta & Pedir turno para preguntar. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Mini-diálogos situacionales}
+
+\subsection{Diálogo 1: Primer encuentro}
+
+\begin{quote}
+\textbf{A:} はじめまして。カルロスです。スペインから きました。\\
+\emph{(Encantado. Soy Carlos. Vengo de España.)}
+
+\textbf{B:} はじめまして。ゆきです。どうぞ よろしく おねがいします。\\
+\emph{(Encantada. Soy Yuki. Mucho gusto.)}
+
+\textbf{A:} こちらこそ、よろしく おねがいします。\\
+\emph{(Igualmente, mucho gusto.)}
+\end{quote}
+
+\subsection{Diálogo 2: En una cafetería (con \emph{katakana} real)}
+
+\begin{quote}
+\textbf{Cliente:} すみません。メニューを おねがいします。\\
+\emph{(Disculpe. El menú, por favor.)}
+
+\textbf{Camarero:} はい、どうぞ。\\
+\emph{(Sí, aquí tiene.)}
+
+\textbf{Cliente:} ホットコーヒーと ケーキを おねがいします。\\
+\emph{(Un café caliente y un pastel, por favor.)}
+
+\textbf{Camarero:} かしこまりました。ありがとうございます。\\
+\emph{(Por supuesto. Muchas gracias.)}
+\end{quote}
+
+\end{document}

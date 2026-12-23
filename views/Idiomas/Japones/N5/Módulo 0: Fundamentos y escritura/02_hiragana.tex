@@ -1,0 +1,201 @@
+% !TEX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\ifdefined\HCode
+  \usepackage{fontspec}
+\else
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \setmainfont{Noto Sans}
+  \setmainjfont{Noto Sans CJK JP}
+  \usepackage[a4paper,margin=2.5cm]{geometry}
+\fi
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Módulo 0 — Lección 2\\Hiragana completo}
+\author{Curso de Japonés (JLPT N5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+El \textbf{hiragana} (ひらがな) es el silabario base del japonés. Dominarlo te permite leer y escribir cualquier palabra japonesa sin depender del alfabeto latino.
+
+\section{Tabla maestra \emph{gojūon} (46 caracteres básicos)}
+
+\begin{center}
+\begin{tabular}{@{}l|ccccc@{}}
+  \toprule
+  \textbf{Fila} & \textbf{a} & \textbf{i} & \textbf{u} & \textbf{e} & \textbf{o} \\
+  \midrule
+  Vocales & あ (\emph{a}) & い (\emph{i}) & う (\emph{u}) & え (\emph{e}) & お (\emph{o}) \\
+  k- & か (\emph{ka}) & き (\emph{ki}) & く (\emph{ku}) & け (\emph{ke}) & こ (\emph{ko}) \\
+  s- & さ (\emph{sa}) & し (\emph{shi}) & す (\emph{su}) & せ (\emph{se}) & そ (\emph{so}) \\
+  t- & た (\emph{ta}) & ち (\emph{chi}) & つ (\emph{tsu}) & て (\emph{te}) & と (\emph{to}) \\
+  n- & な (\emph{na}) & に (\emph{ni}) & ぬ (\emph{nu}) & ね (\emph{ne}) & の (\emph{no}) \\
+  h- & は (\emph{ha}) & ひ (\emph{hi}) & ふ (\emph{fu}) & へ (\emph{he}) & ほ (\emph{ho}) \\
+  m- & ま (\emph{ma}) & み (\emph{mi}) & む (\emph{mu}) & め (\emph{me}) & も (\emph{mo}) \\
+  y- & や (\emph{ya}) & — & ゆ (\emph{yu}) & — & よ (\emph{yo}) \\
+  r- & ら (\emph{ra}) & り (\emph{ri}) & る (\emph{ru}) & れ (\emph{re}) & ろ (\emph{ro}) \\
+  w- & わ (\emph{wa}) & — & — & — & を (\emph{wo/o}) \\
+  Nasal & \multicolumn{5}{c}{ん (\emph{n}) — siempre 1 mora; nunca inicia palabra} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Parejas visualmente confundibles}
+
+\begin{center}
+\begin{tabular}{@{}cp{11.5cm}@{}}
+  \toprule
+  \textbf{Grupo} & \textbf{Pista visual para distinguirlos} \\
+  \midrule
+  ぬ / め & \textbf{ぬ} (\emph{nu}) termina en un rulo (``\emph{nu}do''); \textbf{め} (\emph{me}) termina abierto sin rulo. \\
+  わ / れ / ね & Los tres empiezan con palo vertical y zigzag: \textbf{わ} (\emph{wa}) baja redondeado y abierto; \textbf{れ} (\emph{re}) sale hacia fuera; \textbf{ね} (\emph{ne}) termina en rulo. \\
+  る / ろ & \textbf{る} (\emph{ru}) lleva un rulo final (``\emph{ru}lo''); \textbf{ろ} (\emph{ro}) queda abierto (parece un ``3''). \\
+  さ / き & \textbf{さ} (\emph{sa}) tiene \textbf{1} trazo horizontal; \textbf{き} (\emph{ki}) tiene \textbf{2} trazos horizontales. \\
+  は / ほ & \textbf{は} (\emph{ha}) tiene \textbf{1} trazo horizontal a la derecha; \textbf{ほ} (\emph{ho}) tiene \textbf{2} y no sobresale por arriba. \\
+  ち / ら & \textbf{ち} (\emph{chi}) parece un ``5'' atravesado; \textbf{ら} (\emph{ra}) lleva una rayita superior separada. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Sonidos derivados: \emph{dakuten} (゛) y \emph{handakuten} (゜)}
+
+Al añadir dos comillas (\emph{dakuten}, ゛) o un pequeño círculo (\emph{handakuten}, ゜) se forman las consonantes sonoras y la serie \emph{p-}.
+
+\begin{center}
+\begin{tabular}{@{}l|ccccc@{}}
+  \toprule
+  \textbf{Fila} & \textbf{a} & \textbf{i} & \textbf{u} & \textbf{e} & \textbf{o} \\
+  \midrule
+  g- (か + ゛) & が (\emph{ga}) & ぎ (\emph{gi}) & ぐ (\emph{gu}) & げ (\emph{ge}) & ご (\emph{go}) \\
+  z- (さ + ゛) & ざ (\emph{za}) & じ (\emph{ji}) & ず (\emph{zu}) & ぜ (\emph{ze}) & ぞ (\emph{zo}) \\
+  d- (た + ゛) & だ (\emph{da}) & ぢ (\emph{ji*}) & づ (\emph{zu*}) & で (\emph{de}) & ど (\emph{do}) \\
+  b- (は + ゛) & ば (\emph{ba}) & び (\emph{bi}) & ぶ (\emph{bu}) & べ (\emph{be}) & ぼ (\emph{bo}) \\
+  p- (は + ゜) & ぱ (\emph{pa}) & ぴ (\emph{pi}) & ぷ (\emph{pu}) & ぺ (\emph{pe}) & ぽ (\emph{po}) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{quote}
+\textbf{Nota sobre ぢ / づ y ぎ / げ:} en japonés estándar actual, ぢ suena igual que じ (\emph{ji}) y づ suena igual que ず (\emph{zu}). Casi todas las palabras usan じ y ず; ぢ / づ solo aparecen en casos puntuales (por ejemplo, つづく, ``continuar''). Además, ぎ y げ se pronuncian siempre suaves (\emph{gui}, \emph{gue}), nunca como \emph{j}.
+\end{quote}
+
+\section{Combinaciones \emph{yōon} (1 mora)}
+
+Se forman uniendo una consonante de la columna \textbf{-i} con ゃ, ゅ o ょ en tamaño \textbf{pequeño}. Cada combinación cuenta como una sola mora.
+
+\begin{center}
+\begin{tabular}{@{}lll|lll@{}}
+  \toprule
+  きゃ (\emph{kya}) & きゅ (\emph{kyu}) & きょ (\emph{kyo}) & ぎゃ (\emph{gya}) & ぎゅ (\emph{gyu}) & ぎょ (\emph{gyo}) \\
+  しゃ (\emph{sha}) & しゅ (\emph{shu}) & しょ (\emph{sho}) & じゃ (\emph{ja}) & じゅ (\emph{ju}) & じょ (\emph{jo}) \\
+  ちゃ (\emph{cha}) & ちゅ (\emph{chu}) & ちょ (\emph{cho}) & びゃ (\emph{bya}) & びゅ (\emph{byu}) & びょ (\emph{byo}) \\
+  にゃ (\emph{nya}) & にゅ (\emph{nyu}) & にょ (\emph{nyo}) & ぴゃ (\emph{pya}) & ぴゅ (\emph{pyu}) & ぴょ (\emph{pyo}) \\
+  ひゃ (\emph{hya}) & ひゅ (\emph{hyu}) & ひょ (\emph{hyo}) & みゃ (\emph{mya}) & みゅ (\emph{myu}) & みょ (\emph{myo}) \\
+  りゃ (\emph{rya}) & りゅ (\emph{ryu}) & りょ (\emph{ryo}) & \multicolumn{3}{c}{Contraste: びよういん $\neq$ びょういん} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Contraste de tamaño:} び\textbf{よ}ういん (\emph{biyōin}, 5 moras) = peluquería, frente a び\textbf{ょ}ういん (\emph{byōin}, 4 moras) = hospital.
+
+\section{Tres lecturas especiales cuando actúan como partículas}
+
+En el \emph{hiragana} moderno solo existen tres excepciones de lectura, y únicamente ocurren cuando el carácter funciona como \textbf{partícula gramatical}:
+
+\begin{center}
+\begin{tabular}{@{}cclp{6.8cm}@{}}
+  \toprule
+  \textbf{Partícula} & \textbf{Se lee} & \textbf{Función} & \textbf{Ejemplo} \\
+  \midrule
+  は & \textbf{wa} & Tema de la oración & わたし\textbf{は} がくせいです。 (\emph{watashi wa gakusei desu}) — Yo soy estudiante. \\
+  へ & \textbf{e} & Dirección / destino & にほん\textbf{へ} いきます。 (\emph{nihon e ikimasu}) — Voy a Japón. \\
+  を & \textbf{o} & Objeto directo & みず\textbf{を} のみます。 (\emph{mizu o nomimasu}) — Bebo agua. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Primer banco de lectura real (sin \emph{rōmaji})}
+
+Lee cada palabra en voz alta tapando la traducción para entrenar el reconocimiento directo.
+
+\begin{center}
+\begin{tabular}{@{}ll@{\hspace{3em}}ll@{}}
+  \toprule
+  \textbf{Hiragana} & \textbf{Español} & \textbf{Hiragana} & \textbf{Español} \\
+  \midrule
+  あお & azul & ともだち & amigo/a \\
+  あか & rojo & にほん & Japón \\
+  いえ & casa & せんせい & profesor/a \\
+  えき & estación & がくせい & estudiante \\
+  ねこ & gato & でんしゃ & tren \\
+  いぬ & perro & しゃしん & fotografía \\
+  やま & montaña & りょこう & viaje \\
+  かわ & río & びょういん & hospital \\
+  みず & agua & たべます & comer \\
+  ほん & libro & のみます & beber \\
+  いきます & ir & きます & venir \\
+  みます & ver & ききます & escuchar \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Tabla completa de Hiragana (resumen)}
+
+\subsection{Básicos, \emph{dakuten} y \emph{handakuten}}
+
+\begin{center}
+\begin{tabular}{@{}l|ccccc@{}}
+  \toprule
+  \textbf{Fila} & \textbf{a} & \textbf{i} & \textbf{u} & \textbf{e} & \textbf{o} \\
+  \midrule
+  Vocales & あ (\emph{a}) & い (\emph{i}) & う (\emph{u}) & え (\emph{e}) & お (\emph{o}) \\
+  k- & か (\emph{ka}) & き (\emph{ki}) & く (\emph{ku}) & け (\emph{ke}) & こ (\emph{ko}) \\
+  s- & さ (\emph{sa}) & し (\emph{shi}) & す (\emph{su}) & せ (\emph{se}) & そ (\emph{so}) \\
+  t- & た (\emph{ta}) & ち (\emph{chi}) & つ (\emph{tsu}) & て (\emph{te}) & と (\emph{to}) \\
+  n- & な (\emph{na}) & に (\emph{ni}) & ぬ (\emph{nu}) & ね (\emph{ne}) & の (\emph{no}) \\
+  h- & は (\emph{ha}) & ひ (\emph{hi}) & ふ (\emph{fu}) & へ (\emph{he}) & ほ (\emph{ho}) \\
+  m- & ま (\emph{ma}) & み (\emph{mi}) & む (\emph{mu}) & め (\emph{me}) & も (\emph{mo}) \\
+  y- & や (\emph{ya}) & — & ゆ (\emph{yu}) & — & よ (\emph{yo}) \\
+  r- & ら (\emph{ra}) & り (\emph{ri}) & る (\emph{ru}) & れ (\emph{re}) & ろ (\emph{ro}) \\
+  w- & わ (\emph{wa}) & — & — & — & を (\emph{wo/o}) \\
+  Nasal & \multicolumn{5}{c}{ん (\emph{n})} \\
+  \midrule
+  g- & が (\emph{ga}) & ぎ (\emph{gi}) & ぐ (\emph{gu}) & げ (\emph{ge}) & ご (\emph{go}) \\
+  z- & ざ (\emph{za}) & じ (\emph{ji}) & ず (\emph{zu}) & ぜ (\emph{ze}) & ぞ (\emph{zo}) \\
+  d- & だ (\emph{da}) & ぢ (\emph{ji*}) & づ (\emph{zu*}) & で (\emph{de}) & ど (\emph{do}) \\
+  b- & ば (\emph{ba}) & び (\emph{bi}) & ぶ (\emph{bu}) & べ (\emph{be}) & ぼ (\emph{bo}) \\
+  p- & ぱ (\emph{pa}) & ぴ (\emph{pi}) & ぷ (\emph{pu}) & ぺ (\emph{pe}) & ぽ (\emph{po}) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Combinaciones \emph{yōon} (33 combinaciones)}
+
+\begin{center}
+\begin{tabular}{@{}lll|lll@{}}
+  \toprule
+  きゃ (\emph{kya}) & きゅ (\emph{kyu}) & きょ (\emph{kyo}) & ぎゃ (\emph{gya}) & ぎゅ (\emph{gyu}) & ぎょ (\emph{gyo}) \\
+  しゃ (\emph{sha}) & しゅ (\emph{shu}) & しょ (\emph{sho}) & じゃ (\emph{ja}) & じゅ (\emph{ju}) & じょ (\emph{jo}) \\
+  ちゃ (\emph{cha}) & ちゅ (\emph{chu}) & ちょ (\emph{cho}) & びゃ (\emph{bya}) & びゅ (\emph{byu}) & びょ (\emph{byo}) \\
+  にゃ (\emph{nya}) & にゅ (\emph{nyu}) & にょ (\emph{nyo}) & ぴゃ (\emph{pya}) & ぴゅ (\emph{pyu}) & ぴょ (\emph{pyo}) \\
+  ひゃ (\emph{hya}) & ひゅ (\emph{hyu}) & ひょ (\emph{hyo}) & みゃ (\emph{mya}) & みゅ (\emph{myu}) & みょ (\emph{myo}) \\
+  りゃ (\emph{rya}) & りゅ (\emph{ryu}) & りょ (\emph{ryo}) & & & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Recordatorio de partículas:} cuando actúan como partícula gramatical, \textbf{は} se lee \emph{wa}, \textbf{へ} se lee \emph{e} y \textbf{を} se lee \emph{o}.
+
+\end{document}
