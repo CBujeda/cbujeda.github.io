@@ -1,0 +1,3 @@
+[submodule "wikib"]
+	path = wikib
+	url = https://github.com/CBujeda/WikiB.git
