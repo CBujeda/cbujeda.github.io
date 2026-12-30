@@ -1,0 +1,38 @@
+/* Styles for embedded PDF (.pdf) documents and companion LaTeX PDF viewers. /
+   Estilos para documentos PDF (.pdf) incrustados y visores PDF acompañantes de LaTeX. */
+
+.latex-pdf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+}
+
+a.latex-btn,
+a.latex-btn:visited,
+.latex-btn {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--fg);
+  background-color: var(--bg);
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a.latex-btn:hover,
+a.latex-btn:focus,
+.latex-btn:hover,
+.latex-btn:focus {
+  background-color: var(--hover-bg);
+  color: var(--hover-fg);
+}
+
+.latex-pdf-viewer {
+  width: 100%;
+  max-width: 100%;
+}

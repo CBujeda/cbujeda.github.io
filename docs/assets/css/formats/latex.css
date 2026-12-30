@@ -1,0 +1,292 @@
+/* Styles for LaTeX documents compiled to HTML via make4ht/htlatex or WikiB native converter. /
+   Estilos para documentos LaTeX compilados a HTML mediante make4ht/htlatex o el conversor nativo de WikiB. */
+
+/* Preserve monospace Latin while providing crisp CJK fallback for Japanese lessons. /
+   Conserva monoespaciada latina con respaldo CJK nítido para lecciones de japonés. */
+.latex-html-content {
+  font-family: "Courier New", Courier, Consolas, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", monospace;
+}
+
+.latex-html-content p:empty {
+  display: none;
+}
+
+/* Align TeX4ht enumitem/description <dt>/<dd> pairs on the same line via 2-column grid. /
+   Alinea pares <dt>/<dd> de enumitem/description de TeX4ht en la misma línea con grid de 2 columnas. */
+.latex-html-content dl.enumerate-enumitem,
+.latex-html-content dl.description {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.45rem 0.75rem;
+  margin: 0 0 1.25rem;
+  align-items: baseline;
+}
+
+.latex-html-content dl.enumerate-enumitem > dt,
+.latex-html-content dl.description > dt {
+  font-weight: bold;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.latex-html-content dl.enumerate-enumitem > dd,
+.latex-html-content dl.description > dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.latex-html-content dl.enumerate-enumitem > dd > p:last-child,
+.latex-html-content dl.description > dd > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Centered TeX4ht tabular wrappers with horizontal scroll and styled header row. /
+   Contenedores tabulares de TeX4ht centrados con scroll horizontal y cabecera destacada. */
+.latex-html-content .center {
+  text-align: center;
+}
+
+.latex-html-content .tabular {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+}
+
+.latex-html-content table.tabular {
+  display: table;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+.latex-html-content table.tabular tr:first-child td {
+  background-color: var(--surface);
+  border-bottom: 2px solid var(--fg);
+}
+
+.latex-html-content table.tabular td p {
+  margin: 0;
+}
+
+.latex-html-content table.tabular tr.cline {
+  display: none;
+}
+
+/* High-contrast dialogue/quote boxes and spacious furigana (<ruby>/<rt>). /
+   Cajas de diálogo/cita con alto contraste y furigana (<ruby>/<rt>) espaciado. */
+.latex-html-content blockquote.quote {
+  color: var(--fg);
+  line-height: 1.9;
+  padding: 1rem 1.25rem;
+}
+
+.latex-html-content blockquote.quote > p:last-child {
+  margin-bottom: 0;
+}
+
+.latex-html-content ruby {
+  ruby-align: center;
+  line-height: 2;
+}
+
+.latex-html-content rt {
+  font-size: 0.62em;
+  color: var(--muted);
+  font-weight: normal;
+}
+
+/* Title metadata block / Bloque de metadatos del título */
+.latex-html-content .maketitle .titleHead {
+  display: none;
+}
+
+.latex-html-content .maketitle {
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Table of contents / Tabla de contenidos */
+.latex-html-content .tableofcontents {
+  margin: 1rem 0 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+}
+
+.latex-html-content .tableofcontents .sectionToc {
+  display: block;
+  font-weight: bold;
+  margin-top: 0.25rem;
+}
+
+.latex-html-content .tableofcontents .subsectionToc {
+  display: block;
+  margin-left: 1.25rem;
+}
+
+/* Figures and captions / Figuras y leyendas */
+.latex-html-content figure,
+.latex-html-content .figure {
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+  text-align: center;
+}
+
+.latex-html-content figcaption,
+.latex-html-content .caption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.latex-html-content img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+/* Display figure images centered at natural crisp aspect ratio (overrides TeX4ht pixel attributes). /
+   Muestra imágenes de figuras centradas con relación de aspecto natural (anula atributos de píxel de TeX4ht). */
+.latex-html-content figure img,
+.latex-html-content .figure img {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Invert vector diagrams only when theme sets --latex-svg-filter; keep PNG photos untouched. /
+   Invierte solo diagramas vectoriales cuando el tema define --latex-svg-filter; preserva fotos PNG. */
+.latex-html-content img[src$=".svg"] {
+  filter: var(--latex-svg-filter, none);
+}
+
+/* Display math blocks (classic TeX4ht and MathJax/KaTeX output) /
+   Bloques matemáticos de visualización (salida TeX4ht clásica y MathJax/KaTeX) */
+.latex-html-content table.equation,
+.latex-html-content div.math-display,
+.latex-html-content div.par-math-display {
+  width: 100%;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+.latex-html-content table.equation,
+.latex-html-content table.equation td {
+  border: none;
+  background: transparent;
+}
+
+.latex-html-content .mathjax-env {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  margin: 1rem 0;
+  padding: 0.25rem 0;
+  text-align: center;
+}
+
+/* Verbatim blocks / Bloques verbatim */
+.latex-html-content pre.verbatim {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+}
+
+/* Listings code blocks and line-number gutter /
+   Bloques de código listings y columna de numeración de líneas */
+.latex-html-content pre.lstlisting {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+  line-height: 1.5;
+  font-weight: normal;
+}
+
+.latex-html-content pre.lstlisting .label {
+  display: inline-block;
+  min-width: 2.5ch;
+  margin-right: 1.25ch;
+  padding-right: 0.75ch;
+  border-right: 1px solid var(--muted);
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.8em;
+  font-weight: normal;
+  font-style: normal;
+  user-select: none;
+}
+
+.latex-html-content pre.lstlisting .label a {
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  font-weight: normal;
+}
+
+.latex-html-content pre.lstlisting .label .ecrm-0600 {
+  font-size: 1em;
+  font-weight: normal;
+  font-style: normal;
+  color: inherit;
+}
+
+/* Adapt TeX4ht's hard-coded black foreground in dark themes. /
+   Adapta el color negro fijo de TeX4ht en temas oscuros. */
+.latex-html-content pre.lstlisting span[style*="color:#000000"] {
+  color: var(--latex-code-fg, #000000) !important;
+}
+
+/* TeX4ht inline typography helpers (bold, italic, oblique, small-caps, tiny, LuaLaTeX rm-lm*). /
+   Ayudantes tipográficos en línea de TeX4ht (negrita, cursiva, oblicua, versalitas, pequeño, LuaLaTeX rm-lm*). */
+.latex-html-content [class^="ecbx-"],
+.latex-html-content [class^="cmbx-"],
+.latex-html-content [class^="lmbx-"],
+.latex-html-content [class^="rm-lmbx-"] {
+  font-weight: bold;
+}
+
+.latex-html-content [class^="ecti-"],
+.latex-html-content [class^="ecit-"],
+.latex-html-content [class^="cmti-"],
+.latex-html-content [class^="rm-lmri-"],
+.latex-html-content [class^="rm-lmro-"] {
+  font-style: italic;
+}
+
+.latex-html-content [class^="ecsl-"],
+.latex-html-content [class^="cmsl-"] {
+  font-style: oblique;
+}
+
+.latex-html-content [class^="ecsc-"],
+.latex-html-content [class^="cmcsc-"],
+.latex-html-content [class^="rm-lmcsc-"] {
+  font-variant: small-caps;
+}
+
+.latex-html-content .ecrm-0600 {
+  font-size: 0.75em;
+  font-weight: normal;
+}
+
+.latex-html-content .rm-lmr-8,
+.latex-html-content .rm-lmr-9 {
+  font-size: 0.88em;
+}
+
+.latex-html-content .rm-lmr-10 {
+  font-size: 0.94em;
+}
+
+.latex-html-content .rm-lmr-12x-x-120 {
+  font-size: 1.75em;
+  line-height: 1.2;
+}

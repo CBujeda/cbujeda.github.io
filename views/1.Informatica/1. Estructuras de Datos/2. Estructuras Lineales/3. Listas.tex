@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\lstset{
+  language=C++,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{teal},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{black!20},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Listas\\Variantes enlazadas, iteradores e implementación en C++}
+\author{Informática --- Estructuras de Datos}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Concepto de Lista posicional}
+
+A diferencia de las pilas y las colas (que restringen el acceso a los extremos), una \textbf{lista} es una secuencia lineal en la que se puede insertar, consultar y eliminar elementos en \textbf{cualquier posición}.
+
+En las listas enlazadas no existe acceso aleatorio por índice en $O(1)$ (no se puede calcular la dirección del elemento $i$ con aritmética de punteros). En su lugar, las posiciones se representan mediante \textbf{iteradores}: objetos ligeros que encapsulan un puntero a un nodo concreto y permiten avanzar, retroceder y operar en $O(1)$ alrededor de esa posición.
+
+\section{Especificación del TAD \texttt{Lista<T>}}
+
+\begin{itemize}
+  \item \textbf{Dominio:} secuencias finitas $[e_0, e_1, \dots, e_{n-1}]$ de elementos de tipo \texttt{T} ($n \ge 0$), junto con un rango semiabierto de iteradores $[\texttt{inicio()}, \texttt{fin()})$.
+  \item \textbf{Invariante:} \texttt{fin()} actúa como posición sentinela \emph{posterior al último elemento} (no desreferenciable). La lista tiene exactamente \texttt{tam\_} nodos de datos enlazados de forma consistente en ambos sentidos (en una lista doble).
+  \item \textbf{Operaciones principales:}
+    \begin{itemize}
+      \item \texttt{insertar(pos, x)} (modificadora): inserta $x$ \emph{antes} del iterador \texttt{pos} y devuelve un iterador al nuevo elemento. No invalida los demás iteradores.
+      \item \texttt{eliminar(pos)} (modificadora): con \texttt{pos != fin()}, elimina el elemento apuntado y devuelve el iterador al siguiente. Solo invalida el iterador eliminado.
+      \item \texttt{insertarInicio(x)} / \texttt{insertarFinal(x)}: casos particulares de \texttt{insertar} en \texttt{inicio()} y \texttt{fin()}.
+      \item \texttt{inicio()} / \texttt{fin()} (observadoras): devuelven iteradores al primer elemento y al límite final, respectivamente.
+      \item \texttt{estaVacia()} y \texttt{tamano()} (observadoras): consultan si $n = 0$ y devuelven $n$.
+    \end{itemize}
+\end{itemize}
+
+\section{Variantes de listas enlazadas}
+
+\begin{enumerate}
+  \item \textbf{Lista simplemente enlazada:} cada nodo almacena \texttt{dato} y un único puntero \texttt{sig}. Ocupa menos memoria, pero solo permite recorrer hacia delante y borrar un nodo requiere conocer el nodo anterior.
+  \item \textbf{Lista doblemente enlazada:} cada nodo guarda \texttt{ant}, \texttt{dato} y \texttt{sig}. Permite recorrer en ambos sentidos y borrar cualquier nodo conocido en $O(1)$, a costa de un puntero extra por nodo.
+  \item \textbf{Lista circular doblemente enlazada con nodo centinela:} añade un único nodo ficticio \texttt{centinela\_} cuyos punteros cierran el anillo (\texttt{centinela\_->sig} es el primer elemento y \texttt{centinela\_->ant} es el último; cuando la lista está vacía, ambos apuntan a \texttt{centinela\_}). Esta decisión elimina todos los casos especiales de lista vacía, primer elemento y último elemento.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/listas_variantes.png}
+  \caption{Comparación estructural entre lista simple, lista doble y lista circular doble con nodo centinela.}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{@{}p{3.6cm}p{2.7cm}p{2.9cm}p{2.9cm}p{2.7cm}@{}}
+  \toprule
+  \textbf{Operación} & \textbf{Simple} & \textbf{Doble (con cent.)} & \textbf{Vector contiguo} & \textbf{Nota} \\
+  \midrule
+  Acceso por índice $[i]$ & $O(n)$ & $O(n)$ & $O(1)$ & Ventaja del vector \\
+  Insertar al inicio & $O(1)$ & $O(1)$ & $O(n)$ & Desplaza vector \\
+  Insertar al final & $O(n)$ / $O(1)^*$ & $O(1)$ & $O(1)$ amort. & $^*$Con puntero cola \\
+  Insertar con iterador & $O(1)$ tras \texttt{pos} & $O(1)$ antes de \texttt{pos} & $O(n)$ & Sin desplazar nodos \\
+  Eliminar con iterador & $O(n)$ sin \texttt{ant} & $O(1)$ & $O(n)$ & 2 reenlaces en doble \\
+  Recorrido secuencial & $O(n)$ lento & $O(n)$ lento & $O(n)$ muy rápido & Caché contigua \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Mecánica de reenlaces de punteros}
+
+En una lista doblemente enlazada con centinela, \textbf{todo} nodo válido tiene siempre un antecesor \texttt{A = B->ant} no nulo y un sucesor no nulo. Por eso, insertar un nuevo nodo \texttt{X} antes de \texttt{B} se reduce siempre a cuatro asignaciones, en un orden seguro para no perder referencias:
+\begin{enumerate}
+  \item \texttt{X->ant = A}
+  \item \texttt{X->sig = B}
+  \item \texttt{A->sig = X}
+  \item \texttt{B->ant = X}
+\end{enumerate}
+
+Eliminar un nodo \texttt{X} (distinto del centinela) se reduce a dos asignaciones y la liberación de memoria: \texttt{A->sig = B}, \texttt{B->ant = A} y \texttt{delete X}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/lista_doble_operaciones.png}
+  \caption{Reenlaces exactos en inserción antes de \texttt{B} y eliminación del nodo \texttt{X} en una lista doblemente enlazada.}
+\end{figure}
+
+\section{Implementación en C++}
+
+\subsection{Lista circular doblemente enlazada con centinela (\texttt{ListaDoble.hpp})}
+
+\begin{lstlisting}[language=C++]
+#ifndef LISTA_DOBLE_HPP
+#define LISTA_DOBLE_HPP
+
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
+
+template <typename T>
+class ListaDoble {
+private:
+    struct Nodo {
+        T dato{};
+        Nodo* ant = nullptr;
+        Nodo* sig = nullptr;
+
+        Nodo() = default;
+        Nodo(T d, Nodo* a, Nodo* s) : dato(std::move(d)), ant(a), sig(s) {}
+    };
+
+public:
+    class Iterador {
+    public:
+        explicit Iterador(Nodo* ptr = nullptr) noexcept : actual_(ptr) {}
+
+        T& operator*() const { return actual_->dato; }
+        T* operator->() const { return &actual_->dato; }
+
+        Iterador& operator++() noexcept {
+            actual_ = actual_->sig;
+            return *this;
+        }
+
+        Iterador& operator--() noexcept {
+            actual_ = actual_->ant;
+            return *this;
+        }
+
+        bool operator==(const Iterador& otro) const noexcept {
+            return actual_ == otro.actual_;
+        }
+
+        bool operator!=(const Iterador& otro) const noexcept {
+            return actual_ != otro.actual_;
+        }
+
+    private:
+        friend class ListaDoble<T>;
+        Nodo* actual_;
+    };
+
+    ListaDoble() : centinela_(new Nodo()) {
+        centinela_->sig = centinela_;
+        centinela_->ant = centinela_;
+    }
+
+    ~ListaDoble() noexcept {
+        limpiar();
+        delete centinela_;
+    }
+
+    ListaDoble(const ListaDoble& otra) : ListaDoble() {
+        for (const Nodo* p = otra.centinela_->sig; p != otra.centinela_; p = p->sig) {
+            insertarFinal(p->dato);
+        }
+    }
+
+    ListaDoble& operator=(const ListaDoble& otra) {
+        if (this != &otra) {
+            ListaDoble copia(otra);
+            intercambiar(copia);
+        }
+        return *this;
+    }
+
+    ListaDoble(ListaDoble&& otra) noexcept : ListaDoble() {
+        intercambiar(otra);
+    }
+
+    ListaDoble& operator=(ListaDoble&& otra) noexcept {
+        if (this != &otra) {
+            limpiar();
+            intercambiar(otra);
+        }
+        return *this;
+    }
+
+    Iterador inicio() noexcept { return Iterador(centinela_->sig); }
+    Iterador fin() noexcept { return Iterador(centinela_); }
+
+    bool estaVacia() const noexcept { return tam_ == 0; }
+    std::size_t tamano() const noexcept { return tam_; }
+
+    // Inserta un nuevo nodo ANTES de pos en O(1) sin casos especiales
+    Iterador insertar(Iterador pos, T valor) {
+        Nodo* siguiente = pos.actual_;
+        Nodo* anterior = siguiente->ant;
+        Nodo* nuevo = new Nodo(std::move(valor), anterior, siguiente);
+        anterior->sig = nuevo;
+        siguiente->ant = nuevo;
+        ++tam_;
+        return Iterador(nuevo);
+    }
+
+    // Elimina el nodo apuntado por pos en O(1) y devuelve el siguiente
+    Iterador eliminar(Iterador pos) {
+        if (pos.actual_ == centinela_) {
+            throw std::out_of_range("eliminar() sobre iterador fin()");
+        }
+        Nodo* borrar = pos.actual_;
+        Nodo* anterior = borrar->ant;
+        Nodo* siguiente = borrar->sig;
+        anterior->sig = siguiente;
+        siguiente->ant = anterior;
+        delete borrar;
+        --tam_;
+        return Iterador(siguiente);
+    }
+
+    void insertarInicio(T valor) { insertar(inicio(), std::move(valor)); }
+    void insertarFinal(T valor) { insertar(fin(), std::move(valor)); }
+
+    void limpiar() noexcept {
+        Nodo* p = centinela_->sig;
+        while (p != centinela_) {
+            Nodo* borrar = p;
+            p = p->sig;
+            delete borrar;
+        }
+        centinela_->sig = centinela_;
+        centinela_->ant = centinela_;
+        tam_ = 0;
+    }
+
+    void intercambiar(ListaDoble& otra) noexcept {
+        std::swap(centinela_, otra.centinela_);
+        std::swap(tam_, otra.tam_);
+    }
+
+private:
+    Nodo* centinela_ = nullptr;
+    std::size_t tam_ = 0;
+};
+
+#endif // LISTA_DOBLE_HPP
+\end{lstlisting}
+
+\subsection{Ejemplo de uso desde el cliente (\texttt{main.cpp})}
+
+\begin{lstlisting}[language=C++]
+#include "ListaDoble.hpp"
+
+#include <iostream>
+#include <string>
+
+int main() {
+    ListaDoble<std::string> lista;
+    lista.insertarFinal("A");
+    lista.insertarFinal("C");
+
+    // Inserta "B" justo antes de "C"
+    auto it = lista.inicio();
+    ++it; // Ahora apunta a "C"
+    lista.insertar(it, "B");
+
+    // Elimina "B" y recorre hacia delante
+    --it; // Ahora apunta a "B"
+    lista.eliminar(it);
+
+    for (auto p = lista.inicio(); p != lista.fin(); ++p) {
+        std::cout << *p << ' ';
+    }
+    std::cout << '\n'; // Salida: A C
+    return 0;
+}
+\end{lstlisting}
+
+\section{Equivalentes en la STL y localidad de caché}
+
+\begin{itemize}
+  \item \textbf{\texttt{std::list<T>}} (\texttt{<list>}): lista doblemente enlazada con estabilidad de iteradores y referencias; incluye operaciones propias como \texttt{splice} (transferir subrangos en $O(1)$ sin copiar elementos).
+  \item \textbf{\texttt{std::forward\_list<T>}} (\texttt{<forward\_list>}): lista simplemente enlazada pensada para minimizar el uso de memoria (ofrece \texttt{insert\_after} y \texttt{erase\_after}).
+  \item \textbf{¿Lista o \texttt{std::vector}?} Aunque sobre el papel insertar en medio cuesta $O(1)$ en lista y $O(n)$ en vector, los procesadores modernos favorecen enormemente la memoria contigua. Por eso, salvo que se necesiten \emph{estabilidad estricta de iteradores/referencias} o frecuentes operaciones \texttt{splice}, \texttt{std::vector} suele rendir mejor para tamaños pequeños o medianos.
+\end{itemize}
+
+\section{Resumen}
+
+\begin{itemize}
+  \item Una \textbf{lista enlazada} ofrece inserción y eliminación en $O(1)$ en cualquier posición conocida mediante un \textbf{iterador}, sin desplazar el resto de elementos.
+  \item El uso de un \textbf{nodo centinela circular} en la lista doblemente enlazada elimina los casos especiales en inserción, eliminación y extremos.
+  \item Carece de acceso aleatorio $O(1)$ y presenta peor localidad de caché que \texttt{std::vector}.
+  \item En C++ estándar se dispone de \texttt{std::list<T>} y \texttt{std::forward\_list<T>}.
+\end{itemize}
+
+\end{document}

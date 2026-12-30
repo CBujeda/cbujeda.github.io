@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
-    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
   <!-- Hoja de estilos desde /assets -->
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
@@ -23,16 +23,49 @@
       <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
     </div>
     <nav aria-label="Hilos de Ariadna">
-      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes de programación/">Lenguajes De Programación</a> / <strong>C++</strong>
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <strong>C++</strong>
     </nav>
   </header>
 
   <aside class="sidebar-indice">
-    <h2><a href="/Informatica/Lenguajes de programación/C++/">Directorio</a></h2>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">Directorio</a></h2>
     <nav aria-label="Archivos del directorio">
       <ul>
         <li>
-          <a href="/Informatica/Lenguajes de programación/C++/Librerias/">Librerias</a>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/">Fundamentos y Sintaxis</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Tipos de Datos</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/">Funciones</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/">Memoria, Punteros y Referencias</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/">Estructuras y Tipos Compuestos</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/">Plantillas y Programación Genérica</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/">Manejo de Errores</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/">Biblioteca Estándar (STL)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/">Entrada, Salida y Ficheros</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/">Concurrencia</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/">Preprocesador, Compilación y Proyectos</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/">Librerías Externas</a>
         </li>
 
       </ul>
@@ -43,10 +76,70 @@
     <h1>C++</h1>
 
 <section class="directory-index" aria-label="Contenido del directorio">
-  
-  <ul>
-  <li>
-    <a href="/Informatica/Lenguajes de programación/C++/Librerias/">Librerias</a>
+  <p>Referencia práctica de <strong>C++ moderno (C++17 / C++20)</strong> orientada a consulta rápida: qué hace cada característica, su sintaxis exacta y ejemplos completos listos para compilar.</p>
+<pre><code class="language-bash">g++ -std=c++20 -Wall -Wextra -Wpedantic -O2 main.cpp -o app
+./app
+</code></pre>
+<blockquote>
+<p><strong>Consejo:</strong> durante el desarrollo, añade <code>-g -fsanitize=address,undefined</code> para detectar accesos fuera de rango, fugas de memoria y comportamiento indefinido al instante.</p>
+</blockquote>
+<h3>Mapa de módulos</h3>
+<table>
+<thead>
+<tr><th style="text-align: left">Módulo</th><th style="text-align: left">Contenido principal</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><strong>1. Fundamentos y Sintaxis</strong></td><td style="text-align: left"><code>main</code>, variables, <code>const</code>/<code>constexpr</code>, operadores, casts y control de flujo</td></tr>
+<tr><td style="text-align: left"><strong>2. Tipos de Datos</strong></td><td style="text-align: left">Enteros (<code>cstdint</code>), flotantes, <code>bool</code>/<code>char</code>, <code>string</code>/<code>string_view</code>, <code>optional</code>/<code>variant</code>/<code>pair</code>/<code>tuple</code></td></tr>
+<tr><td style="text-align: left"><strong>3. Funciones</strong></td><td style="text-align: left">Parámetros, sobrecarga, lambdas, recursión, <code>inline</code>, <code>std::function</code></td></tr>
+<tr><td style="text-align: left"><strong>4. Memoria, Punteros y Referencias</strong></td><td style="text-align: left">Stack vs Heap, RAII, smart pointers y semántica de movimiento</td></tr>
+<tr><td style="text-align: left"><strong>5. Estructuras y Tipos Compuestos</strong></td><td style="text-align: left"><code>struct</code> y <em>padding</em>, <code>enum class</code>, clases, herencia, polimorfismo y operadores</td></tr>
+<tr><td style="text-align: left"><strong>6. Plantillas y Programación Genérica</strong></td><td style="text-align: left">Templates, especialización, variádicas y conceptos C++20</td></tr>
+<tr><td style="text-align: left"><strong>7. Manejo de Errores</strong></td><td style="text-align: left">Excepciones y alternativas sin excepciones</td></tr>
+<tr><td style="text-align: left"><strong>8. Biblioteca Estándar (STL)</strong></td><td style="text-align: left">Contenedores, adaptadores, iteradores, rangos, algoritmos y utilidades</td></tr>
+<tr><td style="text-align: left"><strong>9. Entrada, Salida y Ficheros</strong></td><td style="text-align: left"><code>iostream</code>, <code>iomanip</code>, <code>std::format</code>, <code>fstream</code> y <code>stringstream</code></td></tr>
+<tr><td style="text-align: left"><strong>10. Concurrencia</strong></td><td style="text-align: left"><code>std::thread</code>, <code>jthread</code>, <code>mutex</code>, <code>atomic</code>, <code>async</code>/<code>future</code></td></tr>
+<tr><td style="text-align: left"><strong>11. Preprocesador, Compilación y Proyectos</strong></td><td style="text-align: left">Cabeceras <code>.hpp</code>/<code>.cpp</code>, namespaces, <code>g++</code>, CMake y sanitizers</td></tr>
+<tr><td style="text-align: left"><strong>12. Librerías Externas</strong></td><td style="text-align: left">Raylib (y futuras librerías)</td></tr>
+</tbody>
+</table>
+
+  <ul class="numbered-list">
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/"><span class="item-index">1.</span><span class="item-title">Fundamentos y Sintaxis</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/"><span class="item-index">2.</span><span class="item-title">Tipos de Datos</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/"><span class="item-index">3.</span><span class="item-title">Funciones</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/"><span class="item-index">4.</span><span class="item-title">Memoria, Punteros y Referencias</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/"><span class="item-index">5.</span><span class="item-title">Estructuras y Tipos Compuestos</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/"><span class="item-index">6.</span><span class="item-title">Plantillas y Programación Genérica</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/"><span class="item-index">7.</span><span class="item-title">Manejo de Errores</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/"><span class="item-index">8.</span><span class="item-title">Biblioteca Estándar (STL)</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/"><span class="item-index">9.</span><span class="item-title">Entrada, Salida y Ficheros</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/"><span class="item-index">10.</span><span class="item-title">Concurrencia</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/"><span class="item-index">11.</span><span class="item-title">Preprocesador, Compilación y Proyectos</span></a>
+  </li>
+  <li data-kind="dir">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/"><span class="item-index">12.</span><span class="item-title">Librerías Externas</span></a>
   </li>
 
   </ul>

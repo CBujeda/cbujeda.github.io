@@ -1,0 +1,127 @@
+% !TEX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\ifdefined\HCode
+  \usepackage{fontspec}
+  \newcommand{\furi}[2]{\HCode{<ruby>}#1\HCode{<rt>}#2\HCode{</rt></ruby>}}
+\else
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \usepackage{luatexja-ruby}
+  \setmainfont{Noto Sans}
+  \setmainjfont{Noto Sans CJK JP}
+  \usepackage[a4paper,margin=2.5cm]{geometry}
+  \newcommand{\furi}[2]{\ruby{#1}{#2}}
+\fi
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Módulo 1 — Lección 5\\Diálogos situacionales y primera lectura graduada}
+\author{Curso de Japonés (JLPT N5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+Lee primero cada diálogo \textbf{en voz alta y sin mirar la traducción}. Todos los ejemplos usan exclusivamente el vocabulario, los doce kanji numéricos y la gramática de los Módulos 0 y 1.
+
+\section{Diálogo 1: Presentación en clase}
+
+\begin{quote}
+\textbf{エレナ:} はじめまして。エレナです。スペインから きました。がくせいです。どうぞ よろしく おねがいします。\\[3pt]
+\textbf{たなか:} はじめまして。たなかです。こちらこそ、よろしく おねがいします。エレナさんは だいがくせいですか。\\[3pt]
+\textbf{エレナ:} はい、そうです。にほんごの がくせいです。たなかさんも がくせいですか。\\[3pt]
+\textbf{たなか:} いいえ、ちがいます。わたしは かいしゃいんです。でも、この きょうしつの がくせいじゃありません。せんせいですよ。\\[3pt]
+\textbf{エレナ:} あ、すみません！たなかせんせいですね。
+\end{quote}
+
+\emph{Traducción:}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Elena:} Encantada. Soy Elena. Vengo de España. Soy estudiante. Mucho gusto.
+  \item \textbf{Tanaka:} Encantado. Soy Tanaka. Igualmente, mucho gusto. ¿Eres universitaria, Elena?
+  \item \textbf{Elena:} Sí, así es. Soy estudiante de japonés. ¿Tú también eres estudiante, Tanaka?
+  \item \textbf{Tanaka:} No, no es así. Soy empleado de empresa. Pero en esta aula no soy estudiante: soy el profesor.
+  \item \textbf{Elena:} ¡Ay, disculpe! Usted es el profesor Tanaka, ¿verdad?
+\end{itemize}
+
+\section{Diálogo 2: En una papelería}
+
+\begin{quote}
+\textbf{カルロス:} すみません。これは いくらですか。\\[3pt]
+\textbf{てんいん:} それは にほんの ノートです。\furi{三百}{さんびゃく}\furi{円}{えん}です。\\[3pt]
+\textbf{カルロス:} そうですか。じゃあ、あれは いくらですか。あの くろい ボールペンです。\\[3pt]
+\textbf{てんいん:} あれは \furi{六百八十}{ろっぴゃくはちじゅう}\furi{円}{えん}です。\\[3pt]
+\textbf{カルロス:} この じしょは？\\[3pt]
+\textbf{てんいん:} その じしょは \furi{千八百}{せんはっぴゃく}\furi{円}{えん}です。\\[3pt]
+\textbf{カルロス:} じゃあ、この ノートと その ボールペンを ください。
+\end{quote}
+
+\emph{Traducción:}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{Carlos:} Disculpe, ¿cuánto cuesta esto?
+  \item \textbf{Dependiente:} Eso es un cuaderno japonés. Cuesta 300 yenes.
+  \item \textbf{Carlos:} Ah, ya veo. Entonces, ¿cuánto cuesta aquello? Aquel bolígrafo negro.
+  \item \textbf{Dependiente:} Aquello cuesta 680 yenes.
+  \item \textbf{Carlos:} ¿Y este diccionario?
+  \item \textbf{Dependiente:} Ese diccionario cuesta 1.800 yenes.
+  \item \textbf{Carlos:} Entonces deme este cuaderno y ese bolígrafo, por favor.
+\end{itemize}
+
+\textbf{Fíjate en el cambio de demostrativos:} Carlos señala el diccionario con \textbf{この} (cerca de él) y el dependiente le responde con \textbf{その} (cerca de Carlos). Al pagar en el ejemplo, Carlos pide 「この ノートと その ボールペン」.
+
+\section{Diálogo 3: Un paraguas olvidado}
+
+\begin{quote}
+\textbf{マリア:} あれ、この かさは だれのですか。さとうさんのですか。\\[3pt]
+\textbf{けんじ:} いいえ、さとうさんの じゃありません。さとうさんの かさは あれですよ。あそこの いすの うえの かさです。\\[3pt]
+\textbf{マリア:} じゃあ、これは せんせいのですか。\\[3pt]
+\textbf{けんじ:} きのうは せんせいの じゃありませんでした。あ、わたしのです！すみません。\\[3pt]
+\textbf{マリア:} けんじさんの でしたか。はい、どうぞ。\\[3pt]
+\textbf{けんじ:} ありがとうございます。
+\end{quote}
+
+\emph{Traducción:}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{María:} Anda, ¿de quién es este paraguas? ¿Es de Satō?
+  \item \textbf{Kenji:} No, no es de Satō. El paraguas de Satō es aquel de allí. Es el paraguas que está encima de la silla de allí.
+  \item \textbf{María:} Entonces, ¿esto es del profesor?
+  \item \textbf{Kenji:} Ayer no era del profesor. ¡Ah, es el mío! Perdone.
+  \item \textbf{María:} ¿Era el suyo, Kenji? Aquí tiene.
+  \item \textbf{Kenji:} Muchas gracias.
+\end{itemize}
+
+\section{Primera lectura graduada (\emph{Dokkai} inicial)}
+
+Lee esta nota de perfil publicada en el tablón de una escuela de idiomas en Tokio y responde a las preguntas sin mirar las soluciones.
+
+\begin{quote}
+はじめまして。わたしの なまえは パブロです。メキシコじんです。\\
+\furi{二十四}{にじゅうよん}さいです。わたしは ぎんこういん じゃありません。だいがくの がくせいです。\\
+にほんごの きょうしつの ともだちは リーさんです。リーさんは ちゅうごくじんです。リーさんも にほんごの がくせいです。\\
+わたしの じしょは \furi{二千五百}{にせんごひゃく}\furi{円}{えん} でした。リーさんの じしょも \furi{二千五百}{にせんごひゃく}\furi{円}{えん} でした。\\
+どうぞ よろしく おねがいします。
+\end{quote}
+
+\textbf{Preguntas de comprensión:}
+\begin{enumerate}
+  \item ¿De qué país es Pablo y cuál es su ocupación?
+  \item ¿Qué relación tienen Pablo y Ri, y de qué país es Ri?
+  \item ¿Cuánto costó el diccionario de Ri?
+\end{enumerate}
+
+\textbf{Soluciones comentadas:}
+\begin{enumerate}
+  \item Pablo es mexicano (メキシコじん) y es estudiante universitario (だいがくの がくせい), no empleado de banca. Tiene 24 años.
+  \item Ri (リーさん) es compañero/a de la clase de japonés (にほんごの きょうしつの ともだち), también estudiante de japonés, y es de China (ちゅうごくじん).
+  \item Costó 2.500 yenes (二千五百円でした). La partícula \textbf{も} en 「リーさんの じしょも」 indica que costó lo mismo que el de Pablo.
+\end{enumerate}
+
+\end{document}

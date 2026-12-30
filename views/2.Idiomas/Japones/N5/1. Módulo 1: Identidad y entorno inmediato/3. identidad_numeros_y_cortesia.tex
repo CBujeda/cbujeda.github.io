@@ -1,0 +1,157 @@
+% !TEX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\ifdefined\HCode
+  \usepackage{fontspec}
+  \newcommand{\furi}[2]{\HCode{<ruby>}#1\HCode{<rt>}#2\HCode{</rt></ruby>}}
+\else
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \usepackage{luatexja-ruby}
+  \setmainfont{Noto Sans}
+  \setmainjfont{Noto Sans CJK JP}
+  \usepackage[a4paper,margin=2.5cm]{geometry}
+  \newcommand{\furi}[2]{\ruby{#1}{#2}}
+\fi
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Módulo 1 — Lección 3\\Identidad, nacionalidades, sufijos y números (0–9.999)}
+\author{Curso de Japonés (JLPT N5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+Para completar tu capacidad de presentarte y preguntar precios en situaciones reales necesitas tres piezas clave: el patrón de \textbf{país / idioma / nacionalidad}, los \textbf{sufijos de trato} y el sistema de \textbf{números hasta 9.999} con sus cinco excepciones fonéticas.
+
+\section{Países, idiomas y nacionalidades}
+
+En español a menudo usamos la misma palabra para el gentilicio y el idioma («hablo \emph{chino} / soy \emph{chino}»). En japonés se distinguen añadiendo dos sufijos fijos al nombre del país:
+\begin{itemize}
+  \item \textbf{País + じん} = persona / nacionalidad.
+  \item \textbf{País + ご} = idioma.
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  \textbf{Español} & \textbf{País} & \textbf{Nacionalidad (+ じん)} & \textbf{Idioma (+ ご)} \\
+  \midrule
+  Japón & にほん & にほんじん & にほんご \\
+  España & スペイン & スペインじん & スペインご \\
+  China & ちゅうごく & ちゅうごくじん & ちゅうごくご \\
+  Corea del Sur & かんこく & かんこくじん & かんこくご \\
+  Francia & フランス & フランスじん & フランスご \\
+  Alemania & ドイツ & ドイツじん & ドイツご \\
+  Italia & イタリア & イタリアじん & イタリアご \\
+  EE. UU. / Reino Unido & アメリカ / イギリス & アメリカじん / イギリスじん & えいご (inglés)* \\
+  México & メキシコ & メキシコじん & スペインご \\
+  Brasil & ブラジル & ブラジルじん & ポルトガルご \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{*Excepción muy frecuente:} el idioma inglés se dice \textbf{えいご} (no アメリカご ni イギリスご).
+
+\section{Sufijos de cortesía al nombrar personas}
+
+En Japón, llamar a un adulto solo por su nombre de pila o por su apellido sin sufijo resulta demasiado directo salvo que haya mucha confianza.
+
+\begin{center}
+\begin{tabular}{@{}lp{9.8cm}@{}}
+  \toprule
+  \textbf{Sufijo} & \textbf{Uso correcto} \\
+  \midrule
+  \textbf{〜さん} & Equivalente universal de «señor / señora / señorita». Se añade al \textbf{apellido} o al nombre (たなか\textbf{さん}, マリア\textbf{さん}). \textbf{Nunca} se usa con uno mismo. \\
+  \textbf{〜せんせい} & Para profesores, médicos y maestros. Puede ir solo (\textbf{せんせい}) o tras el apellido (やまだ\textbf{せんせい}). Tampoco se usa con uno mismo. \\
+  \textbf{〜くん} & Afectuoso o informal, habitual con chicos jóvenes, compañeros o subordinados. \\
+  \textbf{〜ちゃん} & Diminutivo cariñoso para niños pequeños, mascotas o amigos/as muy cercanos. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{quote}
+\textbf{Regla de oro en presentaciones:} di 「たなか\textbf{さん}は がくせいです」 para hablar de otra persona, pero al presentarte a ti mismo di solo 「カルロスです。」 (sin さん).
+\end{quote}
+
+\section{Números del 0 al 9.999}
+
+\subsection{Números del 0 al 10}
+
+Los números \textbf{4}, \textbf{7} y \textbf{9} tienen dos lecturas. Al contar de forma aislada o al decir precios, se prefieren \textbf{よん}, \textbf{なな} y \textbf{きゅう}.
+
+\begin{center}
+\begin{tabular}{@{}cccc|cccc@{}}
+  \toprule
+  \textbf{N.º} & \textbf{Kanji} & \textbf{Lectura} & \textbf{Alt.} & \textbf{N.º} & \textbf{Kanji} & \textbf{Lectura} & \textbf{Alt.} \\
+  \midrule
+  0 & 〇 / ゼロ & ゼロ / れい & — & 6 & \furi{六}{ろく} & ろく & — \\
+  1 & \furi{一}{いち} & いち & — & 7 & \furi{七}{なな} & なな & しち \\
+  2 & \furi{二}{に} & に & — & 8 & \furi{八}{はち} & はち & — \\
+  3 & \furi{三}{さん} & さん & — & 9 & \furi{九}{きゅう} & きゅう & く \\
+  4 & \furi{四}{よん} & よん & し & 10 & \furi{十}{じゅう} & じゅう & — \\
+  5 & \furi{五}{ご} & ご & — & & & & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Decenas, centenas, millares y las 5 excepciones}
+
+A partir del 11 se construyen por simple suma y multiplicación: 11 = \furi{十一}{じゅういち}, 24 = \furi{二十四}{にじゅうよん}, 99 = \furi{九十九}{きゅうじゅうきゅう}. Para las centenas (\furi{百}{ひゃく}) y los millares (\furi{千}{せん}), ten en cuenta dos reglas:
+\begin{enumerate}
+  \item \textbf{No se antepone いち} delante de 10, 100 ni 1.000: 100 = ひゃく, 1.000 = せん.
+  \item Memoriza las \textbf{cinco excepciones fonéticas} donde la consonante cambia para facilitar la pronunciación.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/excepciones_numeros.png}
+  \caption{Descomposición posicional de un número de cuatro cifras y las cinco excepciones fonéticas de centenas y millares.}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{@{}rcl@{\hspace{3em}}rcl@{}}
+  \toprule
+  \textbf{N.º} & \textbf{Kanji} & \textbf{Lectura} & \textbf{N.º} & \textbf{Kanji} & \textbf{Lectura} \\
+  \midrule
+  100 & 百 & ひゃく & 1.000 & 千 & せん \\
+  200 & 二百 & にひゃく & 2.000 & 二千 & にせん \\
+  \textbf{300} & \textbf{三百} & \textbf{さんびゃく *} & \textbf{3.000} & \textbf{三千} & \textbf{さんぜん *} \\
+  400 & 四百 & よんひゃく & 4.000 & 四千 & よんせん \\
+  500 & 五百 & ごひゃく & 5.000 & 五千 & ごせん \\
+  \textbf{600} & \textbf{六百} & \textbf{ろっぴゃく *} & 6.000 & 六千 & ろくせん \\
+  700 & 七百 & ななひゃく & 7.000 & 七千 & ななせん \\
+  \textbf{800} & \textbf{八百} & \textbf{はっぴゃく *} & \textbf{8.000} & \textbf{八千} & \textbf{はっせん *} \\
+  900 & 九百 & きゅうひゃく & 9.000 & 九千 & きゅうせん \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Usos diarios: precios, edades y teléfonos}
+
+\begin{itemize}
+  \item \textbf{Precios (〜えん, yen):} añade えん al número sin cambios irregulares en la terminación.
+    \begin{itemize}
+      \item 150円 = ひゃくごじゅうえん \quad·\quad 300円 = \textbf{さんびゃくえん} \quad·\quad 1.850円 = せん\textbf{はっぴゃく}ごじゅうえん
+    \end{itemize}
+  \item \textbf{Edades (〜さい, años):} se pregunta con \textbf{なんさいですか} (o cortés: \textbf{おいくつですか}). Vigila estos cuatro casos:
+    \begin{itemize}
+      \item 1 año = \textbf{いっさい} \quad·\quad 8 años = \textbf{はっさい} \quad·\quad 10 años = \textbf{じゅっさい} (o じっさい) \quad·\quad 20 años = \textbf{はたち} (irregular).
+    \end{itemize}
+  \item \textbf{Números de teléfono (〜ばん):} se dictan cifra por cifra. El guion se lee siempre con la partícula \textbf{の}:
+    \begin{itemize}
+      \item 080-1234-5678 = ゼロ・はち・ゼロ \textbf{の} いち・に・さん・よん \textbf{の} ご・ろく・なな・はち。
+    \end{itemize}
+\end{itemize}
+
+\end{document}

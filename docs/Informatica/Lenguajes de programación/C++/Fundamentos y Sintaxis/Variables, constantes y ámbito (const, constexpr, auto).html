@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variables, Constantes y Ámbito (const, Constexpr, Auto)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/">Fundamentos y Sintaxis</a> / <strong>Variables, Constantes y Ámbito (const, Constexpr, Auto)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Estructura%20de%20un%20programa%20y%20main.html">Estructura de Un Programa y Main</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Variables%2C%20constantes%20y%20%C3%A1mbito%20%28const%2C%20constexpr%2C%20auto%29.html" aria-current="page">Variables, Constantes y Ámbito (const, Constexpr, Auto)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Operadores%20y%20conversiones%20%28casts%29.html">Operadores y Conversiones (casts)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Control%20de%20flujo%20%28if%2C%20switch%20y%20bucles%29.html">Control de Flujo (if, Switch y Bucles)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Variables, Constantes y Ámbito (const, Constexpr, Auto)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Una <strong>variable</strong> asocia un nombre y un tipo a una región de memoria dentro de un <strong>ámbito</strong> (<em>scope</em>). Los calificadores <code>const</code>, <code>constexpr</code> y la deducción <code>auto</code> permiten expresar inmutabilidad, cálculo en compilación y código más legible sin perder seguridad de tipos.</p>
+<h2>Sintaxis básica</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-type-prim">int</span> <span class="tok-var">edad</span> <span class="tok-op">=</span> <span class="tok-num">20</span><span class="tok-op">;</span>                    <span class="tok-comment">// Mutable</span>
+<span class="tok-kw-decl">const</span> <span class="tok-type-prim">int</span> <span class="tok-var">maxUsuarios</span> <span class="tok-op">=</span> <span class="tok-num">100</span><span class="tok-op">;</span>      <span class="tok-comment">// Inmutable en tiempo de ejecución</span>
+<span class="tok-kw-decl">constexpr</span> <span class="tok-type-prim">double</span> <span class="tok-var">pi</span> <span class="tok-op">=</span> <span class="tok-num">3.14159265</span><span class="tok-op">;</span> <span class="tok-comment">// Evaluable en tiempo de compilación</span>
+<span class="tok-kw-decl">auto</span> <span class="tok-var">total</span> <span class="tok-op">=</span> <span class="tok-num">42</span><span class="tok-op">;</span>                  <span class="tok-comment">// Deduce int</span>
+<span class="tok-kw-decl">auto</span> <span class="tok-var">ratio</span> <span class="tok-op">=</span> <span class="tok-num">3.5</span><span class="tok-op">;</span>                 <span class="tok-comment">// Deduce double</span>
+<span class="tok-type-prim">int</span> <span class="tok-var">contador</span><span class="tok-op">{</span><span class="tok-num">0</span><span class="tok-op">};</span>                  <span class="tok-comment">// Inicialización uniforme (evita narrowing)</span>
+</code></pre>
+<table>
+<thead>
+<tr><th style="text-align: left">Calificador</th><th style="text-align: left">Cuándo se conoce su valor</th><th style="text-align: left">¿Modificable?</th><th style="text-align: left">Uso típico</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><em>(ninguno)</em></td><td style="text-align: left">Ejecución</td><td style="text-align: left">Sí</td><td style="text-align: left">Contadores, acumuladores, estado local</td></tr>
+<tr><td style="text-align: left"><code>const</code></td><td style="text-align: left">Ejecución o compilación</td><td style="text-align: left">No</td><td style="text-align: left">Parámetros por referencia, valores calculados una vez</td></tr>
+<tr><td style="text-align: left"><code>constexpr</code></td><td style="text-align: left">Compilación (si es posible)</td><td style="text-align: left">No</td><td style="text-align: left">Tamaños de arrays, constantes matemáticas, utilidades puras</td></tr>
+<tr><td style="text-align: left"><code>constinit</code> (C++20)</td><td style="text-align: left">Compilación (solo estáticas/globales)</td><td style="text-align: left">Sí</td><td style="text-align: left">Evitar problemas de orden de inicialización estática</td></tr>
+</tbody>
+</table>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;array&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+
+<span class="tok-kw-decl">constexpr</span> <span class="tok-type-prim">int</span> <span class="tok-fn">cuadrado</span><span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">x</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-var">x</span> <span class="tok-op">*</span> <span class="tok-var">x</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-decl">constexpr</span> <span class="tok-type-prim">int</span> <span class="tok-var">tam</span> <span class="tok-op">=</span> <span class="tok-fn">cuadrado</span><span class="tok-op">(</span><span class="tok-num">4</span><span class="tok-op">);</span> <span class="tok-comment">// 16 en compilación</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">array</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">,</span> <span class="tok-var">tam</span><span class="tok-op">&gt;</span> <span class="tok-var">datos</span><span class="tok-op">{};</span>
+
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">int</span> <span class="tok-var">n</span> <span class="tok-op">=</span> <span class="tok-kw-decl">static_cast</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;(</span><span class="tok-var">datos</span><span class="tok-op">.</span><span class="tok-fn">size</span><span class="tok-op">());</span>
+    <span class="tok-op">{</span>
+        <span class="tok-comment">// Ámbito interno: esta variable solo vive dentro de las llaves</span>
+        <span class="tok-type-prim">int</span> <span class="tok-var">temporal</span> <span class="tok-op">=</span> <span class="tok-var">n</span> <span class="tok-op">*</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Temporal: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">temporal</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-comment">// temporal ya no existe aquí</span>
+
+    <span class="tok-kw-decl">auto</span> <span class="tok-var">mensaje</span> <span class="tok-op">=</span> <span class="tok-str">&quot;Listo&quot;</span><span class="tok-op">;</span> <span class="tok-comment">// const char*</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">mensaje</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot; (&quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">n</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot; elementos)\n&quot;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Inicializa siempre al declarar:</strong> una variable local sin inicializar contiene basura (<em>comportamiento indefinido</em>).</li>
+  <li><strong>Prefiere <code>{}</code></strong> frente a <code>=</code>: <code>int x{3.14};</code> da error de compilación en lugar de truncar silenciosamente a <code>3</code>.</li>
+  <li><strong>Evita el <em>shadowing</em>:</strong> no declares en un bloque interno una variable con el mismo nombre que otra externa (compila con <code>-Wshadow</code>).</li>
+  <li><strong>Usa <code>const</code> por defecto</strong> en variables que no vayan a cambiar.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Estructura%20de%20un%20programa%20y%20main.html">Estructura de Un Programa y Main</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Operadores%20y%20conversiones%20%28casts%29.html">Operadores y Conversiones (casts)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

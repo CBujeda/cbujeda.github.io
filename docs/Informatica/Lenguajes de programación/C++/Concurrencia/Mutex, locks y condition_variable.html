@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutex, Locks y Condition Variable</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/">Concurrencia</a> / <strong>Mutex, Locks y Condition Variable</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Threads%20%28thread%20y%20jthread%29.html">Threads (thread y Jthread)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Mutex%2C%20locks%20y%20condition_variable.html" aria-current="page">Mutex, Locks y Condition Variable</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Operaciones%20at%C3%B3micas%20%28atomic%29.html">Operaciones Atómicas (atomic)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Tareas%20as%C3%ADncronas%20%28async%2C%20future%2C%20promise%29.html">Tareas Asíncronas (async, Future, Promise)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Mutex, Locks y Condition Variable</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Un <strong><code>std::mutex</code></strong> (<code>&lt;mutex&gt;</code>) garantiza <strong>exclusión mutua</strong>: solo un hilo puede entrar a la vez en la sección crítica que protege datos compartidos. Siempre debe bloquearse usando guardias RAII (<code>std::lock_guard</code>, <code>std::scoped_lock</code> o <code>std::unique_lock</code>). Una <strong><code>std::condition_variable</code></strong> (<code>&lt;condition_variable&gt;</code>) permite que un hilo duerma eficientemente hasta que otro le notifique un cambio de estado.</p>
+<figure>
+  <img src="mutex_sincronizacion.png" alt="Línea temporal de dos hilos sincronizando el acceso a una sección crítica mediante std::mutex">
+  <figcaption>Mientras el Hilo 1 posee el mutex, el Hilo 2 espera; al ejecutarse <code>unlock()</code>, el Hilo 2 entra en la sección crítica.</figcaption>
+</figure>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;mutex&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;thread&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;vector&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">mutex</span> <span class="tok-var">mtx</span><span class="tok-op">;</span>
+    <span class="tok-type-prim">int</span> <span class="tok-var">contador</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+
+    <span class="tok-kw-decl">auto</span> <span class="tok-var">incrementar</span> <span class="tok-op">=</span> <span class="tok-op">[&amp;]()</span> <span class="tok-op">{</span>
+        <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">i</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span> <span class="tok-var">i</span> <span class="tok-op">&lt;</span> <span class="tok-num">10000</span><span class="tok-op">;</span> <span class="tok-op">++</span><span class="tok-var">i</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">lock_guard</span><span class="tok-op">&lt;</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">mutex</span><span class="tok-op">&gt;</span> <span class="tok-fn">lock</span><span class="tok-op">(</span><span class="tok-var">mtx</span><span class="tok-op">);</span> <span class="tok-comment">// Bloquea y libera por RAII</span>
+            <span class="tok-op">++</span><span class="tok-var">contador</span><span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">};</span>
+
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">vector</span><span class="tok-op">&lt;</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">thread</span><span class="tok-op">&gt;</span> <span class="tok-var">hilos</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">i</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span> <span class="tok-var">i</span> <span class="tok-op">&lt;</span> <span class="tok-num">4</span><span class="tok-op">;</span> <span class="tok-op">++</span><span class="tok-var">i</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-var">hilos</span><span class="tok-op">.</span><span class="tok-fn">emplace_back</span><span class="tok-op">(</span><span class="tok-var">incrementar</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-kw-decl">auto</span><span class="tok-op">&amp;</span> <span class="tok-var">h</span> <span class="tok-op">:</span> <span class="tok-var">hilos</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-var">h</span><span class="tok-op">.</span><span class="tok-fn">join</span><span class="tok-op">();</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Contador exacto: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">contador</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span> <span class="tok-comment">// 40000</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Nunca llames a <code>mtx.lock()</code> / <code>mtx.unlock()</code> manualmente:</strong> si ocurre una excepción o un <code>return</code> temprano, el mutex queda bloqueado para siempre (<em>deadlock</em>). Usa <code>std::lock_guard</code> o <code>std::scoped_lock</code> (C++17, que además bloquea varios mutex sin <em>deadlock</em>).</li>
+  <li><strong>Con <code>std::condition_variable::wait</code></strong>, pasa siempre un predicado (<code>cv.wait(lock, [&amp;]{ return listo; });</code>) para protegerte frente a despertares espurios (<em>spurious wakeups</em>).</li>
+  <li><strong>Mantén las secciones críticas lo más cortas posible.</strong></li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Threads%20%28thread%20y%20jthread%29.html">Threads (thread y Jthread)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Operaciones%20at%C3%B3micas%20%28atomic%29.html">Operaciones Atómicas (atomic)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

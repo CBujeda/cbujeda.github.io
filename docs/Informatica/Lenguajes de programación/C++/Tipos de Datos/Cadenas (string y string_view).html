@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadenas (string y String View)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Tipos de Datos</a> / <strong>Cadenas (string y String View)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Enteros%20y%20tama%C3%B1os%20fijos%20%28int%2C%20size_t%2C%20cstdint%29.html">Enteros y Tamaños Fijos (int, Size T, Cstdint)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Flotantes%20%28float%20y%20double%29.html">Flotantes (float y Double)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Booleanos%20y%20caracteres%20%28bool%2C%20char%29.html">Booleanos y Caracteres (bool, Char)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Cadenas%20%28string%20y%20string_view%29.html" aria-current="page">Cadenas (string y String View)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Tipos%20modernos%20de%20utilidad%20%28optional%2C%20variant%2C%20pair%2C%20tuple%29.html">Tipos Modernos de Utilidad (optional, Variant, Pair, Tuple)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Cadenas (string y String View)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<ul>
+  <li><strong><code>std::string</code></strong> (<code>&lt;string&gt;</code>): cadena dinámica <strong>dueña</strong> de su memoria (admite modificación, concatenación y crecimiento automático).</li>
+  <li><strong><code>std::string_view</code></strong> (<code>&lt;string_view&gt;</code>, C++17): <strong>vista de solo lectura</strong> no propietaria (solo guarda puntero + longitud). Permite pasar literales, <code>std::string</code> o subcadenas en $O(1)$ sin copiar memoria.</li>
+</ul>
+<h2>Comparativa rápida</h2>
+<table>
+<thead>
+<tr><th style="text-align: left">Aspecto</th><th style="text-align: left"><code>std::string</code></th><th style="text-align: left"><code>std::string_view</code></th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Propietaria de la memoria</td><td style="text-align: left">Sí</td><td style="text-align: left">No</td></tr>
+<tr><td style="text-align: left">Modificable</td><td style="text-align: left">Sí</td><td style="text-align: left">No (solo lectura)</td></tr>
+<tr><td style="text-align: left">Coste al pasar / hacer <code>substr</code></td><td style="text-align: left">Puede reservar memoria ($O(n)$)</td><td style="text-align: left">$O(1)$, cero copias</td></tr>
+<tr><td style="text-align: left">Terminada en <code>&#39;\0&#39;</code></td><td style="text-align: left">Siempre garantizado (<code>.c_str()</code>)</td><td style="text-align: left"><strong>No garantizado</strong></td></tr>
+<tr><td style="text-align: left">Uso ideal</td><td style="text-align: left">Almacenar o construir texto</td><td style="text-align: left">Parámetros de función de solo lectura</td></tr>
+</tbody>
+</table>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string_view&gt;</span>
+
+<span class="tok-type-prim">void</span> <span class="tok-fn">saludar</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string_view</span> <span class="tok-var">nombre</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">nombre</span><span class="tok-op">.</span><span class="tok-fn">starts_with</span><span class="tok-op">(</span><span class="tok-str">&quot;Dr.&quot;</span><span class="tok-op">))</span> <span class="tok-op">{</span> <span class="tok-comment">// C++20</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Buenos días, &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">nombre</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span> <span class="tok-kw-ctrl">else</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Hola, &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">nombre</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span> <span class="tok-var">frase</span> <span class="tok-op">=</span> <span class="tok-str">&quot;Hola mundo C++&quot;</span><span class="tok-op">;</span>
+    <span class="tok-var">frase</span> <span class="tok-op">+=</span> <span class="tok-str">&quot; 20&quot;</span><span class="tok-op">;</span>
+
+    <span class="tok-comment">// Subcadena sin reservar memoria</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string_view</span> <span class="tok-var">palabra</span> <span class="tok-op">=</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string_view</span><span class="tok-op">(</span><span class="tok-var">frase</span><span class="tok-op">).</span><span class="tok-fn">substr</span><span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">);</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Palabra: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">palabra</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span> <span class="tok-comment">// mundo</span>
+
+    <span class="tok-fn">saludar</span><span class="tok-op">(</span><span class="tok-str">&quot;Ada&quot;</span><span class="tok-op">);</span>          <span class="tok-comment">// Desde literal (sin construir std::string)</span>
+    <span class="tok-fn">saludar</span><span class="tok-op">(</span><span class="tok-str">&quot;Dr. Turing&quot;</span><span class="tok-op">);</span>   <span class="tok-comment">// Desde literal</span>
+    <span class="tok-fn">saludar</span><span class="tok-op">(</span><span class="tok-var">frase</span><span class="tok-op">);</span>          <span class="tok-comment">// Desde std::string</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>No devuelvas <code>std::string_view</code> apuntando a un <code>std::string</code> local:</strong> al salir de la función queda colgando (<em>dangling reference</em>).</li>
+  <li><strong>Cuidado con <code>.data()</code> en <code>std::string_view</code>:</strong> una vista recortada con <code>substr()</code> <strong>no</strong> termina en <code>&#39;\0&#39;</code>, así que no la pases a funciones C (<code>printf</code>, <code>fopen</code>) que esperen terminador nulo.</li>
+  <li><strong>No uses <code>const char*</code> para texto moderno</strong> cuando puedas usar <code>std::string_view</code> (lectura) o <code>std::string</code> (propiedad).</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Booleanos%20y%20caracteres%20%28bool%2C%20char%29.html">Booleanos y Caracteres (bool, Char)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Tipos%20modernos%20de%20utilidad%20%28optional%2C%20variant%2C%20pair%2C%20tuple%29.html">Tipos Modernos de Utilidad (optional, Variant, Pair, Tuple)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

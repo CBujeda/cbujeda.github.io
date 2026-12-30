@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Declaración, Parámetros y Sobrecarga</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/">Funciones</a> / <strong>Declaración, Parámetros y Sobrecarga</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/Declaraci%C3%B3n%2C%20par%C3%A1metros%20y%20sobrecarga.html" aria-current="page">Declaración, Parámetros y Sobrecarga</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/Funciones%20Lambda.html">Funciones Lambda</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/Recursividad%2C%20inline%20y%20constexpr.html">Recursividad, Inline y Constexpr</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/Punteros%20a%20funci%C3%B3n%20y%20function.html">Punteros a Función y Function</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Declaración, Parámetros y Sobrecarga</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Una función encapsula una tarea reutilizable. En C++, elegir correctamente cómo pasar los parámetros (por <strong>valor</strong>, por <strong>referencia constante</strong> o por <strong>referencia mutable</strong>) evita copias costosas y deja claro el contrato de la función. La <strong>sobrecarga</strong> permite varias funciones con el mismo nombre y distinta lista de parámetros.</p>
+<h2>Regla práctica de paso de parámetros</h2>
+<table>
+<thead>
+<tr><th style="text-align: left">Tipo de parámetro</th><th style="text-align: left">Cómo pasarlo</th><th style="text-align: left">Razón</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Pequeño y barato (<code>int</code>, <code>double</code>, <code>char</code>, <code>string_view</code>)</td><td style="text-align: left">Por valor (<code>T x</code>)</td><td style="text-align: left">Se pasa en registro, sin indirección</td></tr>
+<tr><td style="text-align: left">Grande y solo lectura (<code>std::string</code>, <code>std::vector</code>)</td><td style="text-align: left"><code>const T&amp; x</code></td><td style="text-align: left">Evita copiar todo el contenedor</td></tr>
+<tr><td style="text-align: left">Parámetro que la función debe modificar</td><td style="text-align: left"><code>T&amp; x</code></td><td style="text-align: left">Deja explícita la mutación</td></tr>
+<tr><td style="text-align: left">Función toma propiedad de un objeto movible</td><td style="text-align: left">Por valor (<code>T x</code>) + <code>std::move</code> interno</td><td style="text-align: left">Permite copiar o mover según el llamador</td></tr>
+</tbody>
+</table>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;vector&gt;</span>
+
+<span class="tok-comment">// Sobrecarga: misma operación para distintos tipos</span>
+<span class="tok-type-prim">int</span> <span class="tok-fn">sumar</span><span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">a</span><span class="tok-op">,</span> <span class="tok-type-prim">int</span> <span class="tok-var">b</span><span class="tok-op">)</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-var">a</span> <span class="tok-op">+</span> <span class="tok-var">b</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+<span class="tok-type-prim">double</span> <span class="tok-fn">sumar</span><span class="tok-op">(</span><span class="tok-type-prim">double</span> <span class="tok-var">a</span><span class="tok-op">,</span> <span class="tok-type-prim">double</span> <span class="tok-var">b</span><span class="tok-op">)</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-var">a</span> <span class="tok-op">+</span> <span class="tok-var">b</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+
+<span class="tok-comment">// Parámetro por defecto (siempre al final)</span>
+<span class="tok-type-prim">void</span> <span class="tok-fn">saludar</span><span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">&amp;</span> <span class="tok-var">nombre</span><span class="tok-op">,</span> <span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">&amp;</span> <span class="tok-var">prefijo</span> <span class="tok-op">=</span> <span class="tok-str">&quot;Hola&quot;</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">prefijo</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;, &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">nombre</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-comment">// Referencia constante para lectura y mutable para salida</span>
+<span class="tok-type-prim">void</span> <span class="tok-fn">duplicar</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">vector</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;&amp;</span> <span class="tok-var">v</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-type-prim">int</span><span class="tok-op">&amp;</span> <span class="tok-var">x</span> <span class="tok-op">:</span> <span class="tok-var">v</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-var">x</span> <span class="tok-op">*=</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">}</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">sumar</span><span class="tok-op">(</span><span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot; | &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">sumar</span><span class="tok-op">(</span><span class="tok-num">1.5</span><span class="tok-op">,</span> <span class="tok-num">2.5</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-fn">saludar</span><span class="tok-op">(</span><span class="tok-str">&quot;Clara&quot;</span><span class="tok-op">);</span>
+    <span class="tok-fn">saludar</span><span class="tok-op">(</span><span class="tok-str">&quot;Mundo&quot;</span><span class="tok-op">,</span> <span class="tok-str">&quot;Buenas&quot;</span><span class="tok-op">);</span>
+
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">vector</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;</span> <span class="tok-var">nums</span><span class="tok-op">{</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">};</span>
+    <span class="tok-fn">duplicar</span><span class="tok-op">(</span><span class="tok-var">nums</span><span class="tok-op">);</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">nums</span><span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;, &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">nums</span><span class="tok-op">[</span><span class="tok-num">1</span><span class="tok-op">]</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;, &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">nums</span><span class="tok-op">[</span><span class="tok-num">2</span><span class="tok-op">]</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span> <span class="tok-comment">// 2, 4, 6</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>No sobrecargues solo por tipo de retorno:</strong> C++ no permite distinguir dos funciones que solo se diferencian en lo que devuelven.</li>
+  <li><strong>No devuelvas referencias o punteros a variables locales.</strong></li>
+  <li><strong>Usa <code>[[nodiscard]]</code></strong> en funciones cuyo resultado no debería ignorarse (ej. funciones de validación o que devuelven códigos de error).</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Tipos%20modernos%20de%20utilidad%20%28optional%2C%20variant%2C%20pair%2C%20tuple%29.html">Tipos Modernos de Utilidad (optional, Variant, Pair, Tuple)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/Funciones%20Lambda.html">Funciones Lambda</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

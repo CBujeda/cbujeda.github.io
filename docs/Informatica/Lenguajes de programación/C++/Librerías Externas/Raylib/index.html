@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raylib</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/">Librerías Externas</a> / <strong>Raylib</strong>
+    </nav>
+  </header>
+
+  <aside class="sidebar-indice">
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/Raylib/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/Raylib/Ventana%20b%C3%A1sica%2C%20dibujo%202D%20y%20entrada.html">Ventana Básica, Dibujo 2D y Entrada</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Raylib</h1>
+
+<section class="directory-index" aria-label="Contenido del directorio">
+  <p><strong>Raylib</strong> (<code>raylib.h</code>) es una librería ligera y multiplataforma escrita en C (perfectamente usable desde C++) para crear videojuegos 2D/3D, simulaciones visuales, herramientas interactivas y aprendizaje gráfico sin dependencias pesadas.</p>
+<h2>Instalación y compilación en Linux</h2>
+<pre><code class="language-bash"># Debian / Ubuntu
+sudo apt install libraylib-dev
+
+# Compilar un archivo C++ enlazando raylib
+g++ -std=c++20 -Wall -Wextra main.cpp -o juego \
+    -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+</code></pre>
+<h2>Integración con CMake (<code>FetchContent</code>)</h2>
+<pre><code class="language-cmake">include(FetchContent)
+FetchContent_Declare(
+    raylib
+    GIT_REPOSITORY https://github.com/raysan5/raylib.git
+    GIT_TAG 5.5
+)
+FetchContent_MakeAvailable(raylib)
+
+add_executable(juego main.cpp)
+target_link_libraries(juego PRIVATE raylib)
+</code></pre>
+<blockquote>
+<p><strong>Consejo:</strong> si trabajas con muchos recursos gráficos, guarda tus sprites y fuentes en una subcarpeta <code>assets/</code> y cárgalos tras llamar a <code>InitWindow(...)</code>.</p>
+</blockquote>
+
+  <ul class="numbered-list">
+  <li data-kind="file">
+    <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/Raylib/Ventana%20b%C3%A1sica%2C%20dibujo%202D%20y%20entrada.html"><span class="item-index">1.</span><span class="item-title">Ventana Básica, Dibujo 2D y Entrada</span></a>
+  </li>
+
+  </ul>
+</section>
+
+
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

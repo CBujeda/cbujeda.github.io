@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clases, Constructores y Encapsulación</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/">Estructuras y Tipos Compuestos</a> / <strong>Clases, Constructores y Encapsulación</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Structs%20y%20agregados.html">Structs y Agregados</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Enumeraciones%20y%20uniones%20%28enum%20class%2C%20union%29.html">Enumeraciones y Uniones (enum Class, Union)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Clases%2C%20constructores%20y%20encapsulaci%C3%B3n.html" aria-current="page">Clases, Constructores y Encapsulación</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Herencia%20y%20polimorfismo%20%28virtual%2C%20override%29.html">Herencia y Polimorfismo (virtual, Override)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Sobrecarga%20de%20operadores.html">Sobrecarga de Operadores</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Clases, Constructores y Encapsulación</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Una <code>class</code> materializa un Tipo Abstracto de Datos (TAD) en C++: combina estado (<code>private</code>) y operaciones (<code>public</code>) garantizando un <strong>invariante de representación</strong> mediante constructores y métodos controlados.</p>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;stdexcept&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;utility&gt;</span>
+
+<span class="tok-kw-decl">class</span> <span class="tok-type-class">CuentaBancaria</span> <span class="tok-op">{</span>
+<span class="tok-kw-decl">public</span><span class="tok-op">:</span>
+    <span class="tok-type-class">CuentaBancaria</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span> <span class="tok-var">titular</span><span class="tok-op">,</span> <span class="tok-type-prim">double</span> <span class="tok-var">saldoInicial</span><span class="tok-op">)</span>
+        <span class="tok-op">:</span> <span class="tok-fn">titular_</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">move</span><span class="tok-op">(</span><span class="tok-var">titular</span><span class="tok-op">)),</span> <span class="tok-fn">saldo_</span><span class="tok-op">(</span><span class="tok-var">saldoInicial</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-member">saldo_</span> <span class="tok-op">&lt;</span> <span class="tok-num">0.0</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            <span class="tok-kw-ctrl">throw</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">invalid_argument</span><span class="tok-op">(</span><span class="tok-str">&quot;Saldo inicial negativo&quot;</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-type-prim">void</span> <span class="tok-fn">ingresar</span><span class="tok-op">(</span><span class="tok-type-prim">double</span> <span class="tok-var">cantidad</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">cantidad</span> <span class="tok-op">&lt;=</span> <span class="tok-num">0.0</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            <span class="tok-kw-ctrl">throw</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">invalid_argument</span><span class="tok-op">(</span><span class="tok-str">&quot;Cantidad invalida&quot;</span><span class="tok-op">);</span>
+        <span class="tok-op">}</span>
+        <span class="tok-member">saldo_</span> <span class="tok-op">+=</span> <span class="tok-var">cantidad</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-type-prim">double</span> <span class="tok-fn">saldo</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">saldo_</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">&amp;</span> <span class="tok-fn">titular</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">titular_</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+
+<span class="tok-kw-decl">private</span><span class="tok-op">:</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span> <span class="tok-member">titular_</span><span class="tok-op">;</span>
+    <span class="tok-type-prim">double</span> <span class="tok-member">saldo_</span><span class="tok-op">;</span>
+<span class="tok-op">};</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-type-class">CuentaBancaria</span> <span class="tok-fn">c</span><span class="tok-op">(</span><span class="tok-str">&quot;Ana&quot;</span><span class="tok-op">,</span> <span class="tok-num">100.0</span><span class="tok-op">);</span>
+    <span class="tok-var">c</span><span class="tok-op">.</span><span class="tok-fn">ingresar</span><span class="tok-op">(</span><span class="tok-num">50.0</span><span class="tok-op">);</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">c</span><span class="tok-op">.</span><span class="tok-fn">titular</span><span class="tok-op">()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">c</span><span class="tok-op">.</span><span class="tok-fn">saldo</span><span class="tok-op">()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Usa listas de inicialización en el constructor</strong> (<code>: titular_(...), saldo_(...)</code>) en lugar de asignar dentro de <code>{}</code>.</li>
+  <li><strong>Marca como <code>explicit</code></strong> todo constructor de un solo argumento para evitar conversiones implícitas accidentales.</li>
+  <li><strong>Marca como <code>const</code></strong> todos los métodos que no modifiquen el estado observable del objeto.</li>
+  <li><strong>Valida invariantes en constructores y métodos modificadores</strong> para que nunca exista un objeto en estado inválido.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Enumeraciones%20y%20uniones%20%28enum%20class%2C%20union%29.html">Enumeraciones y Uniones (enum Class, Union)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Herencia%20y%20polimorfismo%20%28virtual%2C%20override%29.html">Herencia y Polimorfismo (virtual, Override)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

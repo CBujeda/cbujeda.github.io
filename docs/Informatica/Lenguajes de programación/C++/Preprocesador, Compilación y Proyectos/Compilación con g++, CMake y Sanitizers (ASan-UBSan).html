@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compilación con G++, CMake y Sanitizers (ASan UBSan)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/">Preprocesador, Compilación y Proyectos</a> / <strong>Compilación con G++, CMake y Sanitizers (ASan UBSan)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/Preprocesador%2C%20macros%20y%20cabeceras%20%28.hpp%20vs%20.cpp%29.html">Preprocesador, Macros y Cabeceras (.hpp Vs .cpp)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/Namespaces%20y%20organizaci%C3%B3n%20modular.html">Namespaces y Organización Modular</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/Compilaci%C3%B3n%20con%20g%2B%2B%2C%20CMake%20y%20Sanitizers%20%28ASan-UBSan%29.html" aria-current="page">Compilación con G++, CMake y Sanitizers (ASan UBSan)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Compilación con G++, CMake y Sanitizers (ASan UBSan)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Compilar un proyecto C++ con <strong>warnings estrictos</strong>, <strong>CMake</strong> y <strong>sanitizers</strong> detecta la gran mayoría de errores de memoria, conversiones peligrosas y comportamiento indefinido antes de llegar a producción.</p>
+<h2>Flags recomendados con <code>g++</code></h2>
+<pre><code class="language-bash"># Desarrollo / depuración (ASan + UBSan)
+g++ -std=c++20 -g -O1 -Wall -Wextra -Wpedantic -Wshadow -Wnon-virtual-dtor \
+    -fsanitize=address,undefined -fno-omit-frame-pointer \
+    main.cpp -o app
+
+# Release (optimizado)
+g++ -std=c++20 -O2 -DNDEBUG -Wall -Wextra main.cpp -o app
+</code></pre>
+<h2><code>CMakeLists.txt</code> mínimo moderno</h2>
+<pre><code class="language-cmake">cmake_minimum_required(VERSION 3.20)
+project(MiProyecto LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(app src/main.cpp src/matematica.cpp)
+target_include_directories(app PRIVATE include)
+target_compile_options(app PRIVATE -Wall -Wextra -Wpedantic -Wshadow)
+</code></pre>
+<pre><code class="language-bash">cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build --parallel
+./build/app
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>No compiles nunca un proyecto dentro de la carpeta raíz de fuentes:</strong> usa un directorio <code>build/</code> separado (y añádelo a <code>.gitignore</code>).</li>
+  <li><strong>Usa <code>ThreadSanitizer</code> (<code>-fsanitize=thread</code>)</strong> cuando depures código con múltiples hilos para detectar <em>data races</em> en ejecución.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/Namespaces%20y%20organizaci%C3%B3n%20modular.html">Namespaces y Organización Modular</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/Raylib/Ventana%20b%C3%A1sica%2C%20dibujo%202D%20y%20entrada.html">Ventana Básica, Dibujo 2D y Entrada</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

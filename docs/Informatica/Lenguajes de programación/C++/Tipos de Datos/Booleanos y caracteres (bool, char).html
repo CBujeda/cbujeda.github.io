@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booleanos y Caracteres (bool, Char)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Tipos de Datos</a> / <strong>Booleanos y Caracteres (bool, Char)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Enteros%20y%20tama%C3%B1os%20fijos%20%28int%2C%20size_t%2C%20cstdint%29.html">Enteros y Tamaños Fijos (int, Size T, Cstdint)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Flotantes%20%28float%20y%20double%29.html">Flotantes (float y Double)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Booleanos%20y%20caracteres%20%28bool%2C%20char%29.html" aria-current="page">Booleanos y Caracteres (bool, Char)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Cadenas%20%28string%20y%20string_view%29.html">Cadenas (string y String View)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Tipos%20modernos%20de%20utilidad%20%28optional%2C%20variant%2C%20pair%2C%20tuple%29.html">Tipos Modernos de Utilidad (optional, Variant, Pair, Tuple)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Booleanos y Caracteres (bool, Char)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<ul>
+  <li><code>bool</code> representa únicamente valores lógicos: <code>true</code> o <code>false</code>.</li>
+  <li><code>char</code> almacena un byte (normalmente 8 bits) pensado para caracteres ASCII o unidades de código UTF-8 (<code>char8_t</code> en C++20).</li>
+</ul>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;cctype&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">bool</span> <span class="tok-var">activo</span> <span class="tok-op">=</span> <span class="tok-lit">true</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">boolalpha</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Activo: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">activo</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">char</span> <span class="tok-var">letra</span> <span class="tok-op">=</span> <span class="tok-str">&#39;a&#39;</span><span class="tok-op">;</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">char</span> <span class="tok-var">mayus</span> <span class="tok-op">=</span> <span class="tok-kw-decl">static_cast</span><span class="tok-op">&lt;</span><span class="tok-type-prim">char</span><span class="tok-op">&gt;(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">toupper</span><span class="tok-op">(</span><span class="tok-kw-decl">static_cast</span><span class="tok-op">&lt;</span><span class="tok-type-prim">unsigned</span> <span class="tok-type-prim">char</span><span class="tok-op">&gt;(</span><span class="tok-var">letra</span><span class="tok-op">)));</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">letra</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot; -&gt; &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">mayus</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+
+    <span class="tok-comment">// Secuencias de escape habituales</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Linea 1\n\tTabulado \&quot;entre comillas\&quot; \\barra\\\n&quot;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Convierte a <code>unsigned char</code> al llamar a <code>&lt;cctype&gt;</code></strong> (<code>std::isalpha</code>, <code>std::isdigit</code>, <code>std::toupper</code>): pasar un <code>char</code> negativo (ej. vocal acentuada en <code>signed char</code>) es comportamiento indefinido.</li>
+  <li><strong>UTF-8 ocupa varios bytes:</strong> <code>&#39;ñ&#39;</code> o <code>&#39;あ&#39;</code> no caben en un único <code>char</code>; usa <code>std::string</code> o <code>char32_t</code> si necesitas manipular puntos de código Unicode.</li>
+  <li><strong>Usa <code>&#39;\n&#39;</code> en vez de <code>std::endl</code></strong> cuando no necesites forzar un <em>flush</em> del búfer (es bastante más rápido en bucles).</li>
+  <li><strong>No uses <code>char</code> para pequeños enteros ambiguos:</strong> su signo depende del compilador/arquitectura; especifica <code>signed char</code> (<code>std::int8_t</code>) o <code>unsigned char</code> (<code>std::uint8_t</code>).</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Flotantes%20%28float%20y%20double%29.html">Flotantes (float y Double)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Cadenas%20%28string%20y%20string_view%29.html">Cadenas (string y String View)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

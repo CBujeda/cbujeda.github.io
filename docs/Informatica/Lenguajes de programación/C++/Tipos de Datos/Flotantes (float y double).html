@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flotantes (float y Double)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Tipos de Datos</a> / <strong>Flotantes (float y Double)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Enteros%20y%20tama%C3%B1os%20fijos%20%28int%2C%20size_t%2C%20cstdint%29.html">Enteros y Tamaños Fijos (int, Size T, Cstdint)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Flotantes%20%28float%20y%20double%29.html" aria-current="page">Flotantes (float y Double)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Booleanos%20y%20caracteres%20%28bool%2C%20char%29.html">Booleanos y Caracteres (bool, Char)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Cadenas%20%28string%20y%20string_view%29.html">Cadenas (string y String View)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Tipos%20modernos%20de%20utilidad%20%28optional%2C%20variant%2C%20pair%2C%20tuple%29.html">Tipos Modernos de Utilidad (optional, Variant, Pair, Tuple)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Flotantes (float y Double)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Los tipos de punto flotante (<code>float</code>, <code>double</code> y <code>long double</code>) representan números reales siguiendo el estándar <strong>IEEE 754</strong> mediante signo, exponente y mantisa. <code>double</code> es el tipo por defecto recomendado en C++ por su buena precisión frente a un coste prácticamente igual al de <code>float</code> en CPUs modernas.</p>
+<h2>Comparativa IEEE 754</h2>
+<table>
+<thead>
+<tr><th style="text-align: left">Tipo</th><th style="text-align: left">Tamaño típico</th><th style="text-align: left">Dígitos decimales precisos</th><th style="text-align: left">Uso habitual</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>float</code></td><td style="text-align: left">32 bits (4 bytes)</td><td style="text-align: left">~7 dígitos</td><td style="text-align: left">Gráficos 3D, shaders, grandes arrays numéricos en memoria</td></tr>
+<tr><td style="text-align: left"><code>double</code></td><td style="text-align: left">64 bits (8 bytes)</td><td style="text-align: left">~15–17 dígitos</td><td style="text-align: left">Cálculos científicos, geometría, propósito general</td></tr>
+<tr><td style="text-align: left"><code>long double</code></td><td style="text-align: left">80 / 128 bits</td><td style="text-align: left">~18–33 dígitos</td><td style="text-align: left">Precisión extendida (dependiente de la plataforma)</td></tr>
+</tbody>
+</table>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;cmath&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iomanip&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;limits&gt;</span>
+
+<span class="tok-type-prim">bool</span> <span class="tok-fn">casiIgual</span><span class="tok-op">(</span><span class="tok-type-prim">double</span> <span class="tok-var">a</span><span class="tok-op">,</span> <span class="tok-type-prim">double</span> <span class="tok-var">b</span><span class="tok-op">,</span> <span class="tok-type-prim">double</span> <span class="tok-var">eps</span> <span class="tok-op">=</span> <span class="tok-num">1e-9</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">fabs</span><span class="tok-op">(</span><span class="tok-var">a</span> <span class="tok-op">-</span> <span class="tok-var">b</span><span class="tok-op">)</span> <span class="tok-op">&lt;=</span> <span class="tok-var">eps</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">double</span> <span class="tok-var">x</span> <span class="tok-op">=</span> <span class="tok-num">0.1</span> <span class="tok-op">+</span> <span class="tok-num">0.2</span><span class="tok-op">;</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">double</span> <span class="tok-var">esperado</span> <span class="tok-op">=</span> <span class="tok-num">0.3</span><span class="tok-op">;</span>
+
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">setprecision</span><span class="tok-op">(</span><span class="tok-num">17</span><span class="tok-op">);</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;0.1 + 0.2 = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">x</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;x == 0.3?        &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">boolalpha</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">(</span><span class="tok-var">x</span> <span class="tok-op">==</span> <span class="tok-var">esperado</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span> <span class="tok-comment">// false</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;casiIgual(x,0.3) &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">casiIgual</span><span class="tok-op">(</span><span class="tok-var">x</span><span class="tok-op">,</span> <span class="tok-var">esperado</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>           <span class="tok-comment">// true</span>
+
+    <span class="tok-comment">// Valores especiales IEEE 754</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">double</span> <span class="tok-var">inf</span> <span class="tok-op">=</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">numeric_limits</span><span class="tok-op">&lt;</span><span class="tok-type-prim">double</span><span class="tok-op">&gt;::</span><span class="tok-fn">infinity</span><span class="tok-op">();</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">double</span> <span class="tok-var">nan</span> <span class="tok-op">=</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">sqrt</span><span class="tok-op">(-</span><span class="tok-num">1.0</span><span class="tok-op">);</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;isinf: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">isinf</span><span class="tok-op">(</span><span class="tok-var">inf</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;, isnan: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">isnan</span><span class="tok-op">(</span><span class="tok-var">nan</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Nunca uses <code>==</code> directamente en <code>double</code>/<code>float</code></strong> tras operaciones aritméticas: <code>0.1</code> y <code>0.2</code> no tienen representación exacta en binario. Usa una tolerancia relativa o absoluta (<code>std::fabs(a - b) &lt;= eps</code>).</li>
+  <li><strong>No uses <code>double</code> para dinero:</strong> usa enteros en céntimos (<code>std::int64_t</code>) o librerías decimales exactas.</li>
+  <li><strong>Sufijo <code>f</code> para literales <code>float</code>:</strong> escribe <code>3.14f</code> (sin <code>f</code>, <code>3.14</code> es <code>double</code>).</li>
+  <li><strong><code>NaN</code> no es igual ni a sí mismo</strong> (<code>nan == nan</code> es <code>false</code>): compruébalo siempre con <code>std::isnan(x)</code>.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Enteros%20y%20tama%C3%B1os%20fijos%20%28int%2C%20size_t%2C%20cstdint%29.html">Enteros y Tamaños Fijos (int, Size T, Cstdint)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Booleanos%20y%20caracteres%20%28bool%2C%20char%29.html">Booleanos y Caracteres (bool, Char)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

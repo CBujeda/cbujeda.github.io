@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enteros y Tamaños Fijos (int, Size T, Cstdint)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Tipos de Datos</a> / <strong>Enteros y Tamaños Fijos (int, Size T, Cstdint)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Enteros%20y%20tama%C3%B1os%20fijos%20%28int%2C%20size_t%2C%20cstdint%29.html" aria-current="page">Enteros y Tamaños Fijos (int, Size T, Cstdint)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Flotantes%20%28float%20y%20double%29.html">Flotantes (float y Double)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Booleanos%20y%20caracteres%20%28bool%2C%20char%29.html">Booleanos y Caracteres (bool, Char)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Cadenas%20%28string%20y%20string_view%29.html">Cadenas (string y String View)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Tipos%20modernos%20de%20utilidad%20%28optional%2C%20variant%2C%20pair%2C%20tuple%29.html">Tipos Modernos de Utilidad (optional, Variant, Pair, Tuple)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Enteros y Tamaños Fijos (int, Size T, Cstdint)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Los enteros representan números sin parte decimal. Como el tamaño en bytes de <code>int</code> o <code>long</code> puede variar según la plataforma y el compilador, C++ ofrece la cabecera <code>&lt;cstdint&gt;</code> con <strong>enteros de ancho exacto</strong> y <code>std::size_t</code> para tamaños e índices de memoria.</p>
+<h2>Tabla de tipos enteros más usados</h2>
+<table>
+<thead>
+<tr><th style="text-align: left">Tipo</th><th style="text-align: left">Tamaño típico</th><th style="text-align: left">Rango aproximado</th><th style="text-align: left">Cuándo usarlo</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>int</code></td><td style="text-align: left">32 bits</td><td style="text-align: left"><code>-2e9</code> .. <code>2e9</code></td><td style="text-align: left">Aritmética general y contadores pequeños</td></tr>
+<tr><td style="text-align: left"><code>std::int32_t</code></td><td style="text-align: left">32 bits exactos</td><td style="text-align: left"><code>-2,147,483,648</code> .. <code>2,147,483,647</code></td><td style="text-align: left">Protocolos, formatos binarios, portabilidad</td></tr>
+<tr><td style="text-align: left"><code>std::int64_t</code></td><td style="text-align: left">64 bits exactos</td><td style="text-align: left"><code>-9.22e18</code> .. <code>9.22e18</code></td><td style="text-align: left">Enteros grandes, marcas de tiempo</td></tr>
+<tr><td style="text-align: left"><code>std::uint8_t</code></td><td style="text-align: left">8 bits sin signo</td><td style="text-align: left"><code>0</code> .. <code>255</code></td><td style="text-align: left">Bytes, píxeles RGB, bitmasks</td></tr>
+<tr><td style="text-align: left"><code>std::size_t</code></td><td style="text-align: left">64 bits (en x64)</td><td style="text-align: left"><code>0</code> .. <code>1.84e19</code></td><td style="text-align: left">Tamaños de contenedores (<code>v.size()</code>) e índices</td></tr>
+</tbody>
+</table>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;cstddef&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;cstdint&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;limits&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;vector&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">int64_t</span> <span class="tok-var">poblacion</span> <span class="tok-op">=</span> <span class="tok-num">48&#39;000&#39;000LL</span><span class="tok-op">;</span> <span class="tok-comment">// Separadores de dígitos (C++14)</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">uint8_t</span> <span class="tok-var">rojo</span> <span class="tok-op">=</span> <span class="tok-num">255</span><span class="tok-op">;</span>
+
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;int max: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">numeric_limits</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;::</span><span class="tok-fn">max</span><span class="tok-op">()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Población: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">poblacion</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Rojo: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-kw-decl">static_cast</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;(</span><span class="tok-var">rojo</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span> <span class="tok-comment">// Evita imprimir carácter</span>
+
+    <span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">vector</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;</span> <span class="tok-var">v</span><span class="tok-op">{</span><span class="tok-num">10</span><span class="tok-op">,</span> <span class="tok-num">20</span><span class="tok-op">,</span> <span class="tok-num">30</span><span class="tok-op">};</span>
+    <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span> <span class="tok-var">i</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span> <span class="tok-var">i</span> <span class="tok-op">&lt;</span> <span class="tok-var">v</span><span class="tok-op">.</span><span class="tok-fn">size</span><span class="tok-op">();</span> <span class="tok-op">++</span><span class="tok-var">i</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;v[&quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">i</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;] = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">v</span><span class="tok-op">[</span><span class="tok-var">i</span><span class="tok-op">]</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Desbordamiento con signo (<em>signed overflow</em>) es comportamiento indefinido (UB):</strong> si un cálculo puede superar <code>2e9</code>, usa <code>std::int64_t</code>.</li>
+  <li><strong>Cuidado con los enteros sin signo al restar:</strong> <code>std::size_t i = 0; i - 1</code> envuelve a <code>18446744073709551615</code>. Para bucles descendentes usa <code>for (std::size_t i = v.size(); i-- &gt; 0; )</code>.</li>
+  <li><strong>No imprimas <code>std::uint8_t</code> directamente</strong> si esperas un número: es un alias de <code>unsigned char</code> y <code>std::cout</code> lo muestra como carácter; haz <code>static_cast&lt;int&gt;(x)</code>.</li>
+  <li><strong>No mezcles <code>int</code> y <code>std::size_t</code> en comparaciones</strong> (activa avisos con <code>-Wsign-compare</code>).</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Control%20de%20flujo%20%28if%2C%20switch%20y%20bucles%29.html">Control de Flujo (if, Switch y Bucles)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Flotantes%20%28float%20y%20double%29.html">Flotantes (float y Double)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

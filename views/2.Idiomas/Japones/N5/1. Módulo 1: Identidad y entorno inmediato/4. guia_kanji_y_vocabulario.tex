@@ -1,0 +1,141 @@
+% !TEX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\ifdefined\HCode
+  \usepackage{fontspec}
+  \newcommand{\furi}[2]{\HCode{<ruby>}#1\HCode{<rt>}#2\HCode{</rt></ruby>}}
+\else
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \usepackage{luatexja-ruby}
+  \setmainfont{Noto Sans}
+  \setmainjfont{Noto Sans CJK JP}
+  \usepackage[a4paper,margin=2.5cm]{geometry}
+  \newcommand{\furi}[2]{\ruby{#1}{#2}}
+\fi
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Módulo 1 — Referencia\\Guía de Kanji, los 12 primeros caracteres y vocabulario}
+\author{Curso de Japonés (JLPT N5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+Esta hoja actúa como \textbf{guía de consulta rápida} del Módulo 1. Reúne el método de estudio de los \emph{kanji} que seguiremos durante todo el curso N5, los doce primeros caracteres numéricos y el vocabulario temático del módulo.
+
+\section{Cómo estudiar Kanji en este curso}
+
+Cada \emph{kanji} (漢字) combina \textbf{significado}, \textbf{forma} (trazos) y normalmente \textbf{dos familias de lecturas}:
+\begin{itemize}
+  \item \textbf{\emph{On'yomi} (音読み):} lectura de origen chino, habitual cuando el kanji va \textbf{combinado} con otro kanji (por ejemplo, \furi{三百}{さんびゃく}, \furi{一千}{いっせん}).
+  \item \textbf{\emph{Kun'yomi} (訓読み):} lectura nativa japonesa, frecuente cuando el kanji aparece \textbf{solo} o acompañado de \emph{hiragana} (por ejemplo, \furi{一}{ひと}つ, \furi{十}{とお}).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/anatomia_kanji.png}
+  \caption{Anatomía de un kanji modelo (百) y progresión de los primeros caracteres del Módulo 1.}
+\end{figure}
+
+\subsection{Reglas prácticas del curso}
+\begin{enumerate}
+  \item \textbf{Aprende palabras, no lecturas sueltas:} es mucho más fácil recordar 三百 = さんびゃく que memorizar listas abstractas de \emph{on/kun}.
+  \item \textbf{Respeta el orden de trazos:} de arriba abajo, de izquierda a derecha, horizontal antes que vertical y el marco exterior se cierra al final. Así las proporciones salen solas.
+  \item \textbf{Política de \emph{furigana} progresivo:} los kanji \emph{nuevos} de un módulo aparecen siempre con su lectura encima; a partir del módulo siguiente irán apareciendo cada vez más sin ayuda para entrenar la lectura real de examen.
+\end{enumerate}
+
+\section{Los 12 Kanji del Módulo 1}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}cccllp{4.7cm}@{}}
+  \toprule
+  \textbf{Kanji} & \textbf{Signif.} & \textbf{Trazos} & \textbf{\emph{On'yomi}} & \textbf{\emph{Kun'yomi} útil} & \textbf{Palabras reales (N5)} \\
+  \midrule
+  \Large 一 & uno & 1 & イチ & ひと(つ) & 一つ（ひとつ）、一月（いちがつ） \\
+  \Large 二 & dos & 2 & ニ & ふた(つ) & 二つ（ふたつ）、二百（にひゃく） \\
+  \Large 三 & tres & 3 & サン & みっ(つ) & 三つ（みっつ）、三百（さんびゃく） \\
+  \Large 四 & cuatro & 5 & シ & よん / よっ(つ) & 四つ（よっつ）、四百（よんひゃく） \\
+  \Large 五 & cinco & 4 & ゴ & いつ(つ) & 五つ（いつつ）、五十（ごじゅう） \\
+  \Large 六 & seis & 4 & ロク & むっ(つ) & 六つ（むっつ）、六百（ろっぴゃく） \\
+  \Large 七 & siete & 2 & シチ & なな / なな(つ) & 七つ（ななつ）、七千（ななせん） \\
+  \Large 八 & ocho & 2 & ハチ & やっ(つ) & 八つ（やっつ）、八百（はっぴゃく） \\
+  \Large 九 & nueve & 2 & キュウ・ク & ここの(つ) & 九つ（ここのつ）、九十（きゅうじゅう） \\
+  \Large 十 & diez & 2 & ジュウ & とお & 十（とお）、二十（にじゅう） \\
+  \Large 百 & cien & 6 & ヒャク & （もも） & 三百（さんびゃく）、八百（はっぴゃく） \\
+  \Large 千 & mil & 3 & セン & （ち） & 二千（にせん）、三千（さんぜん） \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Vocabulario temático del Módulo 1}
+
+\subsection{Identidad, personas y ocupaciones}
+
+\begin{center}
+\begin{tabular}{@{}ll@{\hspace{2.8em}}ll@{}}
+  \toprule
+  \textbf{Japonés} & \textbf{Español} & \textbf{Japonés} & \textbf{Español} \\
+  \midrule
+  わたし & yo & せんせい & profesor/a \\
+  ひと / かた & persona / (cortés) & がくせい & estudiante \\
+  ともだち & amigo/a & だいがくせい & universitario/a \\
+  なまえ & nombre & かいしゃいん & empleado/a de empresa \\
+  くに / おくに & país / (cortés) & いしゃ & médico/a \\
+  しごと & trabajo & ぎんこういん & empleado/a de banca \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Objetos cotidianos y de clase}
+
+\begin{center}
+\begin{tabular}{@{}ll@{\hspace{2.8em}}ll@{}}
+  \toprule
+  \textbf{Japonés} & \textbf{Español} & \textbf{Japonés} & \textbf{Español} \\
+  \midrule
+  ほん & libro & かばん & bolso / mochila \\
+  じしょ & diccionario & かぎ & llave \\
+  ざっし & revista & とけい & reloj \\
+  しんぶん & periódico & かさ & paraguas \\
+  ノート & cuaderno & さいふ & cartera \\
+  えんぴつ & lápiz & くるま & coche \\
+  ボールペン & bolígrafo & けしゴム & goma de borrar \\
+  つくえ & escritorio / pupitre & いす & silla \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Lugares básicos y expresiones útiles}
+
+\begin{center}
+\begin{tabular}{@{}ll@{\hspace{2.8em}}ll@{}}
+  \toprule
+  \textbf{Japonés} & \textbf{Español} & \textbf{Japonés} & \textbf{Español} \\
+  \midrule
+  きょうしつ & aula & かいしゃ & empresa / oficina \\
+  がっこう & escuela & びょういん & hospital \\
+  だいがく & universidad & えき & estación \\
+  としょかん & biblioteca & ぎんこう & banco \\
+  みせ / デパート & tienda / grandes almacenes & トイレ / おてあらい & baño / aseo \\
+  きょう & hoy & きのう & ayer \\
+  げつようび & lunes & にちようび & domingo \\
+  そうですね & así es / veamos & そうですか & ah, ¿en serio? / ya veo \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Nota:} las lecturas 「一つ、二つ…」 (〜つ) son los contadores generales del 1 al 10 que retomarás de forma sistemática en el Módulo 5.
+
+\end{document}

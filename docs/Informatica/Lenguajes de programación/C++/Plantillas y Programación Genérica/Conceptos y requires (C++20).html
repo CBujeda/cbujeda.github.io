@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conceptos y Requires (C++20)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/">Plantillas y Programación Genérica</a> / <strong>Conceptos y Requires (C++20)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Plantillas%20de%20funci%C3%B3n%20y%20clase.html">Plantillas de Función y Clase</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Especializaci%C3%B3n%20y%20plantillas%20vari%C3%A1dicas.html">Especialización y Plantillas Variádicas</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Conceptos%20y%20requires%20%28C%2B%2B20%29.html" aria-current="page">Conceptos y Requires (C++20)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Conceptos y Requires (C++20)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Los <strong>conceptos</strong> (<em>concepts</em>, C++20, cabecera <code>&lt;concepts&gt;</code>) permiten expresar restricciones explícitas sobre los tipos que acepta una plantilla. Sustituyen a los antiguos trucos con <code>std::enable_if</code> (SFINAE) por contratos legibles y errores de compilación claros.</p>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;concepts&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+
+<span class="tok-comment">// Concepto propio: el tipo debe poder sumarse y convertirse a tamaño o imprimirse</span>
+<span class="tok-kw-decl">template</span> <span class="tok-op">&lt;</span><span class="tok-kw-decl">typename</span> <span class="tok-type-class">T</span><span class="tok-op">&gt;</span>
+<span class="tok-kw-decl">concept</span> <span class="tok-type-class">Numerico</span> <span class="tok-op">=</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">integral</span><span class="tok-op">&lt;</span><span class="tok-type-class">T</span><span class="tok-op">&gt;</span> <span class="tok-op">||</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">floating_point</span><span class="tok-op">&lt;</span><span class="tok-type-class">T</span><span class="tok-op">&gt;;</span>
+
+<span class="tok-kw-decl">template</span> <span class="tok-op">&lt;</span><span class="tok-type-class">Numerico</span> <span class="tok-type-class">T</span><span class="tok-op">&gt;</span>
+<span class="tok-type-class">T</span> <span class="tok-fn">duplicar</span><span class="tok-op">(</span><span class="tok-type-class">T</span> <span class="tok-var">x</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-var">x</span> <span class="tok-op">+</span> <span class="tok-var">x</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-comment">// Sintaxis abreviada con auto restringido</span>
+<span class="tok-kw-decl">auto</span> <span class="tok-fn">restar</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">signed_integral</span> <span class="tok-kw-decl">auto</span> <span class="tok-var">a</span><span class="tok-op">,</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">signed_integral</span> <span class="tok-kw-decl">auto</span> <span class="tok-var">b</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-var">a</span> <span class="tok-op">-</span> <span class="tok-var">b</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-comment">// Concepto compuesto con requires-expression</span>
+<span class="tok-kw-decl">template</span> <span class="tok-op">&lt;</span><span class="tok-kw-decl">typename</span> <span class="tok-type-class">T</span><span class="tok-op">&gt;</span>
+<span class="tok-kw-decl">concept</span> <span class="tok-type-class">TieneTamano</span> <span class="tok-op">=</span> <span class="tok-kw-decl">requires</span><span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">T</span><span class="tok-op">&amp;</span> <span class="tok-var">x</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-op">{</span> <span class="tok-var">x</span><span class="tok-op">.</span><span class="tok-fn">size</span><span class="tok-op">()</span> <span class="tok-op">}</span> <span class="tok-op">-&gt;</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">convertible_to</span><span class="tok-op">&lt;</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span><span class="tok-op">&gt;;</span>
+<span class="tok-op">};</span>
+
+<span class="tok-kw-decl">template</span> <span class="tok-op">&lt;</span><span class="tok-type-class">TieneTamano</span> <span class="tok-type-class">T</span><span class="tok-op">&gt;</span>
+<span class="tok-type-prim">void</span> <span class="tok-fn">mostrarTam</span><span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">T</span><span class="tok-op">&amp;</span> <span class="tok-var">obj</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;size = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">obj</span><span class="tok-op">.</span><span class="tok-fn">size</span><span class="tok-op">()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">duplicar</span><span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot; | &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">duplicar</span><span class="tok-op">(</span><span class="tok-num">2.5</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">restar</span><span class="tok-op">(</span><span class="tok-num">10</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-fn">mostrarTam</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">(</span><span class="tok-str">&quot;C++20&quot;</span><span class="tok-op">));</span>
+    <span class="tok-comment">// duplicar(std::string(&quot;x&quot;)); // Error claro: no satisface Numerico</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Reutiliza conceptos de <code>&lt;concepts&gt;</code></strong> (<code>std::integral</code>, <code>std::floating_point</code>, <code>std::same_as</code>, <code>std::invocable</code>, <code>std::copyable</code>) antes de inventar los tuyos.</li>
+  <li><strong>No confundas un concepto con una interfaz virtual:</strong> los conceptos se evalúan en compilación (cero coste en ejecución, sin <code>vtable</code>).</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Especializaci%C3%B3n%20y%20plantillas%20vari%C3%A1dicas.html">Especialización y Plantillas Variádicas</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/Excepciones%20%28try%2C%20catch%2C%20throw%29.html">Excepciones (try, Catch, Throw)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

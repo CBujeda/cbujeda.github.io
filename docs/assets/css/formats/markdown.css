@@ -1,0 +1,148 @@
+/* Styles for Markdown (.md) content: code, tables, collapsible blocks, callouts, blockquotes, KaTeX. /
+   Estilos para contenido Markdown (.md): código, tablas, desplegables, callouts, citas y KaTeX. */
+
+/* Inline and fenced code blocks / Bloques de código y código en línea */
+pre, code {
+  font-family: inherit;
+  background-color: var(--surface);
+}
+
+code {
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--fg);
+  word-break: break-word;
+}
+
+pre {
+  padding: 1rem;
+  border: 2px solid var(--fg);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+pre code {
+  padding: 0;
+  border: none;
+  word-break: normal;
+}
+
+/* Tables centered when narrower than container, horizontally scrollable when wider /
+   Tablas centradas cuando caben en el contenedor y con scroll horizontal si desbordan */
+table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 1.25rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid var(--fg);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: var(--surface);
+  border-bottom: 2px solid var(--fg);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+/* Collapsible blocks for exercises and solutions /
+   Bloques desplegables para ejercicios y soluciones */
+details {
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+summary {
+  padding: 0.65rem 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  background-color: var(--surface);
+  border-bottom: 1px solid transparent;
+}
+
+summary:hover,
+summary:focus-visible {
+  background-color: var(--hover-bg);
+  color: var(--hover-fg);
+}
+
+details[open] > summary {
+  border-bottom: 2px solid var(--fg);
+}
+
+details > div,
+details > p,
+details > pre,
+details > ul,
+details > ol {
+  margin: 0.85rem 1rem;
+}
+
+/* Pedagogical notes / Reusable callouts /
+   Notas pedagógicas / Callouts reutilizables */
+.callout {
+  border: 2px solid var(--fg);
+  border-left-width: 8px;
+  background-color: var(--surface);
+  padding: 0.85rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.callout-title {
+  font-weight: bold;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px dashed var(--fg);
+  padding-bottom: 0.2rem;
+}
+
+/* KaTeX display formulas / Fórmulas matemáticas KaTeX en bloque */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.25rem 0;
+}
+
+/* Blockquotes / Citas en bloque */
+blockquote {
+  margin-left: 0;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--fg);
+  border-left-width: 8px;
+  background-color: var(--surface);
+  color: var(--muted);
+}
+
+/* Figures and captions in Markdown / Figuras y leyendas en Markdown */
+figure {
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+  text-align: center;
+}
+
+figure img {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}

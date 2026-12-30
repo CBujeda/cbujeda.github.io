@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structs y Agregados</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/">Estructuras y Tipos Compuestos</a> / <strong>Structs y Agregados</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Structs%20y%20agregados.html" aria-current="page">Structs y Agregados</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Enumeraciones%20y%20uniones%20%28enum%20class%2C%20union%29.html">Enumeraciones y Uniones (enum Class, Union)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Clases%2C%20constructores%20y%20encapsulaci%C3%B3n.html">Clases, Constructores y Encapsulación</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Herencia%20y%20polimorfismo%20%28virtual%2C%20override%29.html">Herencia y Polimorfismo (virtual, Override)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Sobrecarga%20de%20operadores.html">Sobrecarga de Operadores</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Structs y Agregados</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Un <code>struct</code> agrupa datos relacionados bajo un único tipo. En C++ es técnicamente idéntico a una <code>class</code>, salvo que sus miembros y herencia son <strong><code>public</code> por defecto</strong>. Es ideal para registros de datos simples (agregados) sin invariantes complejos.</p>
+<h2>Alineación y <em>padding</em> en memoria</h2>
+<p>El compilador inserta bytes de relleno (<em>padding</em>) para alinear cada campo al múltiplo de su alineación natural. Ordenar los campos de <strong>mayor a menor tamaño</strong> reduce el espacio desperdiciado.</p>
+<figure>
+  <img src="struct_padding.png" alt="Comparación del padding en memoria entre struct Malo (24 bytes) y struct Bueno (16 bytes)">
+  <figcaption>Reordenar campos de mayor a menor alineación reduce <code>sizeof</code> de 24 a 16 bytes.</figcaption>
+</figure>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+
+<span class="tok-kw-decl">struct</span> <span class="tok-type-class">Punto</span> <span class="tok-op">{</span>
+    <span class="tok-type-prim">double</span> <span class="tok-var">x</span> <span class="tok-op">=</span> <span class="tok-num">0.0</span><span class="tok-op">;</span>
+    <span class="tok-type-prim">double</span> <span class="tok-var">y</span> <span class="tok-op">=</span> <span class="tok-num">0.0</span><span class="tok-op">;</span>
+<span class="tok-op">};</span>
+
+<span class="tok-kw-decl">struct</span> <span class="tok-type-class">Malo</span>  <span class="tok-op">{</span> <span class="tok-type-prim">char</span> <span class="tok-var">a</span><span class="tok-op">;</span> <span class="tok-type-prim">double</span> <span class="tok-var">b</span><span class="tok-op">;</span> <span class="tok-type-prim">char</span> <span class="tok-var">c</span><span class="tok-op">;</span> <span class="tok-op">};</span> <span class="tok-comment">// 24 bytes típicos</span>
+<span class="tok-kw-decl">struct</span> <span class="tok-type-class">Bueno</span> <span class="tok-op">{</span> <span class="tok-type-prim">double</span> <span class="tok-var">b</span><span class="tok-op">;</span> <span class="tok-type-prim">char</span> <span class="tok-var">a</span><span class="tok-op">;</span> <span class="tok-type-prim">char</span> <span class="tok-var">c</span><span class="tok-op">;</span> <span class="tok-op">};</span> <span class="tok-comment">// 16 bytes típicos</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-comment">// Inicializadores designados (C++20)</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-class">Punto</span> <span class="tok-var">p</span><span class="tok-op">{.</span><span class="tok-member">x</span> <span class="tok-op">=</span> <span class="tok-num">3.0</span><span class="tok-op">,</span> <span class="tok-op">.</span><span class="tok-member">y</span> <span class="tok-op">=</span> <span class="tok-num">4.0</span><span class="tok-op">};</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">auto</span> <span class="tok-op">[</span><span class="tok-var">px</span><span class="tok-op">,</span> <span class="tok-var">py</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-var">p</span><span class="tok-op">;</span> <span class="tok-comment">// Structured binding (C++17)</span>
+
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;(&quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">px</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;, &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">py</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;)\n&quot;</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;sizeof(Malo)  = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-kw-decl">sizeof</span><span class="tok-op">(</span><span class="tok-type-class">Malo</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;sizeof(Bueno) = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-kw-decl">sizeof</span><span class="tok-op">(</span><span class="tok-type-class">Bueno</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Usa <code>struct</code></strong> para datos simples sin invariantes (ej. <code>Punto</code>, <code>Config</code>), y <code>class</code> cuando necesites encapsulación e invariantes.</li>
+  <li><strong>No compares dos <code>struct</code> con <code>memcmp</code>:</strong> los bytes de <em>padding</em> pueden contener basura aleatoria. Implementa <code>bool operator==(const Punto&amp;) const = default;</code> (C++20).</li>
+  <li><strong>Con inicializadores designados en C++20</strong>, respeta el <strong>orden de declaración</strong> de los campos.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Sem%C3%A1ntica%20de%20movimiento%20%28move%20y%20Regla%20de%20Cero-Cinco%29.html">Semántica de Movimiento (move y Regla de Cero Cinco)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Enumeraciones%20y%20uniones%20%28enum%20class%2C%20union%29.html">Enumeraciones y Uniones (enum Class, Union)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

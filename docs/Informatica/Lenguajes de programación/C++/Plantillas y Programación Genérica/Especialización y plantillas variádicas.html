@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Especialización y Plantillas Variádicas</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/">Plantillas y Programación Genérica</a> / <strong>Especialización y Plantillas Variádicas</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Plantillas%20de%20funci%C3%B3n%20y%20clase.html">Plantillas de Función y Clase</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Especializaci%C3%B3n%20y%20plantillas%20vari%C3%A1dicas.html" aria-current="page">Especialización y Plantillas Variádicas</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Conceptos%20y%20requires%20%28C%2B%2B20%29.html">Conceptos y Requires (C++20)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Especialización y Plantillas Variádicas</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<ul>
+  <li><strong>Especialización de plantillas:</strong> permite definir una implementación distinta para un tipo específico (ej. <code>bool</code> o <code>const char*</code>).</li>
+  <li><strong>Plantillas variádicas (<code>typename... Args</code>):</strong> aceptan un número arbitrario de parámetros de tipos distintos (base de <code>std::tuple</code>, <code>std::make_unique</code>, <code>std::print</code>).</li>
+</ul>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+
+<span class="tok-comment">// Caso general</span>
+<span class="tok-kw-decl">template</span> <span class="tok-op">&lt;</span><span class="tok-kw-decl">typename</span> <span class="tok-type-class">T</span><span class="tok-op">&gt;</span>
+<span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span> <span class="tok-fn">etiqueta</span><span class="tok-op">()</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-str">&quot;generico&quot;</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+
+<span class="tok-comment">// Especialización explícita para int</span>
+<span class="tok-kw-decl">template</span> <span class="tok-op">&lt;&gt;</span>
+<span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span> <span class="tok-var">etiqueta</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;()</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-str">&quot;entero&quot;</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+
+<span class="tok-comment">// Variádica con fold expression (C++17)</span>
+<span class="tok-kw-decl">template</span> <span class="tok-op">&lt;</span><span class="tok-kw-decl">typename</span><span class="tok-op">...</span> <span class="tok-type-class">Args</span><span class="tok-op">&gt;</span>
+<span class="tok-kw-decl">auto</span> <span class="tok-fn">sumarTodos</span><span class="tok-op">(</span><span class="tok-type-class">Args</span><span class="tok-op">...</span> <span class="tok-var">args</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-op">(</span><span class="tok-var">args</span> <span class="tok-op">+</span> <span class="tok-op">...</span> <span class="tok-op">+</span> <span class="tok-num">0</span><span class="tok-op">);</span>
+<span class="tok-op">}</span>
+
+<span class="tok-kw-decl">template</span> <span class="tok-op">&lt;</span><span class="tok-kw-decl">typename</span><span class="tok-op">...</span> <span class="tok-type-class">Args</span><span class="tok-op">&gt;</span>
+<span class="tok-type-prim">void</span> <span class="tok-fn">imprimirLinea</span><span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">Args</span><span class="tok-op">&amp;...</span> <span class="tok-var">args</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-op">((</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">args</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39; &#39;</span><span class="tok-op">),</span> <span class="tok-op">...);</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">etiqueta</span><span class="tok-op">&lt;</span><span class="tok-type-prim">double</span><span class="tok-op">&gt;()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot; | &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">etiqueta</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Suma: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">sumarTodos</span><span class="tok-op">(</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-fn">imprimirLinea</span><span class="tok-op">(</span><span class="tok-str">&quot;Hola&quot;</span><span class="tok-op">,</span> <span class="tok-num">42</span><span class="tok-op">,</span> <span class="tok-num">3.14</span><span class="tok-op">);</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>No especialices plantillas de función</strong> cuando una simple <strong>sobrecarga</strong> o <code>if constexpr</code> (C++17) resuelva el problema: las reglas de resolución de especialización de funciones son poco intuitivas.</li>
+  <li><strong>Usa <em>fold expressions</em> (C++17)</strong> en lugar de recursión manual para reducir paquetes variádicos.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Plantillas%20de%20funci%C3%B3n%20y%20clase.html">Plantillas de Función y Clase</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Conceptos%20y%20requires%20%28C%2B%2B20%29.html">Conceptos y Requires (C++20)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

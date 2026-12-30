@@ -1,0 +1,378 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\lstset{
+  language=C++,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{teal},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{black!20},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Cola (Queue)\\Concepto FIFO, buffer circular e implementación en C++}
+\author{Informática --- Estructuras de Datos}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Concepto de Cola (FIFO)}
+
+Una \textbf{cola} (\emph{queue}) es una estructura lineal en la que las inserciones se realizan por un extremo llamado \textbf{final} (\emph{back/rear}) y las extracciones por el extremo opuesto llamado \textbf{frente} (\emph{front}). Su disciplina de acceso es \textbf{FIFO} (\emph{First In, First Out}: el primer elemento en entrar es el primero en salir).
+
+Entre sus usos más habituales destacan:
+\begin{itemize}
+  \item \textbf{Planificación de tareas y procesos:} turnos de CPU (\emph{round-robin}), colas de impresión y peticiones en servidores web.
+  \item \textbf{Buffers de entrada/salida:} transferencia ordenada de bytes entre productor y consumidor (audio, red, teclado).
+  \item \textbf{Recorrido en anchura (BFS):} exploración por niveles en árboles y grafos (por ejemplo, camino mínimo en grafos no ponderados).
+  \item \textbf{Simulación de eventos discretos:} modelado de líneas de espera en sistemas reales.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/cola_fifo.png}
+  \caption{Modelo conceptual FIFO y representación enlazada manteniendo punteros al frente y al final.}
+\end{figure}
+
+\section{Especificación del TAD \texttt{Cola<T>}}
+
+\subsection{Especificación operacional}
+
+\begin{itemize}
+  \item \textbf{Dominio:} secuencias finitas $[e_1, e_2, \dots, e_n]$ donde $e_1$ es el frente (el más antiguo) y $e_n$ es el final (el más reciente), con $n \ge 0$.
+  \item \textbf{Invariante de representación:} \texttt{tam\_} refleja exactamente la cantidad de elementos almacenados; si \texttt{tam\_ == 0}, tanto el frente como el final no apuntan a ningún elemento válido.
+  \item \textbf{Operaciones:}
+    \begin{itemize}
+      \item \texttt{Cola()} (constructora):\\
+        \texttt{Pre:} cierto.\\
+        \texttt{Post:} crea una cola vacía ($n = 0$).
+      \item \texttt{encolar(x)} / \texttt{push(x)} (modificadora):\\
+        \texttt{Pre:} cierto.\\
+        \texttt{Post:} añade $x$ al final de la cola; $n$ aumenta en $1$.
+      \item \texttt{desencolar()} / \texttt{pop()} (modificadora):\\
+        \texttt{Pre:} $\neg$\texttt{estaVacia()} ($n > 0$).\\
+        \texttt{Post:} elimina el elemento del frente ($e_1$); $n$ disminuye en $1$.
+      \item \texttt{frente()} / \texttt{front()} (observadora):\\
+        \texttt{Pre:} $\neg$\texttt{estaVacia()} ($n > 0$).\\
+        \texttt{Post:} devuelve el elemento $e_1$ sin extraerlo.
+      \item \texttt{final()} / \texttt{back()} (observadora):\\
+        \texttt{Pre:} $\neg$\texttt{estaVacia()} ($n > 0$).\\
+        \texttt{Post:} devuelve el elemento $e_n$ sin extraerlo.
+      \item \texttt{estaVacia()} y \texttt{tamano()} (observadoras):\\
+        \texttt{Pre:} cierto.\\
+        \texttt{Post:} informan de si $n = 0$ y devuelven $n$, respectivamente.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Especificación algebraica}
+
+Usando las constructoras \texttt{vacia()} y \texttt{encolar(c, x)}:
+
+\begin{align*}
+  \mathrm{estaVacia}(\mathrm{vacia}()) &= \mathrm{true} \\
+  \mathrm{estaVacia}(\mathrm{encolar}(c, x)) &= \mathrm{false} \\
+  \mathrm{frente}(\mathrm{encolar}(c, x)) &= \begin{cases} x & \text{si } \mathrm{estaVacia}(c) \\ \mathrm{frente}(c) & \text{en otro caso} \end{cases} \\
+  \mathrm{desencolar}(\mathrm{encolar}(c, x)) &= \begin{cases} \mathrm{vacia}() & \text{si } \mathrm{estaVacia}(c) \\ \mathrm{encolar}(\mathrm{desencolar}(c), x) & \text{en otro caso} \end{cases} \\
+  \mathrm{tamano}(\mathrm{vacia}()) &= 0 \\
+  \mathrm{tamano}(\mathrm{encolar}(c, x)) &= \mathrm{tamano}(c) + 1
+\end{align*}
+
+\section{Representaciones en memoria}
+
+\subsection{Por qué un array lineal ingenuo no basta}
+
+Si almacenamos una cola en un array normal y al desencolar avanzamos el índice \texttt{frente}, las posiciones iniciales quedan desperdiciadas (deriva hacia la derecha) aunque la cola tenga pocos elementos. Si en cambio desplazamos todos los elementos una posición hacia la izquierda en cada extracción, \texttt{desencolar()} pasa a costar $O(n)$.
+
+\subsection{Buffer circular}
+
+La solución contigua consiste en tratar el array de capacidad $C$ como un \textbf{anillo}: al avanzar cualquiera de los índices (\texttt{frente} o \texttt{final}), se aplica aritmética modular:
+\[
+  i_{\text{sig}} = (i + 1) \bmod C.
+\]
+Para distinguir sin ambigüedad una cola \textbf{vacía} de una \textbf{llena} (en ambos casos se cumple \texttt{frente == final}), se suele mantener un contador explícito \texttt{tam\_}: vacía si \texttt{tam\_ == 0}, llena si \texttt{tam\_ == C}. Cuando se llena, se crea un array de capacidad $2C$ y se copian los elementos en orden lógico desde \texttt{frente}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figuras/cola_circular.png}
+  \caption{Buffer circular de capacidad $C = 8$ y su correspondencia lineal en memoria con retorno modular $7 \to 0$.}
+\end{figure}
+
+\subsection{Lista enlazada con punteros \texttt{frente\_} y \texttt{final\_}}
+
+Manteniendo un puntero al primer nodo (\texttt{frente\_}) y otro al último (\texttt{final\_}), tanto \texttt{encolar} (insertar tras \texttt{final\_}) como \texttt{desencolar} (extraer \texttt{frente\_}) se ejecutan en $O(1)$ estricto sin redimensionado. Es imprescindible cuidar el caso especial cuando se extrae el último elemento: \texttt{final\_} debe ponerse también a \texttt{nullptr}.
+
+\begin{center}
+\begin{tabular}{@{}p{3.6cm}p{3.9cm}p{3.9cm}p{3.6cm}@{}}
+  \toprule
+  \textbf{Operación / Aspecto} & \textbf{Array lineal ingenuo} & \textbf{Buffer circular} & \textbf{Lista enlazada} \\
+  \midrule
+  \texttt{encolar(x)} & $O(1)$ hasta agotarse & $O(1)$ amortizado & $O(1)$ peor caso \\
+  \texttt{desencolar()} & $O(n)$ (si desplaza) & $O(1)$ & $O(1)$ \\
+  \texttt{frente()} / \texttt{final()} & $O(1)$ & $O(1)$ & $O(1)$ \\
+  Memoria extra & Celdas perdidas & Capacidad libre & 1 puntero por nodo \\
+  Localidad de caché & Alta & Excelente & Baja \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Implementación en C++}
+
+\subsection{Buffer circular dinámico (\texttt{ColaCircular.hpp})}
+
+\begin{lstlisting}[language=C++]
+#ifndef COLA_CIRCULAR_HPP
+#define COLA_CIRCULAR_HPP
+
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+template <typename T>
+class ColaCircular {
+public:
+    explicit ColaCircular(std::size_t capacidadInicial = 8)
+        : datos_(capacidadInicial > 0 ? capacidadInicial : 1) {}
+
+    void encolar(T valor) {
+        if (tam_ == datos_.size()) {
+            redimensionar(datos_.size() * 2);
+        }
+        const std::size_t posFinal = (frente_ + tam_) % datos_.size();
+        datos_[posFinal] = std::move(valor);
+        ++tam_;
+    }
+
+    void desencolar() {
+        if (estaVacia()) {
+            throw std::out_of_range("desencolar() sobre cola vacia");
+        }
+        frente_ = (frente_ + 1) % datos_.size();
+        --tam_;
+    }
+
+    T& frente() {
+        if (estaVacia()) {
+            throw std::out_of_range("frente() sobre cola vacia");
+        }
+        return datos_[frente_];
+    }
+
+    const T& frente() const {
+        if (estaVacia()) {
+            throw std::out_of_range("frente() sobre cola vacia");
+        }
+        return datos_[frente_];
+    }
+
+    T& final() {
+        if (estaVacia()) {
+            throw std::out_of_range("final() sobre cola vacia");
+        }
+        const std::size_t idx = (frente_ + tam_ - 1) % datos_.size();
+        return datos_[idx];
+    }
+
+    const T& final() const {
+        if (estaVacia()) {
+            throw std::out_of_range("final() sobre cola vacia");
+        }
+        const std::size_t idx = (frente_ + tam_ - 1) % datos_.size();
+        return datos_[idx];
+    }
+
+    bool estaVacia() const noexcept { return tam_ == 0; }
+    std::size_t tamano() const noexcept { return tam_; }
+    std::size_t capacidad() const noexcept { return datos_.size(); }
+
+private:
+    std::vector<T> datos_;
+    std::size_t frente_ = 0;
+    std::size_t tam_ = 0;
+
+    void redimensionar(std::size_t nuevaCapacidad) {
+        std::vector<T> nuevo(nuevaCapacidad);
+        for (std::size_t i = 0; i < tam_; ++i) {
+            nuevo[i] = std::move(datos_[(frente_ + i) % datos_.size()]);
+        }
+        datos_ = std::move(nuevo);
+        frente_ = 0;
+    }
+};
+
+#endif // COLA_CIRCULAR_HPP
+\end{lstlisting}
+
+\subsection{Implementación enlazada (\texttt{ColaEnlazada.hpp})}
+
+Cuando el tipo \texttt{T} no es fácilmente construible por defecto o se desea un coste $O(1)$ garantizado en cada inserción sin realojos, la implementación enlazada resulta muy clara:
+
+\begin{lstlisting}[language=C++]
+#ifndef COLA_ENLAZADA_HPP
+#define COLA_ENLAZADA_HPP
+
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
+
+template <typename T>
+class ColaEnlazada {
+public:
+    ColaEnlazada() noexcept = default;
+    ~ColaEnlazada() noexcept { limpiar(); }
+
+    ColaEnlazada(const ColaEnlazada&) = delete;
+    ColaEnlazada& operator=(const ColaEnlazada&) = delete;
+
+    ColaEnlazada(ColaEnlazada&& otra) noexcept
+        : frente_(std::exchange(otra.frente_, nullptr)),
+          final_(std::exchange(otra.final_, nullptr)),
+          tam_(std::exchange(otra.tam_, 0)) {}
+
+    ColaEnlazada& operator=(ColaEnlazada&& otra) noexcept {
+        if (this != &otra) {
+            limpiar();
+            frente_ = std::exchange(otra.frente_, nullptr);
+            final_ = std::exchange(otra.final_, nullptr);
+            tam_ = std::exchange(otra.tam_, 0);
+        }
+        return *this;
+    }
+
+    void encolar(T valor) {
+        Nodo* nuevo = new Nodo(std::move(valor));
+        if (estaVacia()) {
+            frente_ = nuevo;
+            final_ = nuevo;
+        } else {
+            final_->sig = nuevo;
+            final_ = nuevo;
+        }
+        ++tam_;
+    }
+
+    void desencolar() {
+        if (estaVacia()) {
+            throw std::out_of_range("desencolar() sobre cola vacia");
+        }
+        Nodo* borrar = frente_;
+        frente_ = frente_->sig;
+        delete borrar;
+        --tam_;
+        if (tam_ == 0) {
+            final_ = nullptr; // Mantener el invariante al quedar vacia
+        }
+    }
+
+    T& frente() {
+        if (estaVacia()) {
+            throw std::out_of_range("frente() sobre cola vacia");
+        }
+        return frente_->dato;
+    }
+
+    const T& frente() const {
+        if (estaVacia()) {
+            throw std::out_of_range("frente() sobre cola vacia");
+        }
+        return frente_->dato;
+    }
+
+    bool estaVacia() const noexcept { return tam_ == 0; }
+    std::size_t tamano() const noexcept { return tam_; }
+
+    void limpiar() noexcept {
+        while (frente_ != nullptr) {
+            Nodo* borrar = frente_;
+            frente_ = frente_->sig;
+            delete borrar;
+        }
+        final_ = nullptr;
+        tam_ = 0;
+    }
+
+private:
+    struct Nodo {
+        T dato;
+        Nodo* sig = nullptr;
+        explicit Nodo(T d) : dato(std::move(d)) {}
+    };
+
+    Nodo* frente_ = nullptr;
+    Nodo* final_ = nullptr;
+    std::size_t tam_ = 0;
+};
+
+#endif // COLA_ENLAZADA_HPP
+\end{lstlisting}
+
+\subsection{Ejemplo de uso: simulación de cola de tareas (\texttt{main.cpp})}
+
+\begin{lstlisting}[language=C++]
+#include "ColaCircular.hpp"
+
+#include <iostream>
+#include <string>
+
+int main() {
+    ColaCircular<std::string> tareas(4);
+    tareas.encolar("compilar");
+    tareas.encolar("enlazar");
+    tareas.encolar("ejecutar tests");
+
+    // Extrae dos tareas y vuelve a encolar para forzar el retorno circular
+    std::cout << "Atendiendo: " << tareas.frente() << '\n';
+    tareas.desencolar();
+    tareas.encolar("empaquetar");
+    tareas.encolar("publicar");
+
+    while (!tareas.estaVacia()) {
+        std::cout << "Pendiente: " << tareas.frente() << '\n';
+        tareas.desencolar();
+    }
+    return 0;
+}
+\end{lstlisting}
+
+\section{Variantes y equivalentes en la STL}
+
+\begin{itemize}
+  \item \textbf{\texttt{std::queue<T, Container>}} (\texttt{<queue>}): adaptador FIFO estándar; por defecto se apoya en \texttt{std::deque<T>}.
+  \item \textbf{\texttt{std::deque<T>}} (\texttt{<deque>}): cola doblemente terminada (\emph{double-ended queue}), que permite insertar y extraer en $O(1)$ tanto por el frente como por el final.
+  \item \textbf{\texttt{std::priority\_queue<T>}} (\texttt{<queue>}): cola de prioridad implementada sobre un montículo binario; extrae siempre el elemento de mayor prioridad en vez del más antiguo.
+\end{itemize}
+
+\section{Resumen}
+
+\begin{itemize}
+  \item La \textbf{cola} aplica la política \textbf{FIFO}: entra por el \textbf{final} y sale por el \textbf{frente}.
+  \item Un \textbf{buffer circular} con aritmética modular $(i + 1) \bmod C$ evita el desplazamiento $O(n)$ y aprovecha la localidad de caché.
+  \item La \textbf{lista enlazada} con punteros \texttt{frente\_} y \texttt{final\_} garantiza $O(1)$ en el peor caso, recordando actualizar \texttt{final\_ = nullptr} al vaciarla.
+  \item En código de producción en C++, suele utilizarse \texttt{std::queue<T>} (o \texttt{std::deque<T>} si se necesita acceso por ambos extremos).
+\end{itemize}
+
+\end{document}

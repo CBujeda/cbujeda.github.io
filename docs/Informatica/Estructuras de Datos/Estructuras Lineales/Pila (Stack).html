@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pila (Stack) Concepto LIFO, especificación e implementación en C++</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Estructuras%20de%20Datos/">Estructuras de Datos</a> / <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/">Estructuras Lineales</a> / <strong>Pila (Stack) Concepto LIFO, especificación e implementación en C++</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Pila%20%28Stack%29.html" aria-current="page">Pila (Stack) Concepto LIFO, especificación e implementación en C++</a>
+        </li>
+        <li>
+          <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Cola%20%28Queue%29.html">Cola (Queue) Concepto FIFO, buffer circular e implementación en C++</a>
+        </li>
+        <li>
+          <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Listas.html">Listas Variantes enlazadas, iteradores e implementación en C++</a>
+        </li>
+        <li>
+          <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Diccionario%20%28lista%20ordenada%29.html">Diccionario (lista ordenada) Especificación, invariante de orden e implementación en C++</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Pila (Stack) Concepto LIFO, especificación e implementación en C++</h1>
+
+<div class="latex-pdf-toolbar">
+  <a class="latex-btn" href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Pila%20%28Stack%29-pdf.html">Ver versión PDF</a>
+  <a class="latex-btn" href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Pila%20%28Stack%29.pdf" download>Descargar PDF</a>
+</div>
+<div class="latex-html-content">
+
+<div class='maketitle'>
+                                                                                       
+                                                                                       
+                                                                                       
+                                                                                       
+
+<h1 class='titleHead'>Pila (Stack)<br />
+Concepto LIFO, especificación e implementación en C++</h1>
+ <div class='author'><span class='ecrm-1200'>Informática — Estructuras de Datos</span></div>
+<br />
+<div class='date'></div>
+</div>
+
+<h3 class='sectionHead' id='concepto-de-pila-lifo'><span class='titlemark'>1.   </span>   <a id='x1-10001'></a>Concepto de Pila (LIFO)</h3>
+<!-- l. 45 --><p class='noindent'>Una <span class='ecbx-1095'>pila </span>(<span class='ecti-1095'>stack</span>) es una estructura lineal en la que tanto las inserciones como las extracciones ocurren
+únicamente en un extremo llamado <span class='ecbx-1095'>cima </span>(<span class='ecti-1095'>top</span>). Su política de acceso es <span class='ecbx-1095'>LIFO </span>(<span class='ecti-1095'>Last In, First Out</span>: el
+último elemento en entrar es el primero en salir).
+</p><!-- l. 47 --><p class='noindent'>Esta restricción tan sencilla la convierte en una herramienta fundamental en informática:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ecbx-1095'>Pila de llamadas (</span><span class='ecbi-1095'>call stack</span><span class='ecbx-1095'>): </span>guarda direcciones de retorno, parámetros y variables
+     locales de cada función invocada.
+     </li>
+     <li class='itemize'><span class='ecbx-1095'>Deshacer/Rehacer (</span><span class='ecbi-1095'>undo/redo</span><span class='ecbx-1095'>): </span>cada acción del usuario se apila para poder revertir
+     la más reciente.
+     </li>
+     <li class='itemize'><span class='ecbx-1095'>Análisis sintáctico y compiladores: </span>validación de paréntesis balanceados, conversión
+     de expresiones infijas a postfijas (RPN) y evaluación de expresiones aritméticas.
+     </li>
+     <li class='itemize'><span class='ecbx-1095'>Recorridos  en  profundidad  (DFS): </span>simulación  iterativa  de  recursión  en  árboles  y
+     grafos.</li></ul>
+<figure class='figure' id='x1-10011'><span id='evolucion-de-una-pila-bajo-la-disciplina-lifo-tras-ejecutar-apilar-y-desapilar'></span> 
+
+                                                                                       
+                                                                                       
+
+                                                                                       
+                                                                                       
+<!-- l. 57 --><p class='noindent'><img alt='PIC' height='418' src='figuras/pila_lifo.png' width='418' />
+</p>
+<figcaption class='caption'><span class='id'>Figura 1: </span><span class='content'>Evolución de una pila bajo la disciplina LIFO tras ejecutar <span class='ectt-1095'>apilar(40) </span>y <span class='ectt-1095'>desapilar()</span>.</span></figcaption><!-- tex4ht:label?: x1-10011  -->
+                                                                                       
+                                                                                       
+</figure>
+
+<h3 class='sectionHead' id='especificacion-del-tad-pilat'><span class='titlemark'>2.   </span>   <a id='x1-20002'></a>Especificación del TAD <span class='ectt-1095'>Pila&lt;T&gt;</span></h3>
+
+<h4 class='subsectionHead' id='especificacion-operacional'><span class='titlemark'>2.1.   </span>   <a id='x1-30002.1'></a>Especificación operacional</h4>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ecbx-1095'>Dominio: </span>secuencias finitas de elementos de tipo <span class='ectt-1095'>T</span>, denotadas <span class='mathjax-inline'>\([e_1, e_2, \dots , e_n]\)</span> donde <span class='mathjax-inline'>\(e_n\)</span> es la cima (<span class='mathjax-inline'>\(n \ge 0\)</span>).
+     </li>
+     <li class='itemize'><span class='ecbx-1095'>Invariante de representación: </span>el contador <span class='ectt-1095'>tam_ </span>coincide exactamente con el número de
+     elementos accesibles desde la cima; si <span class='ectt-1095'>tam_ == 0</span>, la pila está vacía y no existe elemento
+     en la cima.
+     </li>
+     <li class='itemize'>
+     <!-- l. 68 --><p class='noindent'><span class='ecbx-1095'>Operaciones:</span> </p>
+          <ul class='itemize2'>
+          <li class='itemize'><span class='ectt-1095'>Pila() </span>(constructora):<br class='newline' /><span class='ectt-1095'>Pre: </span>cierto.<br class='newline' /><span class='ectt-1095'>Post: </span>crea una pila vacía (<span class='mathjax-inline'>\(n = 0\)</span>).
+          </li>
+          <li class='itemize'><span class='ectt-1095'>apilar(x) </span>/ <span class='ectt-1095'>push(x) </span>(modificadora):<br class='newline' /><span class='ectt-1095'>Pre: </span>cierto.<br class='newline' /><span class='ectt-1095'>Post: </span>añade <span class='mathjax-inline'>\(x\)</span> como nueva cima; <span class='mathjax-inline'>\(n\)</span> aumenta en <span class='mathjax-inline'>\(1\)</span>.
+          </li>
+          <li class='itemize'><span class='ectt-1095'>desapilar() </span>/ <span class='ectt-1095'>pop() </span>(modificadora):<br class='newline' /><span class='ectt-1095'>Pre: </span><span class='mathjax-inline'>\(\neg \)</span><span class='ectt-1095'>estaVacia() </span>(<span class='mathjax-inline'>\(n &gt; 0\)</span>).<br class='newline' /><span class='ectt-1095'>Post: </span>elimina el elemento de la cima; <span class='mathjax-inline'>\(n\)</span> disminuye en <span class='mathjax-inline'>\(1\)</span>.
+          </li>
+          <li class='itemize'><span class='ectt-1095'>cima() </span>/ <span class='ectt-1095'>top() </span>(observadora):<br class='newline' /><span class='ectt-1095'>Pre: </span><span class='mathjax-inline'>\(\neg \)</span><span class='ectt-1095'>estaVacia() </span>(<span class='mathjax-inline'>\(n &gt; 0\)</span>).<br class='newline' /><span class='ectt-1095'>Post: </span>devuelve una referencia al elemento <span class='mathjax-inline'>\(e_n\)</span> sin modificar la pila.
+                                                                                       
+                                                                                       
+          </li>
+          <li class='itemize'><span class='ectt-1095'>estaVacia() </span>/ <span class='ectt-1095'>empty() </span>(observadora):<br class='newline' /><span class='ectt-1095'>Pre: </span>cierto.<br class='newline' /><span class='ectt-1095'>Post: </span>devuelve <span class='ectt-1095'>true </span>si y solo si <span class='mathjax-inline'>\(n = 0\)</span>.
+          </li>
+          <li class='itemize'><span class='ectt-1095'>tamano() </span>/ <span class='ectt-1095'>size() </span>(observadora):<br class='newline' /><span class='ectt-1095'>Pre: </span>cierto.<br class='newline' /><span class='ectt-1095'>Post: </span>devuelve el número actual de elementos <span class='mathjax-inline'>\(n\)</span>.</li></ul>
+     </li></ul>
+
+<h4 class='subsectionHead' id='especificacion-algebraica'><span class='titlemark'>2.2.   </span>   <a id='x1-40002.2'></a>Especificación algebraica</h4>
+<!-- l. 93 --><p class='noindent'>A partir de las constructoras <span class='ectt-1095'>vacia() </span>y <span class='ectt-1095'>apilar(p, x)</span>, el comportamiento de la pila queda definido por
+los siguientes axiomas:
+</p>
+<div class='mathjax-env mathjax-align*'>\begin{align*} \mathrm {estaVacia}(\mathrm {vacia}()) &amp;= \mathrm {true} \\ \mathrm {estaVacia}(\mathrm {apilar}(p, x)) &amp;= \mathrm {false} \\ \mathrm {cima}(\mathrm {apilar}(p, x)) &amp;= x \\ \mathrm {desapilar}(\mathrm {apilar}(p, x)) &amp;= p \\ \mathrm {tamano}(\mathrm {vacia}()) &amp;= 0 \\ \mathrm {tamano}(\mathrm {apilar}(p, x)) &amp;= \mathrm {tamano}(p) + 1 \end{align*}</div>
+<!-- l. 104 --><p class='noindent'>Nótese que <span class='ectt-1095'>cima(vacia()) </span>y <span class='ectt-1095'>desapilar(vacia()) </span>no están definidas (violan su precondición).
+
+</p>
+<h3 class='sectionHead' id='representaciones-en-memoria'><span class='titlemark'>3.   </span>   <a id='x1-50003'></a>Representaciones en memoria</h3>
+<!-- l. 108 --><p class='noindent'>Existen dos estrategias clásicas para materializar una pila en memoria:
+</p><!-- l. 110 --><p class='noindent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-5002x1'><span class='ecbx-1095'>Contigua (array dinámico / vector): </span>los elementos ocupan posiciones consecutivas
+     desde el índice <span class='mathjax-inline'>\(0\)</span> hasta <span class='ectt-1095'>cima</span>. Apilar y desapilar simplemente incrementan o decrementan el
+     índice. Si el array se llena, se duplica su capacidad y se copian los elementos, obteniendo
+     un coste <span class='mathjax-inline'>\(O(1)\) </span><span class='ecti-1095'>amortizado</span>.
+     </li>
+<li class='enumerate' id='x1-5004x2'><span class='ecbx-1095'>Enlazada  (lista  de  nodos  por  cabeza): </span>un  puntero  <span class='ectt-1095'>cima_ </span>apunta  al  último  nodo
+     insertado.  Cada  nodo  contiene  el  dato  y  un  puntero  <span class='ectt-1095'>sig </span>al  nodo  anterior.  Todas  las
+     operaciones son <span class='mathjax-inline'>\(O(1)\) </span><span class='ecti-1095'>estricto </span>en el peor caso, pero cada elemento requiere memoria adicional
+     para el puntero y pierde localidad de caché.</li></ol>
+<figure class='figure' id='x1-50052'><span id='comparacion-entre-la-representacion-contigua-en-array-y-la-representacion-enlazada-por-nodos'></span> 
+
+                                                                                       
+                                                                                       
+
+                                                                                       
+                                                                                       
+<!-- l. 117 --><p class='noindent'><img alt='PIC' height='418' src='figuras/pila_representaciones.png' width='418' />
+</p>
+<figcaption class='caption'><span class='id'>Figura 2: </span><span class='content'>Comparación entre la representación contigua en array y la representación enlazada
+por nodos.</span></figcaption><!-- tex4ht:label?: x1-50052  -->
+                                                                                       
+                                                                                       
+</figure>
+<div class='center'>
+<!-- l. 121 --><p class='noindent'>
+</p>
+<div class='tabular'>
+ <table class='tabular' id='TBL-2'><colgroup id='TBL-2-1g'><col id='TBL-2-1' /><col id='TBL-2-2' /><col id='TBL-2-3' /><col id='TBL-2-4' /></colgroup><tr id='TBL-2-1-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-1-1' style='white-space:normal; text-align:left;'><!-- l. 124 --><p class='noindent'><span class='ecbx-1095'>Operación          /
+Aspecto</span>               </p></td><td class='td11' id='TBL-2-1-2' style='white-space:normal; text-align:left;'> <!-- l. 124 --><p class='noindent'><span class='ecbx-1095'>Array          dinámico
+ (</span><span class='ectt-1095'>vector</span><span class='ecbx-1095'>)</span>                    </p></td><td class='td11' id='TBL-2-1-3' style='white-space:normal; text-align:left;'> <!-- l. 124 --><p class='noindent'><span class='ecbx-1095'>Lista enlazada</span>            </p></td><td class='td10' id='TBL-2-1-4' style='white-space:normal; text-align:left;'> <!-- l. 124 --><p class='noindent'><span class='ecbx-1095'>Observación</span>   </p></td>
+
+</tr><tr id='TBL-2-2-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-2-1' style='white-space:normal; text-align:left;'><!-- l. 126 --><p class='noindent'><span class='ectt-1095'>apilar(x)</span>           </p></td><td class='td11' id='TBL-2-2-2' style='white-space:normal; text-align:left;'> <!-- l. 126 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span> amortizado                    </p></td><td class='td11' id='TBL-2-2-3' style='white-space:normal; text-align:left;'> <!-- l. 126 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span> peor caso                      </p></td><td class='td10' id='TBL-2-2-4' style='white-space:normal; text-align:left;'> <!-- l. 126 --><p class='noindent'>Sin   copias   en
+  enlazada           </p></td>
+</tr><tr id='TBL-2-3-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-3-1' style='white-space:normal; text-align:left;'><!-- l. 127 --><p class='noindent'><span class='ectt-1095'>desapilar()</span>         </p></td><td class='td11' id='TBL-2-3-2' style='white-space:normal; text-align:left;'> <!-- l. 127 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>                       </p></td><td class='td11' id='TBL-2-3-3' style='white-space:normal; text-align:left;'> <!-- l. 127 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>                       </p></td><td class='td10' id='TBL-2-3-4' style='white-space:normal; text-align:left;'> <!-- l. 127 --><p class='noindent'>Libera  nodo  en
+  enlazada           </p></td>
+</tr><tr id='TBL-2-4-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-4-1' style='white-space:normal; text-align:left;'><!-- l. 128 --><p class='noindent'><span class='ectt-1095'>cima()</span>              </p></td><td class='td11' id='TBL-2-4-2' style='white-space:normal; text-align:left;'> <!-- l. 128 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>                       </p></td><td class='td11' id='TBL-2-4-3' style='white-space:normal; text-align:left;'> <!-- l. 128 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>                       </p></td><td class='td10' id='TBL-2-4-4' style='white-space:normal; text-align:left;'> <!-- l. 128 --><p class='noindent'>Acceso directo   </p></td>
+</tr><tr id='TBL-2-5-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-5-1' style='white-space:normal; text-align:left;'><!-- l. 129 --><p class='noindent'><span class='ectt-1095'>estaVacia()      </span>/
+<span class='ectt-1095'>tamano()</span>            </p></td><td class='td11' id='TBL-2-5-2' style='white-space:normal; text-align:left;'> <!-- l. 129 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>                       </p></td><td class='td11' id='TBL-2-5-3' style='white-space:normal; text-align:left;'> <!-- l. 129 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>                       </p></td><td class='td10' id='TBL-2-5-4' style='white-space:normal; text-align:left;'> <!-- l. 129 --><p class='noindent'>Contador <span class='ectt-1095'>tam_</span>  </p></td>
+</tr><tr id='TBL-2-6-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-6-1' style='white-space:normal; text-align:left;'><!-- l. 130 --><p class='noindent'>Memoria   extra   por
+elemento                   </p></td><td class='td11' id='TBL-2-6-2' style='white-space:normal; text-align:left;'> <!-- l. 130 --><p class='noindent'>Baja             (capacidad
+  reservada)                      </p></td><td class='td11' id='TBL-2-6-3' style='white-space:normal; text-align:left;'> <!-- l. 130 --><p class='noindent'><span class='mathjax-inline'>\(1\)</span> puntero por nodo           </p></td><td class='td10' id='TBL-2-6-4' style='white-space:normal; text-align:left;'> <!-- l. 130 --><p class='noindent'>+8  bytes  en  64
+  bits                 </p></td>
+</tr><tr id='TBL-2-7-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-7-1' style='white-space:normal; text-align:left;'><!-- l. 131 --><p class='noindent'>Localidad de caché      </p></td><td class='td11' id='TBL-2-7-2' style='white-space:normal; text-align:left;'> <!-- l. 131 --><p class='noindent'>Excelente                       </p></td><td class='td11' id='TBL-2-7-3' style='white-space:normal; text-align:left;'> <!-- l. 131 --><p class='noindent'>Baja (dispersa)               </p></td><td class='td10' id='TBL-2-7-4' style='white-space:normal; text-align:left;'> <!-- l. 131 --><p class='noindent'>Contigua    suele
+  ser más rápida   </p></td>
+
+</tr></table>                                                                                                 </div></div>
+
+<h3 class='sectionHead' id='implementacion-en-c'><span class='titlemark'>4.   </span>   <a id='x1-60004'></a>Implementación en C++</h3>
+
+<h4 class='subsectionHead' id='interfaz-e-implementacion-enlazada-pilaenlazadahpp'><span class='titlemark'>4.1.   </span>   <a id='x1-70004.1'></a>Interfaz e implementación enlazada (<span class='ectt-1095'>PilaEnlazada.hpp</span>)</h4>
+<!-- l. 140 --><p class='noindent'>Para evitar fugas de memoria y dobles liberaciones, la clase aplica la <span class='ecti-1095'>Regla de Cinco</span>: implementa
+destructor, constructor y asignación por movimiento, y deshabilita o implementa explícitamente la
+copia (en este ejemplo se implementa copia profunda).
+</p>
+<!-- l. 142 -->
+
+<pre class='lstlisting code-lang-cpp' id='listing-1'><span class='label'><a id='x1-7001r1'></a><span class='ecrm-0600'>1</span></span><span class="tok-preproc">#ifndef</span> <span class="tok-macro">PILA_ENLAZADA_HPP</span>
+<span class='label'><a id='x1-7002r2'></a><span class='ecrm-0600'>2</span></span><span class="tok-preproc">#define</span> <span class="tok-macro">PILA_ENLAZADA_HPP</span>
+<span class='label'><a id='x1-7003r3'></a><span class='ecrm-0600'>3</span></span>
+<span class='label'><a id='x1-7004r4'></a><span class='ecrm-0600'>4</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;cstddef&gt;</span>
+<span class='label'><a id='x1-7005r5'></a><span class='ecrm-0600'>5</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;stdexcept&gt;</span>
+<span class='label'><a id='x1-7006r6'></a><span class='ecrm-0600'>6</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;utility&gt;</span>
+<span class='label'><a id='x1-7007r7'></a><span class='ecrm-0600'>7</span></span>
+<span class='label'><a id='x1-7008r8'></a><span class='ecrm-0600'>8</span></span><span class="tok-kw-decl">template</span> <span class="tok-op">&lt;</span><span class="tok-kw-decl">typename</span> <span class="tok-type-class">T</span><span class="tok-op">&gt;</span>
+<span class='label'><a id='x1-7009r9'></a><span class='ecrm-0600'>9</span></span><span class="tok-kw-decl">class</span> <span class="tok-type-class">PilaEnlazada</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7010r10'></a><span class='ecrm-0600'>10</span></span><span class="tok-kw-decl">public</span><span class="tok-op">:</span>
+<span class='label'><a id='x1-7011r11'></a><span class='ecrm-0600'>11</span></span>    <span class="tok-type-class">PilaEnlazada</span><span class="tok-op">()</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">=</span> <span class="tok-kw-decl">default</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7012r12'></a><span class='ecrm-0600'>12</span></span>
+<span class='label'><a id='x1-7013r13'></a><span class='ecrm-0600'>13</span></span>    <span class="tok-op">~</span><span class="tok-type-class">PilaEnlazada</span><span class="tok-op">()</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7014r14'></a><span class='ecrm-0600'>14</span></span>        <span class="tok-fn">limpiar</span><span class="tok-op">();</span>
+<span class='label'><a id='x1-7015r15'></a><span class='ecrm-0600'>15</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7016r16'></a><span class='ecrm-0600'>16</span></span>
+<span class='label'><a id='x1-7017r17'></a><span class='ecrm-0600'>17</span></span>    <span class="tok-comment">// Copia profunda (mantiene el mismo orden LIFO)</span>
+<span class='label'><a id='x1-7018r18'></a><span class='ecrm-0600'>18</span></span>    <span class="tok-type-class">PilaEnlazada</span><span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">PilaEnlazada</span><span class="tok-op">&amp;</span> <span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7019r19'></a><span class='ecrm-0600'>19</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-fn">estaVacia</span><span class="tok-op">())</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7020r20'></a><span class='ecrm-0600'>20</span></span>            <span class="tok-kw-ctrl">return</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7021r21'></a><span class='ecrm-0600'>21</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-7022r22'></a><span class='ecrm-0600'>22</span></span>        <span class="tok-comment">// Copiar en orden preservando la cima original</span>
+<span class='label'><a id='x1-7023r23'></a><span class='ecrm-0600'>23</span></span>        <span class="tok-member">cima_</span> <span class="tok-op">=</span> <span class="tok-kw-decl">new</span> <span class="tok-type-class">Nodo</span><span class="tok-op">(</span><span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">cima_</span><span class="tok-op">-&gt;</span><span class="tok-member">dato</span><span class="tok-op">,</span> <span class="tok-lit">nullptr</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7024r24'></a><span class='ecrm-0600'>24</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">dst</span> <span class="tok-op">=</span> <span class="tok-member">cima_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7025r25'></a><span class='ecrm-0600'>25</span></span>        <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">src</span> <span class="tok-op">=</span> <span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">cima_</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">;</span> <span class="tok-var">src</span> <span class="tok-op">!=</span> <span class="tok-lit">nullptr</span><span class="tok-op">;</span> <span class="tok-var">src</span> <span class="tok-op">=</span> <span class="tok-var">src</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7026r26'></a><span class='ecrm-0600'>26</span></span>            <span class="tok-var">dst</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span> <span class="tok-op">=</span> <span class="tok-kw-decl">new</span> <span class="tok-type-class">Nodo</span><span class="tok-op">(</span><span class="tok-var">src</span><span class="tok-op">-&gt;</span><span class="tok-member">dato</span><span class="tok-op">,</span> <span class="tok-lit">nullptr</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7027r27'></a><span class='ecrm-0600'>27</span></span>            <span class="tok-var">dst</span> <span class="tok-op">=</span> <span class="tok-var">dst</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7028r28'></a><span class='ecrm-0600'>28</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-7029r29'></a><span class='ecrm-0600'>29</span></span>        <span class="tok-member">tam_</span> <span class="tok-op">=</span> <span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">tam_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7030r30'></a><span class='ecrm-0600'>30</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7031r31'></a><span class='ecrm-0600'>31</span></span>
+<span class='label'><a id='x1-7032r32'></a><span class='ecrm-0600'>32</span></span>    <span class="tok-type-class">PilaEnlazada</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">=(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">PilaEnlazada</span><span class="tok-op">&amp;</span> <span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7033r33'></a><span class='ecrm-0600'>33</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-lit">this</span> <span class="tok-op">!=</span> <span class="tok-op">&amp;</span><span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7034r34'></a><span class='ecrm-0600'>34</span></span>            <span class="tok-type-class">PilaEnlazada</span> <span class="tok-fn">copia</span><span class="tok-op">(</span><span class="tok-var">otra</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7035r35'></a><span class='ecrm-0600'>35</span></span>            <span class="tok-fn">intercambiar</span><span class="tok-op">(</span><span class="tok-var">copia</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7036r36'></a><span class='ecrm-0600'>36</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-7037r37'></a><span class='ecrm-0600'>37</span></span>        <span class="tok-kw-ctrl">return</span> <span class="tok-op">*</span><span class="tok-lit">this</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7038r38'></a><span class='ecrm-0600'>38</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7039r39'></a><span class='ecrm-0600'>39</span></span>
+<span class='label'><a id='x1-7040r40'></a><span class='ecrm-0600'>40</span></span>    <span class="tok-type-class">PilaEnlazada</span><span class="tok-op">(</span><span class="tok-type-class">PilaEnlazada</span><span class="tok-op">&amp;&amp;</span> <span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span>
+<span class='label'><a id='x1-7041r41'></a><span class='ecrm-0600'>41</span></span>        <span class="tok-op">:</span> <span class="tok-fn">cima_</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">exchange</span><span class="tok-op">(</span><span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">cima_</span><span class="tok-op">,</span> <span class="tok-lit">nullptr</span><span class="tok-op">)),</span>
+<span class='label'><a id='x1-7042r42'></a><span class='ecrm-0600'>42</span></span>          <span class="tok-fn">tam_</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">exchange</span><span class="tok-op">(</span><span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">tam_</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">))</span> <span class="tok-op">{}</span>
+<span class='label'><a id='x1-7043r43'></a><span class='ecrm-0600'>43</span></span>
+<span class='label'><a id='x1-7044r44'></a><span class='ecrm-0600'>44</span></span>    <span class="tok-type-class">PilaEnlazada</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">=(</span><span class="tok-type-class">PilaEnlazada</span><span class="tok-op">&amp;&amp;</span> <span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7045r45'></a><span class='ecrm-0600'>45</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-lit">this</span> <span class="tok-op">!=</span> <span class="tok-op">&amp;</span><span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7046r46'></a><span class='ecrm-0600'>46</span></span>            <span class="tok-fn">limpiar</span><span class="tok-op">();</span>
+<span class='label'><a id='x1-7047r47'></a><span class='ecrm-0600'>47</span></span>            <span class="tok-member">cima_</span> <span class="tok-op">=</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">exchange</span><span class="tok-op">(</span><span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">cima_</span><span class="tok-op">,</span> <span class="tok-lit">nullptr</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7048r48'></a><span class='ecrm-0600'>48</span></span>            <span class="tok-member">tam_</span> <span class="tok-op">=</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">exchange</span><span class="tok-op">(</span><span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">tam_</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7049r49'></a><span class='ecrm-0600'>49</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-7050r50'></a><span class='ecrm-0600'>50</span></span>        <span class="tok-kw-ctrl">return</span> <span class="tok-op">*</span><span class="tok-lit">this</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7051r51'></a><span class='ecrm-0600'>51</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7052r52'></a><span class='ecrm-0600'>52</span></span>
+<span class='label'><a id='x1-7053r53'></a><span class='ecrm-0600'>53</span></span>    <span class="tok-type-prim">void</span> <span class="tok-fn">apilar</span><span class="tok-op">(</span><span class="tok-type-class">T</span> <span class="tok-var">valor</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7054r54'></a><span class='ecrm-0600'>54</span></span>        <span class="tok-member">cima_</span> <span class="tok-op">=</span> <span class="tok-kw-decl">new</span> <span class="tok-type-class">Nodo</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">move</span><span class="tok-op">(</span><span class="tok-var">valor</span><span class="tok-op">),</span> <span class="tok-member">cima_</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7055r55'></a><span class='ecrm-0600'>55</span></span>        <span class="tok-op">++</span><span class="tok-member">tam_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7056r56'></a><span class='ecrm-0600'>56</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7057r57'></a><span class='ecrm-0600'>57</span></span>
+<span class='label'><a id='x1-7058r58'></a><span class='ecrm-0600'>58</span></span>    <span class="tok-type-prim">void</span> <span class="tok-fn">desapilar</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7059r59'></a><span class='ecrm-0600'>59</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-fn">estaVacia</span><span class="tok-op">())</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7060r60'></a><span class='ecrm-0600'>60</span></span>            <span class="tok-kw-ctrl">throw</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">out_of_range</span><span class="tok-op">(</span><span class="tok-str">&quot;desapilar() sobre pila vacia&quot;</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7061r61'></a><span class='ecrm-0600'>61</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-7062r62'></a><span class='ecrm-0600'>62</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">borrar</span> <span class="tok-op">=</span> <span class="tok-member">cima_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7063r63'></a><span class='ecrm-0600'>63</span></span>        <span class="tok-member">cima_</span> <span class="tok-op">=</span> <span class="tok-member">cima_</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7064r64'></a><span class='ecrm-0600'>64</span></span>        <span class="tok-kw-decl">delete</span> <span class="tok-var">borrar</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7065r65'></a><span class='ecrm-0600'>65</span></span>        <span class="tok-op">--</span><span class="tok-member">tam_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7066r66'></a><span class='ecrm-0600'>66</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7067r67'></a><span class='ecrm-0600'>67</span></span>
+<span class='label'><a id='x1-7068r68'></a><span class='ecrm-0600'>68</span></span>    <span class="tok-type-class">T</span><span class="tok-op">&amp;</span> <span class="tok-fn">cima</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7069r69'></a><span class='ecrm-0600'>69</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-fn">estaVacia</span><span class="tok-op">())</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7070r70'></a><span class='ecrm-0600'>70</span></span>            <span class="tok-kw-ctrl">throw</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">out_of_range</span><span class="tok-op">(</span><span class="tok-str">&quot;cima() sobre pila vacia&quot;</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7071r71'></a><span class='ecrm-0600'>71</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-7072r72'></a><span class='ecrm-0600'>72</span></span>        <span class="tok-kw-ctrl">return</span> <span class="tok-member">cima_</span><span class="tok-op">-&gt;</span><span class="tok-member">dato</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7073r73'></a><span class='ecrm-0600'>73</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7074r74'></a><span class='ecrm-0600'>74</span></span>
+<span class='label'><a id='x1-7075r75'></a><span class='ecrm-0600'>75</span></span>    <span class="tok-kw-decl">const</span> <span class="tok-type-class">T</span><span class="tok-op">&amp;</span> <span class="tok-fn">cima</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7076r76'></a><span class='ecrm-0600'>76</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-fn">estaVacia</span><span class="tok-op">())</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7077r77'></a><span class='ecrm-0600'>77</span></span>            <span class="tok-kw-ctrl">throw</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">out_of_range</span><span class="tok-op">(</span><span class="tok-str">&quot;cima() sobre pila vacia&quot;</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7078r78'></a><span class='ecrm-0600'>78</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-7079r79'></a><span class='ecrm-0600'>79</span></span>        <span class="tok-kw-ctrl">return</span> <span class="tok-member">cima_</span><span class="tok-op">-&gt;</span><span class="tok-member">dato</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7080r80'></a><span class='ecrm-0600'>80</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7081r81'></a><span class='ecrm-0600'>81</span></span>
+<span class='label'><a id='x1-7082r82'></a><span class='ecrm-0600'>82</span></span>    <span class="tok-type-prim">bool</span> <span class="tok-fn">estaVacia</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">tam_</span> <span class="tok-op">==</span> <span class="tok-num">0</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-7083r83'></a><span class='ecrm-0600'>83</span></span>    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span> <span class="tok-fn">tamano</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">tam_</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-7084r84'></a><span class='ecrm-0600'>84</span></span>
+<span class='label'><a id='x1-7085r85'></a><span class='ecrm-0600'>85</span></span>    <span class="tok-type-prim">void</span> <span class="tok-fn">limpiar</span><span class="tok-op">()</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7086r86'></a><span class='ecrm-0600'>86</span></span>        <span class="tok-kw-ctrl">while</span> <span class="tok-op">(</span><span class="tok-member">cima_</span> <span class="tok-op">!=</span> <span class="tok-lit">nullptr</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7087r87'></a><span class='ecrm-0600'>87</span></span>            <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">borrar</span> <span class="tok-op">=</span> <span class="tok-member">cima_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7088r88'></a><span class='ecrm-0600'>88</span></span>            <span class="tok-member">cima_</span> <span class="tok-op">=</span> <span class="tok-member">cima_</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7089r89'></a><span class='ecrm-0600'>89</span></span>            <span class="tok-kw-decl">delete</span> <span class="tok-var">borrar</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7090r90'></a><span class='ecrm-0600'>90</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-7091r91'></a><span class='ecrm-0600'>91</span></span>        <span class="tok-member">tam_</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7092r92'></a><span class='ecrm-0600'>92</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7093r93'></a><span class='ecrm-0600'>93</span></span>
+<span class='label'><a id='x1-7094r94'></a><span class='ecrm-0600'>94</span></span>    <span class="tok-type-prim">void</span> <span class="tok-fn">intercambiar</span><span class="tok-op">(</span><span class="tok-type-class">PilaEnlazada</span><span class="tok-op">&amp;</span> <span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7095r95'></a><span class='ecrm-0600'>95</span></span>        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">swap</span><span class="tok-op">(</span><span class="tok-member">cima_</span><span class="tok-op">,</span> <span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">cima_</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7096r96'></a><span class='ecrm-0600'>96</span></span>        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">swap</span><span class="tok-op">(</span><span class="tok-member">tam_</span><span class="tok-op">,</span> <span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">tam_</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7097r97'></a><span class='ecrm-0600'>97</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7098r98'></a><span class='ecrm-0600'>98</span></span>
+<span class='label'><a id='x1-7099r99'></a><span class='ecrm-0600'>99</span></span><span class="tok-kw-decl">private</span><span class="tok-op">:</span>
+<span class='label'><a id='x1-7100r100'></a><span class='ecrm-0600'>100</span></span>    <span class="tok-kw-decl">struct</span> <span class="tok-type-class">Nodo</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7101r101'></a><span class='ecrm-0600'>101</span></span>        <span class="tok-type-class">T</span> <span class="tok-var">dato</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7102r102'></a><span class='ecrm-0600'>102</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">sig</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7103r103'></a><span class='ecrm-0600'>103</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">(</span><span class="tok-type-class">T</span> <span class="tok-var">d</span><span class="tok-op">,</span> <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">s</span><span class="tok-op">)</span> <span class="tok-op">:</span> <span class="tok-fn">dato</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">move</span><span class="tok-op">(</span><span class="tok-var">d</span><span class="tok-op">)),</span> <span class="tok-fn">sig</span><span class="tok-op">(</span><span class="tok-var">s</span><span class="tok-op">)</span> <span class="tok-op">{}</span>
+<span class='label'><a id='x1-7104r104'></a><span class='ecrm-0600'>104</span></span>    <span class="tok-op">};</span>
+<span class='label'><a id='x1-7105r105'></a><span class='ecrm-0600'>105</span></span>
+<span class='label'><a id='x1-7106r106'></a><span class='ecrm-0600'>106</span></span>    <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-member">cima_</span> <span class="tok-op">=</span> <span class="tok-lit">nullptr</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7107r107'></a><span class='ecrm-0600'>107</span></span>    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span> <span class="tok-member">tam_</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7108r108'></a><span class='ecrm-0600'>108</span></span><span class="tok-op">};</span>
+<span class='label'><a id='x1-7109r109'></a><span class='ecrm-0600'>109</span></span>
+<span class='label'><a id='x1-7110r110'></a><span class='ecrm-0600'>110</span></span><span class="tok-preproc">#endif</span> <span class="tok-comment">// PILA_ENLAZADA_HPP</span></pre>
+
+<h4 class='subsectionHead' id='alternativa-contigua-basada-en-stdvector'><span class='titlemark'>4.2.   </span>   <a id='x1-80004.2'></a>Alternativa contigua basada en <span class='ectt-1095'>std::vector</span></h4>
+<!-- l. 257 --><p class='noindent'>En la práctica, cuando no se requiere un peor caso <span class='mathjax-inline'>\(O(1)\)</span> estricto en tiempo real, suele preferirse una
+representación contigua apoyada en <span class='ectt-1095'>std::vector&lt;T&gt;</span>: los elementos permanecen juntos en memoria y
+no hay gestión manual de punteros.
+</p>
+<!-- l. 259 -->
+                                                                                       
+                                                                                       
+
+<pre class='lstlisting code-lang-cpp' id='listing-2'><span class='label'><a id='x1-8001r1'></a><span class='ecrm-0600'>1</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;stdexcept&gt;</span>
+<span class='label'><a id='x1-8002r2'></a><span class='ecrm-0600'>2</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;utility&gt;</span>
+<span class='label'><a id='x1-8003r3'></a><span class='ecrm-0600'>3</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;vector&gt;</span>
+<span class='label'><a id='x1-8004r4'></a><span class='ecrm-0600'>4</span></span>
+<span class='label'><a id='x1-8005r5'></a><span class='ecrm-0600'>5</span></span><span class="tok-kw-decl">template</span> <span class="tok-op">&lt;</span><span class="tok-kw-decl">typename</span> <span class="tok-type-class">T</span><span class="tok-op">&gt;</span>
+<span class='label'><a id='x1-8006r6'></a><span class='ecrm-0600'>6</span></span><span class="tok-kw-decl">class</span> <span class="tok-type-class">PilaVector</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-8007r7'></a><span class='ecrm-0600'>7</span></span><span class="tok-kw-decl">public</span><span class="tok-op">:</span>
+<span class='label'><a id='x1-8008r8'></a><span class='ecrm-0600'>8</span></span>    <span class="tok-type-prim">void</span> <span class="tok-fn">apilar</span><span class="tok-op">(</span><span class="tok-type-class">T</span> <span class="tok-var">valor</span><span class="tok-op">)</span> <span class="tok-op">{</span> <span class="tok-member">datos_</span><span class="tok-op">.</span><span class="tok-fn">push_back</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">move</span><span class="tok-op">(</span><span class="tok-var">valor</span><span class="tok-op">));</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-8009r9'></a><span class='ecrm-0600'>9</span></span>
+<span class='label'><a id='x1-8010r10'></a><span class='ecrm-0600'>10</span></span>    <span class="tok-type-prim">void</span> <span class="tok-fn">desapilar</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-8011r11'></a><span class='ecrm-0600'>11</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-member">datos_</span><span class="tok-op">.</span><span class="tok-fn">empty</span><span class="tok-op">())</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-8012r12'></a><span class='ecrm-0600'>12</span></span>            <span class="tok-kw-ctrl">throw</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">out_of_range</span><span class="tok-op">(</span><span class="tok-str">&quot;desapilar() sobre pila vacia&quot;</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-8013r13'></a><span class='ecrm-0600'>13</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-8014r14'></a><span class='ecrm-0600'>14</span></span>        <span class="tok-member">datos_</span><span class="tok-op">.</span><span class="tok-fn">pop_back</span><span class="tok-op">();</span>
+<span class='label'><a id='x1-8015r15'></a><span class='ecrm-0600'>15</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-8016r16'></a><span class='ecrm-0600'>16</span></span>
+<span class='label'><a id='x1-8017r17'></a><span class='ecrm-0600'>17</span></span>    <span class="tok-type-class">T</span><span class="tok-op">&amp;</span> <span class="tok-fn">cima</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-8018r18'></a><span class='ecrm-0600'>18</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-member">datos_</span><span class="tok-op">.</span><span class="tok-fn">empty</span><span class="tok-op">())</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-8019r19'></a><span class='ecrm-0600'>19</span></span>            <span class="tok-kw-ctrl">throw</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">out_of_range</span><span class="tok-op">(</span><span class="tok-str">&quot;cima() sobre pila vacia&quot;</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-8020r20'></a><span class='ecrm-0600'>20</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-8021r21'></a><span class='ecrm-0600'>21</span></span>        <span class="tok-kw-ctrl">return</span> <span class="tok-member">datos_</span><span class="tok-op">.</span><span class="tok-fn">back</span><span class="tok-op">();</span>
+<span class='label'><a id='x1-8022r22'></a><span class='ecrm-0600'>22</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-8023r23'></a><span class='ecrm-0600'>23</span></span>
+<span class='label'><a id='x1-8024r24'></a><span class='ecrm-0600'>24</span></span>    <span class="tok-kw-decl">const</span> <span class="tok-type-class">T</span><span class="tok-op">&amp;</span> <span class="tok-fn">cima</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-8025r25'></a><span class='ecrm-0600'>25</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-member">datos_</span><span class="tok-op">.</span><span class="tok-fn">empty</span><span class="tok-op">())</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-8026r26'></a><span class='ecrm-0600'>26</span></span>            <span class="tok-kw-ctrl">throw</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">out_of_range</span><span class="tok-op">(</span><span class="tok-str">&quot;cima() sobre pila vacia&quot;</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-8027r27'></a><span class='ecrm-0600'>27</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-8028r28'></a><span class='ecrm-0600'>28</span></span>        <span class="tok-kw-ctrl">return</span> <span class="tok-member">datos_</span><span class="tok-op">.</span><span class="tok-fn">back</span><span class="tok-op">();</span>
+<span class='label'><a id='x1-8029r29'></a><span class='ecrm-0600'>29</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-8030r30'></a><span class='ecrm-0600'>30</span></span>
+<span class='label'><a id='x1-8031r31'></a><span class='ecrm-0600'>31</span></span>    <span class="tok-type-prim">bool</span> <span class="tok-fn">estaVacia</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">datos_</span><span class="tok-op">.</span><span class="tok-fn">empty</span><span class="tok-op">();</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-8032r32'></a><span class='ecrm-0600'>32</span></span>    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span> <span class="tok-fn">tamano</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">datos_</span><span class="tok-op">.</span><span class="tok-fn">size</span><span class="tok-op">();</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-8033r33'></a><span class='ecrm-0600'>33</span></span>
+<span class='label'><a id='x1-8034r34'></a><span class='ecrm-0600'>34</span></span><span class="tok-kw-decl">private</span><span class="tok-op">:</span>
+<span class='label'><a id='x1-8035r35'></a><span class='ecrm-0600'>35</span></span>    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">vector</span><span class="tok-op">&lt;</span><span class="tok-type-class">T</span><span class="tok-op">&gt;</span> <span class="tok-member">datos_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-8036r36'></a><span class='ecrm-0600'>36</span></span><span class="tok-op">};</span></pre>
+
+<h4 class='subsectionHead' id='ejemplo-de-uso-validador-de-parentesis-balanceados-maincpp'><span class='titlemark'>4.3.   </span>   <a id='x1-90004.3'></a>Ejemplo de uso: validador de paréntesis balanceados (<span class='ectt-1095'>main.cpp</span>)</h4>
+<!-- l. 300 --><p class='noindent'>Un caso clásico de aplicación es comprobar si los delimitadores <span class='ectt-1095'>()</span>, <span class='ectt-1095'>[] </span>y <span class='ectt-1095'>{} </span>están correctamente
+anidados en una expresión: cada apertura se apila y cada cierre debe coincidir con la cima.
+</p>
+<!-- l. 302 -->
+
+<pre class='lstlisting code-lang-cpp' id='listing-3'><span class='label'><a id='x1-9001r1'></a><span class='ecrm-0600'>1</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&quot;PilaEnlazada.hpp&quot;</span>
+<span class='label'><a id='x1-9002r2'></a><span class='ecrm-0600'>2</span></span>
+<span class='label'><a id='x1-9003r3'></a><span class='ecrm-0600'>3</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class='label'><a id='x1-9004r4'></a><span class='ecrm-0600'>4</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+<span class='label'><a id='x1-9005r5'></a><span class='ecrm-0600'>5</span></span>
+<span class='label'><a id='x1-9006r6'></a><span class='ecrm-0600'>6</span></span><span class="tok-type-prim">bool</span> <span class="tok-fn">coincide</span><span class="tok-op">(</span><span class="tok-type-prim">char</span> <span class="tok-var">apertura</span><span class="tok-op">,</span> <span class="tok-type-prim">char</span> <span class="tok-var">cierre</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-9007r7'></a><span class='ecrm-0600'>7</span></span>    <span class="tok-kw-ctrl">return</span> <span class="tok-op">(</span><span class="tok-var">apertura</span> <span class="tok-op">==</span> <span class="tok-op">’(’</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-var">cierre</span> <span class="tok-op">==</span> <span class="tok-op">’)’)</span> <span class="tok-op">||</span>
+<span class='label'><a id='x1-9008r8'></a><span class='ecrm-0600'>8</span></span>           <span class="tok-op">(</span><span class="tok-var">apertura</span> <span class="tok-op">==</span> <span class="tok-op">’[’</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-var">cierre</span> <span class="tok-op">==</span> <span class="tok-op">’]’)</span> <span class="tok-op">||</span>
+<span class='label'><a id='x1-9009r9'></a><span class='ecrm-0600'>9</span></span>           <span class="tok-op">(</span><span class="tok-var">apertura</span> <span class="tok-op">==</span> <span class="tok-op">’{’</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-var">cierre</span> <span class="tok-op">==</span> <span class="tok-op">’}’);</span>
+<span class='label'><a id='x1-9010r10'></a><span class='ecrm-0600'>10</span></span><span class="tok-op">}</span>
+<span class='label'><a id='x1-9011r11'></a><span class='ecrm-0600'>11</span></span>
+<span class='label'><a id='x1-9012r12'></a><span class='ecrm-0600'>12</span></span><span class="tok-type-prim">bool</span> <span class="tok-fn">parentesisBalanceados</span><span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">&amp;</span> <span class="tok-var">expr</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-9013r13'></a><span class='ecrm-0600'>13</span></span>    <span class="tok-type-class">PilaEnlazada</span><span class="tok-op">&lt;</span><span class="tok-type-prim">char</span><span class="tok-op">&gt;</span> <span class="tok-var">pila</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-9014r14'></a><span class='ecrm-0600'>14</span></span>    <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-type-prim">char</span> <span class="tok-var">c</span> <span class="tok-op">:</span> <span class="tok-var">expr</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-9015r15'></a><span class='ecrm-0600'>15</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">c</span> <span class="tok-op">==</span> <span class="tok-op">’(’</span> <span class="tok-op">||</span> <span class="tok-var">c</span> <span class="tok-op">==</span> <span class="tok-op">’[’</span> <span class="tok-op">||</span> <span class="tok-var">c</span> <span class="tok-op">==</span> <span class="tok-op">’{’)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-9016r16'></a><span class='ecrm-0600'>16</span></span>            <span class="tok-var">pila</span><span class="tok-op">.</span><span class="tok-fn">apilar</span><span class="tok-op">(</span><span class="tok-var">c</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-9017r17'></a><span class='ecrm-0600'>17</span></span>        <span class="tok-op">}</span> <span class="tok-kw-ctrl">else</span> <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">c</span> <span class="tok-op">==</span> <span class="tok-op">’)’</span> <span class="tok-op">||</span> <span class="tok-var">c</span> <span class="tok-op">==</span> <span class="tok-op">’]’</span> <span class="tok-op">||</span> <span class="tok-var">c</span> <span class="tok-op">==</span> <span class="tok-op">’}’)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-9018r18'></a><span class='ecrm-0600'>18</span></span>            <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">pila</span><span class="tok-op">.</span><span class="tok-fn">estaVacia</span><span class="tok-op">()</span> <span class="tok-op">||</span> <span class="tok-op">!</span><span class="tok-fn">coincide</span><span class="tok-op">(</span><span class="tok-var">pila</span><span class="tok-op">.</span><span class="tok-fn">cima</span><span class="tok-op">(),</span> <span class="tok-var">c</span><span class="tok-op">))</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-9019r19'></a><span class='ecrm-0600'>19</span></span>                <span class="tok-kw-ctrl">return</span> <span class="tok-lit">false</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-9020r20'></a><span class='ecrm-0600'>20</span></span>            <span class="tok-op">}</span>
+<span class='label'><a id='x1-9021r21'></a><span class='ecrm-0600'>21</span></span>            <span class="tok-var">pila</span><span class="tok-op">.</span><span class="tok-fn">desapilar</span><span class="tok-op">();</span>
+<span class='label'><a id='x1-9022r22'></a><span class='ecrm-0600'>22</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-9023r23'></a><span class='ecrm-0600'>23</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-9024r24'></a><span class='ecrm-0600'>24</span></span>    <span class="tok-kw-ctrl">return</span> <span class="tok-var">pila</span><span class="tok-op">.</span><span class="tok-fn">estaVacia</span><span class="tok-op">();</span>
+<span class='label'><a id='x1-9025r25'></a><span class='ecrm-0600'>25</span></span><span class="tok-op">}</span>
+<span class='label'><a id='x1-9026r26'></a><span class='ecrm-0600'>26</span></span>
+<span class='label'><a id='x1-9027r27'></a><span class='ecrm-0600'>27</span></span><span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-9028r28'></a><span class='ecrm-0600'>28</span></span>    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">boolalpha</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-9029r29'></a><span class='ecrm-0600'>29</span></span>    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;{[a+(b*c)]} -&gt; &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">parentesisBalanceados</span><span class="tok-op">(</span><span class="tok-str">&quot;{[a+(b*c)]}&quot;</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">’\</span><span class="tok-var">n</span><span class="tok-op">’;</span>
+<span class='label'><a id='x1-9030r30'></a><span class='ecrm-0600'>30</span></span>    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;([)]        -&gt; &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">parentesisBalanceados</span><span class="tok-op">(</span><span class="tok-str">&quot;([)]&quot;</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">’\</span><span class="tok-var">n</span><span class="tok-op">’;</span>
+<span class='label'><a id='x1-9031r31'></a><span class='ecrm-0600'>31</span></span>    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-9032r32'></a><span class='ecrm-0600'>32</span></span><span class="tok-op">}</span></pre>
+
+<h3 class='sectionHead' id='equivalente-en-la-biblioteca-estandar-stl'><span class='titlemark'>5.   </span>   <a id='x1-100005'></a>Equivalente en la biblioteca estándar (STL)</h3>
+<!-- l. 339 --><p class='noindent'>En C++ estándar, el TAD pila se ofrece mediante el <span class='ecti-1095'>adaptador de contenedor </span><span class='ectt-1095'>std::stack&lt;T,
+Container&gt; </span>(cabecera <span class='ectt-1095'>&lt;stack&gt;</span>), que por defecto usa <span class='ectt-1095'>std::deque&lt;T&gt; </span>como contenedor subyacente y
+también puede instanciarse con <span class='ectt-1095'>std::vector&lt;T&gt; </span>o <span class='ectt-1095'>std::list&lt;T&gt;</span>. Sus operaciones principales son
+<span class='ectt-1095'>push</span>, <span class='ectt-1095'>emplace</span>, <span class='ectt-1095'>pop </span>(no devuelve el valor), <span class='ectt-1095'>top</span>, <span class='ectt-1095'>empty </span>y <span class='ectt-1095'>size</span>.
+
+</p>
+<h3 class='sectionHead' id='resumen'><span class='titlemark'>6.   </span>   <a id='x1-110006'></a>Resumen</h3>
+     <ul class='itemize1'>
+     <li class='itemize'>La <span class='ecbx-1095'>pila </span>impone la disciplina <span class='ecbx-1095'>LIFO</span>: solo se accede, inserta y elimina por la <span class='ecbx-1095'>cima</span>.
+     </li>
+     <li class='itemize'>Todas las operaciones fundamentales cuestan <span class='mathjax-inline'>\(O(1)\)</span> (estricto en lista enlazada; amortizado en
+     vector dinámico).
+     </li>
+     <li class='itemize'>En memoria contigua (<span class='ectt-1095'>std::vector </span>o <span class='ectt-1095'>std::deque</span>) ofrece mejor rendimiento real gracias
+     a la localidad de caché; la versión enlazada evita redimensionados y copias.
+     </li>
+     <li class='itemize'>La STL proporciona <span class='ectt-1095'>std::stack&lt;T&gt; </span>listo para usar en código de producción.</li></ul>
+                                                                                       
+                                                                                       
+ 
+
+</div>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Estructuras%20de%20Datos/Tipos%20Abstractos%20de%20Datos%20%28fundamento%29/TAD%20%28concepto%2C%20especificaci%C3%B3n%20e%20implementaci%C3%B3n%29.html">Tipos Abstractos de Datos (TAD) Concepto, especificación e implementación en C++</a></span>
+        <span>Siguiente: <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Cola%20%28Queue%29.html">Cola (Queue) Concepto FIFO, buffer circular e implementación en C++</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

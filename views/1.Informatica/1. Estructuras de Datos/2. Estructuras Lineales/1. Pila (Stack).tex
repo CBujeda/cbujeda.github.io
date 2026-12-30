@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\lstset{
+  language=C++,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{teal},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{black!20},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Pila (Stack)\\Concepto LIFO, especificación e implementación en C++}
+\author{Informática --- Estructuras de Datos}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Concepto de Pila (LIFO)}
+
+Una \textbf{pila} (\emph{stack}) es una estructura lineal en la que tanto las inserciones como las extracciones ocurren únicamente en un extremo llamado \textbf{cima} (\emph{top}). Su política de acceso es \textbf{LIFO} (\emph{Last In, First Out}: el último elemento en entrar es el primero en salir).
+
+Esta restricción tan sencilla la convierte en una herramienta fundamental en informática:
+\begin{itemize}
+  \item \textbf{Pila de llamadas (\emph{call stack}):} guarda direcciones de retorno, parámetros y variables locales de cada función invocada.
+  \item \textbf{Deshacer/Rehacer (\emph{undo/redo}):} cada acción del usuario se apila para poder revertir la más reciente.
+  \item \textbf{Análisis sintáctico y compiladores:} validación de paréntesis balanceados, conversión de expresiones infijas a postfijas (RPN) y evaluación de expresiones aritméticas.
+  \item \textbf{Recorridos en profundidad (DFS):} simulación iterativa de recursión en árboles y grafos.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/pila_lifo.png}
+  \caption{Evolución de una pila bajo la disciplina LIFO tras ejecutar \texttt{apilar(40)} y \texttt{desapilar()}.}
+\end{figure}
+
+\section{Especificación del TAD \texttt{Pila<T>}}
+
+\subsection{Especificación operacional}
+
+\begin{itemize}
+  \item \textbf{Dominio:} secuencias finitas de elementos de tipo \texttt{T}, denotadas $[e_1, e_2, \dots, e_n]$ donde $e_n$ es la cima ($n \ge 0$).
+  \item \textbf{Invariante de representación:} el contador \texttt{tam\_} coincide exactamente con el número de elementos accesibles desde la cima; si \texttt{tam\_ == 0}, la pila está vacía y no existe elemento en la cima.
+  \item \textbf{Operaciones:}
+    \begin{itemize}
+      \item \texttt{Pila()} (constructora):\\
+        \texttt{Pre:} cierto.\\
+        \texttt{Post:} crea una pila vacía ($n = 0$).
+      \item \texttt{apilar(x)} / \texttt{push(x)} (modificadora):\\
+        \texttt{Pre:} cierto.\\
+        \texttt{Post:} añade $x$ como nueva cima; $n$ aumenta en $1$.
+      \item \texttt{desapilar()} / \texttt{pop()} (modificadora):\\
+        \texttt{Pre:} $\neg$\texttt{estaVacia()} ($n > 0$).\\
+        \texttt{Post:} elimina el elemento de la cima; $n$ disminuye en $1$.
+      \item \texttt{cima()} / \texttt{top()} (observadora):\\
+        \texttt{Pre:} $\neg$\texttt{estaVacia()} ($n > 0$).\\
+        \texttt{Post:} devuelve una referencia al elemento $e_n$ sin modificar la pila.
+      \item \texttt{estaVacia()} / \texttt{empty()} (observadora):\\
+        \texttt{Pre:} cierto.\\
+        \texttt{Post:} devuelve \texttt{true} si y solo si $n = 0$.
+      \item \texttt{tamano()} / \texttt{size()} (observadora):\\
+        \texttt{Pre:} cierto.\\
+        \texttt{Post:} devuelve el número actual de elementos $n$.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Especificación algebraica}
+
+A partir de las constructoras \texttt{vacia()} y \texttt{apilar(p, x)}, el comportamiento de la pila queda definido por los siguientes axiomas:
+
+\begin{align*}
+  \mathrm{estaVacia}(\mathrm{vacia}()) &= \mathrm{true} \\
+  \mathrm{estaVacia}(\mathrm{apilar}(p, x)) &= \mathrm{false} \\
+  \mathrm{cima}(\mathrm{apilar}(p, x)) &= x \\
+  \mathrm{desapilar}(\mathrm{apilar}(p, x)) &= p \\
+  \mathrm{tamano}(\mathrm{vacia}()) &= 0 \\
+  \mathrm{tamano}(\mathrm{apilar}(p, x)) &= \mathrm{tamano}(p) + 1
+\end{align*}
+
+Nótese que \texttt{cima(vacia())} y \texttt{desapilar(vacia())} no están definidas (violan su precondición).
+
+\section{Representaciones en memoria}
+
+Existen dos estrategias clásicas para materializar una pila en memoria:
+
+\begin{enumerate}
+  \item \textbf{Contigua (array dinámico / vector):} los elementos ocupan posiciones consecutivas desde el índice $0$ hasta \texttt{cima}. Apilar y desapilar simplemente incrementan o decrementan el índice. Si el array se llena, se duplica su capacidad y se copian los elementos, obteniendo un coste $O(1)$ \emph{amortizado}.
+  \item \textbf{Enlazada (lista de nodos por cabeza):} un puntero \texttt{cima\_} apunta al último nodo insertado. Cada nodo contiene el dato y un puntero \texttt{sig} al nodo anterior. Todas las operaciones son $O(1)$ \emph{estricto} en el peor caso, pero cada elemento requiere memoria adicional para el puntero y pierde localidad de caché.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/pila_representaciones.png}
+  \caption{Comparación entre la representación contigua en array y la representación enlazada por nodos.}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{@{}p{3.6cm}p{4.3cm}p{4.3cm}p{2.8cm}@{}}
+  \toprule
+  \textbf{Operación / Aspecto} & \textbf{Array dinámico (\texttt{vector})} & \textbf{Lista enlazada} & \textbf{Observación} \\
+  \midrule
+  \texttt{apilar(x)} & $O(1)$ amortizado & $O(1)$ peor caso & Sin copias en enlazada \\
+  \texttt{desapilar()} & $O(1)$ & $O(1)$ & Libera nodo en enlazada \\
+  \texttt{cima()} & $O(1)$ & $O(1)$ & Acceso directo \\
+  \texttt{estaVacia()} / \texttt{tamano()} & $O(1)$ & $O(1)$ & Contador \texttt{tam\_} \\
+  Memoria extra por elemento & Baja (capacidad reservada) & $1$ puntero por nodo & +8 bytes en 64 bits \\
+  Localidad de caché & Excelente & Baja (dispersa) & Contigua suele ser más rápida \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Implementación en C++}
+
+\subsection{Interfaz e implementación enlazada (\texttt{PilaEnlazada.hpp})}
+
+Para evitar fugas de memoria y dobles liberaciones, la clase aplica la \emph{Regla de Cinco}: implementa destructor, constructor y asignación por movimiento, y deshabilita o implementa explícitamente la copia (en este ejemplo se implementa copia profunda).
+
+\begin{lstlisting}[language=C++]
+#ifndef PILA_ENLAZADA_HPP
+#define PILA_ENLAZADA_HPP
+
+#include <cstddef>
+#include <stdexcept>
+#include <utility>
+
+template <typename T>
+class PilaEnlazada {
+public:
+    PilaEnlazada() noexcept = default;
+
+    ~PilaEnlazada() noexcept {
+        limpiar();
+    }
+
+    // Copia profunda (mantiene el mismo orden LIFO)
+    PilaEnlazada(const PilaEnlazada& otra) {
+        if (otra.estaVacia()) {
+            return;
+        }
+        // Copiar en orden preservando la cima original
+        cima_ = new Nodo(otra.cima_->dato, nullptr);
+        Nodo* dst = cima_;
+        for (Nodo* src = otra.cima_->sig; src != nullptr; src = src->sig) {
+            dst->sig = new Nodo(src->dato, nullptr);
+            dst = dst->sig;
+        }
+        tam_ = otra.tam_;
+    }
+
+    PilaEnlazada& operator=(const PilaEnlazada& otra) {
+        if (this != &otra) {
+            PilaEnlazada copia(otra);
+            intercambiar(copia);
+        }
+        return *this;
+    }
+
+    PilaEnlazada(PilaEnlazada&& otra) noexcept
+        : cima_(std::exchange(otra.cima_, nullptr)),
+          tam_(std::exchange(otra.tam_, 0)) {}
+
+    PilaEnlazada& operator=(PilaEnlazada&& otra) noexcept {
+        if (this != &otra) {
+            limpiar();
+            cima_ = std::exchange(otra.cima_, nullptr);
+            tam_ = std::exchange(otra.tam_, 0);
+        }
+        return *this;
+    }
+
+    void apilar(T valor) {
+        cima_ = new Nodo(std::move(valor), cima_);
+        ++tam_;
+    }
+
+    void desapilar() {
+        if (estaVacia()) {
+            throw std::out_of_range("desapilar() sobre pila vacia");
+        }
+        Nodo* borrar = cima_;
+        cima_ = cima_->sig;
+        delete borrar;
+        --tam_;
+    }
+
+    T& cima() {
+        if (estaVacia()) {
+            throw std::out_of_range("cima() sobre pila vacia");
+        }
+        return cima_->dato;
+    }
+
+    const T& cima() const {
+        if (estaVacia()) {
+            throw std::out_of_range("cima() sobre pila vacia");
+        }
+        return cima_->dato;
+    }
+
+    bool estaVacia() const noexcept { return tam_ == 0; }
+    std::size_t tamano() const noexcept { return tam_; }
+
+    void limpiar() noexcept {
+        while (cima_ != nullptr) {
+            Nodo* borrar = cima_;
+            cima_ = cima_->sig;
+            delete borrar;
+        }
+        tam_ = 0;
+    }
+
+    void intercambiar(PilaEnlazada& otra) noexcept {
+        std::swap(cima_, otra.cima_);
+        std::swap(tam_, otra.tam_);
+    }
+
+private:
+    struct Nodo {
+        T dato;
+        Nodo* sig;
+        Nodo(T d, Nodo* s) : dato(std::move(d)), sig(s) {}
+    };
+
+    Nodo* cima_ = nullptr;
+    std::size_t tam_ = 0;
+};
+
+#endif // PILA_ENLAZADA_HPP
+\end{lstlisting}
+
+\subsection{Alternativa contigua basada en \texttt{std::vector}}
+
+En la práctica, cuando no se requiere un peor caso $O(1)$ estricto en tiempo real, suele preferirse una representación contigua apoyada en \texttt{std::vector<T>}: los elementos permanecen juntos en memoria y no hay gestión manual de punteros.
+
+\begin{lstlisting}[language=C++]
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+template <typename T>
+class PilaVector {
+public:
+    void apilar(T valor) { datos_.push_back(std::move(valor)); }
+
+    void desapilar() {
+        if (datos_.empty()) {
+            throw std::out_of_range("desapilar() sobre pila vacia");
+        }
+        datos_.pop_back();
+    }
+
+    T& cima() {
+        if (datos_.empty()) {
+            throw std::out_of_range("cima() sobre pila vacia");
+        }
+        return datos_.back();
+    }
+
+    const T& cima() const {
+        if (datos_.empty()) {
+            throw std::out_of_range("cima() sobre pila vacia");
+        }
+        return datos_.back();
+    }
+
+    bool estaVacia() const noexcept { return datos_.empty(); }
+    std::size_t tamano() const noexcept { return datos_.size(); }
+
+private:
+    std::vector<T> datos_;
+};
+\end{lstlisting}
+
+\subsection{Ejemplo de uso: validador de paréntesis balanceados (\texttt{main.cpp})}
+
+Un caso clásico de aplicación es comprobar si los delimitadores \texttt{()}, \texttt{[]} y \texttt{\{\}} están correctamente anidados en una expresión: cada apertura se apila y cada cierre debe coincidir con la cima.
+
+\begin{lstlisting}[language=C++]
+#include "PilaEnlazada.hpp"
+
+#include <iostream>
+#include <string>
+
+bool coincide(char apertura, char cierre) noexcept {
+    return (apertura == '(' && cierre == ')') ||
+           (apertura == '[' && cierre == ']') ||
+           (apertura == '{' && cierre == '}');
+}
+
+bool parentesisBalanceados(const std::string& expr) {
+    PilaEnlazada<char> pila;
+    for (char c : expr) {
+        if (c == '(' || c == '[' || c == '{') {
+            pila.apilar(c);
+        } else if (c == ')' || c == ']' || c == '}') {
+            if (pila.estaVacia() || !coincide(pila.cima(), c)) {
+                return false;
+            }
+            pila.desapilar();
+        }
+    }
+    return pila.estaVacia();
+}
+
+int main() {
+    std::cout << std::boolalpha;
+    std::cout << "{[a+(b*c)]} -> " << parentesisBalanceados("{[a+(b*c)]}") << '\n';
+    std::cout << "([)]        -> " << parentesisBalanceados("([)]") << '\n';
+    return 0;
+}
+\end{lstlisting}
+
+\section{Equivalente en la biblioteca estándar (STL)}
+
+En C++ estándar, el TAD pila se ofrece mediante el \emph{adaptador de contenedor} \texttt{std::stack<T, Container>} (cabecera \texttt{<stack>}), que por defecto usa \texttt{std::deque<T>} como contenedor subyacente y también puede instanciarse con \texttt{std::vector<T>} o \texttt{std::list<T>}. Sus operaciones principales son \texttt{push}, \texttt{emplace}, \texttt{pop} (no devuelve el valor), \texttt{top}, \texttt{empty} y \texttt{size}.
+
+\section{Resumen}
+
+\begin{itemize}
+  \item La \textbf{pila} impone la disciplina \textbf{LIFO}: solo se accede, inserta y elimina por la \textbf{cima}.
+  \item Todas las operaciones fundamentales cuestan $O(1)$ (estricto en lista enlazada; amortizado en vector dinámico).
+  \item En memoria contigua (\texttt{std::vector} o \texttt{std::deque}) ofrece mejor rendimiento real gracias a la localidad de caché; la versión enlazada evita redimensionados y copias.
+  \item La STL proporciona \texttt{std::stack<T>} listo para usar en código de producción.
+\end{itemize}
+
+\end{document}

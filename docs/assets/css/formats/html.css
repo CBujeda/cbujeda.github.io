@@ -1,0 +1,238 @@
+/* Styles for interactive HTML (.html) widgets: brutalist diagrams, simulators, and quizzes. /
+   Estilos para widgets HTML (.html) interactivos: diagramas brutalistas, simuladores y cuestionarios. */
+
+/* Reusable brutalist technical diagram system /
+   Sistema de diagramas técnicos brutalistas reutilizable */
+.diagram-container {
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+
+.diagram-title {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  border-bottom: 2px solid var(--fg);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.diagram-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.diagram-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.85rem;
+  margin: 0.5rem 0;
+}
+
+.diagram-box {
+  border: 2px solid var(--fg);
+  background-color: var(--bg);
+  padding: 0.65rem 0.9rem;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--fg);
+  min-width: 120px;
+}
+
+.diagram-box strong {
+  display: block;
+  text-transform: uppercase;
+  font-size: 0.88rem;
+  margin-bottom: 0.2rem;
+  border-bottom: 1px solid var(--fg);
+  padding-bottom: 0.15rem;
+}
+
+.diagram-box small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.diagram-box-dashed {
+  border: 2px dashed var(--fg);
+  background-color: var(--bg);
+  padding: 0.65rem 0.9rem;
+  text-align: center;
+}
+
+.diagram-box-invert {
+  border: 2px solid var(--fg);
+  background-color: var(--fg);
+  color: var(--bg);
+  padding: 0.65rem 0.9rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+.diagram-arrow {
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 0 0.25rem;
+  white-space: nowrap;
+}
+
+.diagram-memory {
+  display: inline-flex;
+  border: 2px solid var(--fg);
+  background-color: var(--bg);
+  margin: 0.4rem 0;
+}
+
+.diagram-cell {
+  border-right: 1px solid var(--fg);
+  padding: 0.45rem 0.7rem;
+  text-align: center;
+  min-width: 52px;
+}
+
+.diagram-cell:last-child {
+  border-right: none;
+}
+
+.diagram-cell-unused {
+  background-color: var(--surface);
+  color: var(--muted);
+  border-right: 1px dashed var(--fg);
+}
+
+.diagram-cell small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.diagram-badge {
+  display: inline-block;
+  border: 1px solid var(--fg);
+  background-color: var(--bg);
+  padding: 0.1rem 0.4rem;
+  font-size: 0.78rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Interactive step-by-step simulator in diagrams /
+   Simulador / paso a paso interactivo en diagramas */
+.sim-widget {
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+  padding: 1rem;
+  margin: 1.25rem 0;
+}
+
+.sim-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--fg);
+}
+
+.sim-btn,
+.quiz-btn {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.4rem 0.85rem;
+  border: 2px solid var(--fg);
+  background-color: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--fg);
+}
+
+.sim-btn:hover,
+.quiz-btn:hover {
+  background-color: var(--hover-bg);
+  color: var(--hover-fg);
+}
+
+.sim-btn:active,
+.quiz-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Interactive self-assessment quizzes /
+   Cuestionarios de autoevaluación interactivos */
+.quiz-container {
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.quiz-question {
+  border: 1px solid var(--fg);
+  background-color: var(--bg);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.quiz-question p {
+  margin-bottom: 0.6rem;
+  font-weight: bold;
+}
+
+.quiz-options {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0.5rem;
+}
+
+.quiz-options li {
+  margin-bottom: 0.35rem;
+}
+
+.quiz-options label {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.quiz-options label:hover {
+  border-color: var(--fg);
+  background-color: var(--surface);
+}
+
+.quiz-feedback {
+  display: none;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--fg);
+  background-color: var(--surface);
+  font-size: 0.9rem;
+}
+
+.quiz-score {
+  margin-top: 0.75rem;
+  font-weight: bold;
+  padding: 0.5rem;
+  border: 2px solid var(--fg);
+  background-color: var(--bg);
+  display: none;
+}

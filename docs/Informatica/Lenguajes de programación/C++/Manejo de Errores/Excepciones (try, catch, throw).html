@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excepciones (try, Catch, Throw)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/">Manejo de Errores</a> / <strong>Excepciones (try, Catch, Throw)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/Excepciones%20%28try%2C%20catch%2C%20throw%29.html" aria-current="page">Excepciones (try, Catch, Throw)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/Errores%20sin%20excepciones%20%28optional%2C%20error_code%2C%20assert%29.html">Errores sin Excepciones (optional, Error Code, Assert)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Excepciones (try, Catch, Throw)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Las <strong>excepciones</strong> (<code>try</code>, <code>catch</code>, <code>throw</code>) separan el flujo normal de un programa del manejo de errores excepcionales (precondiciones violadas en constructores, errores de E/S, argumentos inválidos). Combinadas con RAII, limpian automáticamente todos los recursos al desenrollar la pila (<em>stack unwinding</em>).</p>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;stdexcept&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+
+<span class="tok-type-prim">double</span> <span class="tok-fn">raizSegura</span><span class="tok-op">(</span><span class="tok-type-prim">double</span> <span class="tok-var">x</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">x</span> <span class="tok-op">&lt;</span> <span class="tok-num">0.0</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw-ctrl">throw</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">invalid_argument</span><span class="tok-op">(</span><span class="tok-str">&quot;No existe raiz real de numero negativo&quot;</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-var">x</span><span class="tok-op">;</span> <span class="tok-comment">// Simplificado para el ejemplo</span>
+<span class="tok-op">}</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">try</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">raizSegura</span><span class="tok-op">(-</span><span class="tok-num">4.0</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span> <span class="tok-kw-ctrl">catch</span> <span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">invalid_argument</span><span class="tok-op">&amp;</span> <span class="tok-var">ex</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cerr</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Argumento invalido: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">ex</span><span class="tok-op">.</span><span class="tok-fn">what</span><span class="tok-op">()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+        <span class="tok-kw-ctrl">return</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span> <span class="tok-kw-ctrl">catch</span> <span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">exception</span><span class="tok-op">&amp;</span> <span class="tok-var">ex</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cerr</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Error general: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">ex</span><span class="tok-op">.</span><span class="tok-fn">what</span><span class="tok-op">()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+        <span class="tok-kw-ctrl">return</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Lanza por valor y captura por referencia constante (<code>catch (const std::exception&amp; e)</code>):</strong> evita <em>slicing</em> y copias innecesarias.</li>
+  <li><strong>Nunca lances excepciones desde un destructor (<code>~Clase()</code>):</strong> si ocurre durante un desenrollado de pila, el programa termina con <code>std::terminate</code>.</li>
+  <li><strong>Hereda tus excepciones propias de <code>std::runtime_error</code> o <code>std::logic_error</code></strong> (<code>&lt;stdexcept&gt;</code>).</li>
+  <li><strong>No uses excepciones para control de flujo normal</strong> (ej. un fallo de búsqueda esperado).</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Conceptos%20y%20requires%20%28C%2B%2B20%29.html">Conceptos y Requires (C++20)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/Errores%20sin%20excepciones%20%28optional%2C%20error_code%2C%20assert%29.html">Errores sin Excepciones (optional, Error Code, Assert)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

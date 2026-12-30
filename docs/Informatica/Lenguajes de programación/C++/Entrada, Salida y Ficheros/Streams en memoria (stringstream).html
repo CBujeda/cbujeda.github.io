@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streams en Memoria (stringstream)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/">Entrada, Salida y Ficheros</a> / <strong>Streams en Memoria (stringstream)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/Consola%20y%20formateo%20%28iostream%2C%20iomanip%2C%20format%29.html">Consola y Formateo (iostream, Iomanip, Format)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/Lectura%20y%20escritura%20de%20ficheros%20%28fstream%29.html">Lectura y Escritura de Ficheros (fstream)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/Streams%20en%20memoria%20%28stringstream%29.html" aria-current="page">Streams en Memoria (stringstream)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Streams en Memoria (stringstream)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>La cabecera <code>&lt;sstream&gt;</code> (<code>std::ostringstream</code>, <code>std::istringstream</code>) permite leer y construir cadenas en memoria con la misma interfaz que <code>std::cout</code> y <code>std::cin</code>. Es muy práctica para <em>parsear</em> líneas separadas por espacios o componer mensajes complejos.</p>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;sstream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;vector&gt;</span>
+
+<span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">vector</span><span class="tok-op">&lt;</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">&gt;</span> <span class="tok-fn">dividirPorComas</span><span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">&amp;</span> <span class="tok-var">csv</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">vector</span><span class="tok-op">&lt;</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">&gt;</span> <span class="tok-var">partes</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">istringstream</span> <span class="tok-fn">iss</span><span class="tok-op">(</span><span class="tok-var">csv</span><span class="tok-op">);</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span> <span class="tok-var">campo</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">while</span> <span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">getline</span><span class="tok-op">(</span><span class="tok-var">iss</span><span class="tok-op">,</span> <span class="tok-var">campo</span><span class="tok-op">,</span> <span class="tok-str">&#39;,&#39;</span><span class="tok-op">))</span> <span class="tok-op">{</span>
+        <span class="tok-var">partes</span><span class="tok-op">.</span><span class="tok-fn">push_back</span><span class="tok-op">(</span><span class="tok-var">campo</span><span class="tok-op">);</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-var">partes</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">ostringstream</span> <span class="tok-var">oss</span><span class="tok-op">;</span>
+    <span class="tok-var">oss</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;usuario=&quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;clara&quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;; id=&quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-num">42</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">oss</span><span class="tok-op">.</span><span class="tok-fn">str</span><span class="tok-op">()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+
+    <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-kw-decl">auto</span><span class="tok-op">&amp;</span> <span class="tok-var">c</span> <span class="tok-op">:</span> <span class="tok-fn">dividirPorComas</span><span class="tok-op">(</span><span class="tok-str">&quot;rojo,verde,azul&quot;</span><span class="tok-op">))</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;[&quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">c</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;] &quot;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Para concatenaciones simples</strong> (<code>a + b</code>), usa <code>std::string::operator+=</code> o <code>.append()</code>; reserva <code>std::ostringstream</code> para mezclar texto con números y manipuladores (<code>std::setprecision</code>, <code>std::hex</code>).</li>
+  <li><strong>Para parsear un solo entero/flotante de forma rápida</strong>, prefiere <code>std::from_chars</code> (<code>&lt;charconv&gt;</code>) sobre <code>std::istringstream</code>.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/Lectura%20y%20escritura%20de%20ficheros%20%28fstream%29.html">Lectura y Escritura de Ficheros (fstream)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Threads%20%28thread%20y%20jthread%29.html">Threads (thread y Jthread)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+% !TEX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\ifdefined\HCode
+  \usepackage{fontspec}
+  \newcommand{\furi}[2]{\HCode{<ruby>}#1\HCode{<rt>}#2\HCode{</rt></ruby>}}
+\else
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \usepackage{luatexja-ruby}
+  \setmainfont{Noto Sans}
+  \setmainjfont{Noto Sans CJK JP}
+  \usepackage[a4paper,margin=2.5cm]{geometry}
+  \newcommand{\furi}[2]{\ruby{#1}{#2}}
+\fi
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Módulo 1 — Lección 2\\Sistema demostrativo (こ・そ・あ・ど) e interrogativos}
+\author{Curso de Japonés (JLPT N5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+El sistema demostrativo japonés es extraordinariamente regular: casi todas las palabras para señalar objetos, lugares, direcciones o preguntar por ellos siguen el patrón de cuatro sílabas \textbf{こ・そ・あ・ど}.
+
+\section{La lógica espacial: こ・そ・あ・ど}
+
+La elección de la serie no depende solo de la distancia física absoluta, sino de \textbf{dónde está el objeto respecto al hablante y al oyente}:
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/sistema_kosoado.png}
+  \caption{Relación espacial entre hablante, oyente y objeto en las cuatro series こ・そ・あ・ど.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{こ} (esfera del hablante): cerca de mí o en mi mano.
+  \item \textbf{そ} (esfera del oyente): cerca de ti o en tu mano.
+  \item \textbf{あ} (fuera de ambas esferas): lejos tanto de mí como de ti.
+  \item \textbf{ど} (interrogativo): cuando no sé cuál es ni dónde está.
+\end{itemize}
+
+\section{Pronombres frente a determinantes}
+
+El error más común al empezar es mezclar \textbf{これ} y \textbf{この}. La regla es estricta y sin excepciones:
+
+\begin{center}
+\begin{tabular}{@{}l|cccc|p{4.3cm}@{}}
+  \toprule
+  \textbf{Serie} & \textbf{こ} & \textbf{そ} & \textbf{あ} & \textbf{ど} & \textbf{Regla gramatical} \\
+  \midrule
+  \textbf{Pronombres} & これ & それ & あれ & どれ & \textbf{Van solos} (sustituyen al sustantivo). \\
+  \textbf{Determinantes} & この & その & あの & どの & \textbf{Siempre + sustantivo} (no pueden ir solos). \\
+  \textbf{Lugares} & ここ & そこ & あそこ & どこ & Señalan sitios o ubicaciones. \\
+  \textbf{Cortés / dirección} & こちら & そちら & あちら & どちら & Variante cortés de lugar, dirección o persona. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Compara ambos usos lado a lado:
+\begin{itemize}
+  \item \textbf{これ}は ほんです。 — \emph{\textbf{Esto} es un libro.} (これ va solo)
+  \item \textbf{この ほん}は わたしのです。 — \emph{\textbf{Este libro} es mío.} (この modifica a ほん)
+  \item あなたの かばんは \textbf{どれ}ですか。 — \emph{¿\textbf{Cuál} es tu bolso?} (どれ va solo)
+  \item あなたの かばんは \textbf{どの かばん}ですか。 — \emph{¿\textbf{Qué bolso} es el tuyo?} (どの modifica a かばん)
+\end{itemize}
+
+\begin{quote}
+\textbf{Cuidado con el turno de palabra:} si yo sostengo un bolígrafo y te pregunto 「\textbf{これ}は なんですか。」 (\emph{¿Qué es esto?}), tú me responderás usando \textbf{それ} (\emph{Eso} es un bolígrafo), porque el objeto está cerca de mí (tu oyente). En cambio, si ambos señalamos una torre lejana, ambos usamos \textbf{あれ}.
+\end{quote}
+
+\section{Lugares y la variante cortés こちら・そちら・あちら・どちら}
+
+Además de indicar un sitio con \textbf{ここ / そこ / あそこ / どこ}, en tiendas, estaciones y recepciones escucharás constantemente la serie \textbf{-ちら}:
+\begin{itemize}
+  \item トイレは \textbf{あそこ}です。 (\emph{El baño está allí.} — estándar)
+  \item トイレは \textbf{あちら}です。 (\emph{El baño está por allí.} — más cortés, muy frecuente en comercios)
+  \item \textbf{こちら}は やまださん です。 (\emph{Permítame presentarle al señor Yamada.})
+  \item おくには \textbf{どちら}ですか。 (\emph{¿De qué país es usted?} — más cortés que どこ)
+\end{itemize}
+
+\section{Interrogativos esenciales del Módulo 1}
+
+\begin{center}
+\begin{tabular}{@{}llp{6.6cm}@{}}
+  \toprule
+  \textbf{Interrogativo} & \textbf{Significado} & \textbf{Ejemplo} \\
+  \midrule
+  なに / なん & ¿qué? & これは \textbf{なん}ですか。 (\emph{¿Qué es esto?}) \\
+  だれ / どなた & ¿quién? & あの ひとは \textbf{どなた}ですか。 (\emph{¿Quién es aquella persona?}) \\
+  どこ / どちら & ¿dónde? & えきは \textbf{どこ}ですか。 (\emph{¿Dónde está la estación?}) \\
+  どれ / どの + N & ¿cuál? / ¿qué…? & わたしの かさは \textbf{どれ}ですか。 (\emph{¿Cuál es mi paraguas?}) \\
+  いくら & ¿cuánto (precio)? & この ケーキは \textbf{いくら}ですか。 (\emph{¿Cuánto cuesta este pastel?}) \\
+  いくつ / なんさい & ¿cuántos? / ¿qué edad? & いま \textbf{なんさい}ですか。 (\emph{¿Cuántos años tienes?}) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Cuándo leer 何 como なん y cuándo como なに}
+
+\begin{itemize}
+  \item Se usa \textbf{なん} antes de sonidos de las filas \textbf{t- / d- / n-} (por ejemplo: \textbf{なん}ですか, \textbf{なん}の ほんですか, \textbf{なん}じ, \textbf{なん}にん) y antes de contadores (\textbf{なん}さい, \textbf{なん}ばん).
+  \item Se usa \textbf{なに} en el resto de casos (por ejemplo, delante de partículas como を o が, que verás en el Módulo 3: \textbf{なに}を たべますか).
+\end{itemize}
+
+\section{Patrones prácticos para comprar y consultar}
+
+Con lo aprendido en las Lecciones 1 y 2 ya puedes desenvolverte en una tienda, papelería o recepción:
+
+\begin{center}
+\begin{tabular}{@{}lp{5.8cm}@{}}
+  \toprule
+  \textbf{Frase japonesa} & \textbf{Uso / traducción} \\
+  \midrule
+  すみません。これは いくらですか。 & Disculpe, ¿cuánto cuesta esto? \\
+  それは \furi{三百}{さんびゃく}\furi{円}{えん} です。 & Eso cuesta 300 yenes. \\
+  じゃあ、それを ください。 & Entonces, deme eso por favor. \\
+  すみません、トイレは どこですか。 & Disculpe, ¿dónde está el baño? \\
+  それは なんの ほんですか。 & ¿De qué es ese libro? (temática) \\
+  だれのですか。 — わたしのです。 & ¿De quién es? — Es mío. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Nota útil:} la expresión \textbf{〜を ください} («deme 〜, por favor») sirve tanto para pedir objetos en una tienda (\textbf{この ノートを ください}) como platos en un restaurante (\textbf{コーヒーを ください}).
+
+\end{document}

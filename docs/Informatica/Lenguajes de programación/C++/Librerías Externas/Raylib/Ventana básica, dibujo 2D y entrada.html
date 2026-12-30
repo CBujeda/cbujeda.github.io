@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ventana Básica, Dibujo 2D y Entrada</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/">Librerías Externas</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/Raylib/">Raylib</a> / <strong>Ventana Básica, Dibujo 2D y Entrada</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/Raylib/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Librer%C3%ADas%20Externas/Raylib/Ventana%20b%C3%A1sica%2C%20dibujo%202D%20y%20entrada.html" aria-current="page">Ventana Básica, Dibujo 2D y Entrada</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Ventana Básica, Dibujo 2D y Entrada</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Toda aplicación Raylib sigue un ciclo muy claro:</p>
+<ol>
+  <li>Inicializar la ventana (<code>InitWindow</code>) y limitar FPS (<code>SetTargetFPS</code>).</li>
+  <li>Mientras no se cierre (<code>!WindowShouldClose()</code>):
+<ul>
+  <li>Leer entrada (<code>IsKeyDown</code>, <code>GetMousePosition</code>) y actualizar estado usando <strong><code>GetFrameTime()</code></strong> (delta time).</li>
+  <li>Dibujar entre <code>BeginDrawing()</code> y <code>EndDrawing()</code>.</li>
+</ul>
+</li>
+  <li>Liberar recursos y cerrar la ventana (<code>CloseWindow()</code>).</li>
+</ol>
+<h2>Ejemplo práctico completo</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;raylib.h&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-decl">constexpr</span> <span class="tok-type-prim">int</span> <span class="tok-var">ancho</span> <span class="tok-op">=</span> <span class="tok-num">800</span><span class="tok-op">;</span>
+    <span class="tok-kw-decl">constexpr</span> <span class="tok-type-prim">int</span> <span class="tok-var">alto</span> <span class="tok-op">=</span> <span class="tok-num">450</span><span class="tok-op">;</span>
+
+    <span class="tok-fn">InitWindow</span><span class="tok-op">(</span><span class="tok-var">ancho</span><span class="tok-op">,</span> <span class="tok-var">alto</span><span class="tok-op">,</span> <span class="tok-str">&quot;Raylib + C++20 - Ejemplo basico&quot;</span><span class="tok-op">);</span>
+    <span class="tok-fn">SetTargetFPS</span><span class="tok-op">(</span><span class="tok-num">60</span><span class="tok-op">);</span>
+
+    <span class="tok-type-class">Vector2</span> <span class="tok-var">pos</span><span class="tok-op">{</span><span class="tok-var">ancho</span> <span class="tok-op">/</span> <span class="tok-num">2.0f</span><span class="tok-op">,</span> <span class="tok-var">alto</span> <span class="tok-op">/</span> <span class="tok-num">2.0f</span><span class="tok-op">};</span>
+    <span class="tok-kw-decl">constexpr</span> <span class="tok-type-prim">float</span> <span class="tok-var">radio</span> <span class="tok-op">=</span> <span class="tok-num">24.0f</span><span class="tok-op">;</span>
+    <span class="tok-kw-decl">constexpr</span> <span class="tok-type-prim">float</span> <span class="tok-var">velocidad</span> <span class="tok-op">=</span> <span class="tok-num">260.0f</span><span class="tok-op">;</span> <span class="tok-comment">// pixeles/segundo</span>
+
+    <span class="tok-kw-ctrl">while</span> <span class="tok-op">(!</span><span class="tok-fn">WindowShouldClose</span><span class="tok-op">())</span> <span class="tok-op">{</span>
+        <span class="tok-comment">// 1. Actualización independiente de los FPS</span>
+        <span class="tok-kw-decl">const</span> <span class="tok-type-prim">float</span> <span class="tok-var">dt</span> <span class="tok-op">=</span> <span class="tok-fn">GetFrameTime</span><span class="tok-op">();</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-fn">IsKeyDown</span><span class="tok-op">(</span><span class="tok-macro">KEY_RIGHT</span><span class="tok-op">)</span> <span class="tok-op">||</span> <span class="tok-fn">IsKeyDown</span><span class="tok-op">(</span><span class="tok-macro">KEY_D</span><span class="tok-op">))</span> <span class="tok-op">{</span> <span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">x</span> <span class="tok-op">+=</span> <span class="tok-var">velocidad</span> <span class="tok-op">*</span> <span class="tok-var">dt</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-fn">IsKeyDown</span><span class="tok-op">(</span><span class="tok-macro">KEY_LEFT</span><span class="tok-op">)</span>  <span class="tok-op">||</span> <span class="tok-fn">IsKeyDown</span><span class="tok-op">(</span><span class="tok-macro">KEY_A</span><span class="tok-op">))</span> <span class="tok-op">{</span> <span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">x</span> <span class="tok-op">-=</span> <span class="tok-var">velocidad</span> <span class="tok-op">*</span> <span class="tok-var">dt</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-fn">IsKeyDown</span><span class="tok-op">(</span><span class="tok-macro">KEY_DOWN</span><span class="tok-op">)</span>  <span class="tok-op">||</span> <span class="tok-fn">IsKeyDown</span><span class="tok-op">(</span><span class="tok-macro">KEY_S</span><span class="tok-op">))</span> <span class="tok-op">{</span> <span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">y</span> <span class="tok-op">+=</span> <span class="tok-var">velocidad</span> <span class="tok-op">*</span> <span class="tok-var">dt</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-fn">IsKeyDown</span><span class="tok-op">(</span><span class="tok-macro">KEY_UP</span><span class="tok-op">)</span>    <span class="tok-op">||</span> <span class="tok-fn">IsKeyDown</span><span class="tok-op">(</span><span class="tok-macro">KEY_W</span><span class="tok-op">))</span> <span class="tok-op">{</span> <span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">y</span> <span class="tok-op">-=</span> <span class="tok-var">velocidad</span> <span class="tok-op">*</span> <span class="tok-var">dt</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+
+        <span class="tok-comment">// Limitar dentro de la pantalla</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">x</span> <span class="tok-op">&lt;</span> <span class="tok-var">radio</span><span class="tok-op">)</span> <span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">x</span> <span class="tok-op">=</span> <span class="tok-var">radio</span><span class="tok-op">;</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">x</span> <span class="tok-op">&gt;</span> <span class="tok-var">ancho</span> <span class="tok-op">-</span> <span class="tok-var">radio</span><span class="tok-op">)</span> <span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">x</span> <span class="tok-op">=</span> <span class="tok-var">ancho</span> <span class="tok-op">-</span> <span class="tok-var">radio</span><span class="tok-op">;</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">y</span> <span class="tok-op">&lt;</span> <span class="tok-var">radio</span><span class="tok-op">)</span> <span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">y</span> <span class="tok-op">=</span> <span class="tok-var">radio</span><span class="tok-op">;</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">y</span> <span class="tok-op">&gt;</span> <span class="tok-var">alto</span> <span class="tok-op">-</span> <span class="tok-var">radio</span><span class="tok-op">)</span> <span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">y</span> <span class="tok-op">=</span> <span class="tok-var">alto</span> <span class="tok-op">-</span> <span class="tok-var">radio</span><span class="tok-op">;</span>
+
+        <span class="tok-comment">// 2. Dibujado</span>
+        <span class="tok-fn">BeginDrawing</span><span class="tok-op">();</span>
+        <span class="tok-fn">ClearBackground</span><span class="tok-op">(</span><span class="tok-macro">RAYWHITE</span><span class="tok-op">);</span>
+
+        <span class="tok-fn">DrawText</span><span class="tok-op">(</span><span class="tok-str">&quot;Usa WASD o flechas para mover el circulo&quot;</span><span class="tok-op">,</span> <span class="tok-num">20</span><span class="tok-op">,</span> <span class="tok-num">20</span><span class="tok-op">,</span> <span class="tok-num">20</span><span class="tok-op">,</span> <span class="tok-macro">DARKGRAY</span><span class="tok-op">);</span>
+        <span class="tok-fn">DrawCircleV</span><span class="tok-op">(</span><span class="tok-var">pos</span><span class="tok-op">,</span> <span class="tok-var">radio</span><span class="tok-op">,</span> <span class="tok-macro">MAROON</span><span class="tok-op">);</span>
+        <span class="tok-fn">DrawFPS</span><span class="tok-op">(</span><span class="tok-var">ancho</span> <span class="tok-op">-</span> <span class="tok-num">95</span><span class="tok-op">,</span> <span class="tok-num">20</span><span class="tok-op">);</span>
+
+        <span class="tok-fn">EndDrawing</span><span class="tok-op">();</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-fn">CloseWindow</span><span class="tok-op">();</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<pre><code class="language-bash">g++ -std=c++20 -Wall -Wextra main.cpp -o ejemplo_raylib \
+    -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+./ejemplo_raylib
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>No cargues texturas ni fuentes (<code>LoadTexture</code>, <code>LoadFont</code>) antes de <code>InitWindow</code>:</strong> el contexto OpenGL todavía no existe.</li>
+  <li><strong>Descarga lo que cargues</strong> (<code>UnloadTexture</code>, <code>UnloadSound</code>) antes de llamar a <code>CloseWindow()</code>.</li>
+  <li><strong>Multiplica velocidades por <code>GetFrameTime()</code></strong> para que el movimiento tenga la misma velocidad en monitores de 60 Hz y 144 Hz.</li>
+  <li><strong>Si integras Raylib en C++ con clases</strong>, puedes envolver la ventana en un objeto RAII cuyo destructor llame a <code>CloseWindow()</code>.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/Compilaci%C3%B3n%20con%20g%2B%2B%2C%20CMake%20y%20Sanitizers%20%28ASan-UBSan%29.html">Compilación con G++, CMake y Sanitizers (ASan UBSan)</a></span>
+        <span>Siguiente: <a href="/Idiomas/Japones/N5/M%C3%B3dulo%200%3A%20Fundamentos%20y%20escritura/introduccion_y_fonetica.html">Módulo 0 — Lección 1 El sistema de escritura, sonidos y ritmo</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

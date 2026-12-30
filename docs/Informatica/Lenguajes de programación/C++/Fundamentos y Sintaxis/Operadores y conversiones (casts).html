@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operadores y Conversiones (casts)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/">Fundamentos y Sintaxis</a> / <strong>Operadores y Conversiones (casts)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Estructura%20de%20un%20programa%20y%20main.html">Estructura de Un Programa y Main</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Variables%2C%20constantes%20y%20%C3%A1mbito%20%28const%2C%20constexpr%2C%20auto%29.html">Variables, Constantes y Ámbito (const, Constexpr, Auto)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Operadores%20y%20conversiones%20%28casts%29.html" aria-current="page">Operadores y Conversiones (casts)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Control%20de%20flujo%20%28if%2C%20switch%20y%20bucles%29.html">Control de Flujo (if, Switch y Bucles)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Operadores y Conversiones (casts)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>C++ ofrece operadores aritméticos, relacionales, lógicos, bit a bit y de asignación, además de <strong>cuatro casts explícitos</strong> que sustituyen al cast estilo C (<code>(int)x</code>) haciendo explícita la intención y permitiendo al compilador detectar errores.</p>
+<h2>Tipos de casts en C++</h2>
+<table>
+<thead>
+<tr><th style="text-align: left">Cast</th><th style="text-align: left">Uso principal</th><th style="text-align: left">Seguridad</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>static_cast&lt;T&gt;(x)</code></td><td style="text-align: left">Conversiones estándar (<code>int</code> &lt;-&gt; <code>double</code>, jerarquías conocidas, <code>enum</code>)</td><td style="text-align: left">Verificado en compilación</td></tr>
+<tr><td style="text-align: left"><code>const_cast&lt;T&gt;(x)</code></td><td style="text-align: left">Quitar o añadir <code>const</code>/<code>volatile</code> (solo si el objeto original no era <code>const</code>)</td><td style="text-align: left">Peligroso si se abusa</td></tr>
+<tr><td style="text-align: left"><code>dynamic_cast&lt;T&gt;(x)</code></td><td style="text-align: left">Downcast seguro en clases polimórficas (con al menos un método <code>virtual</code>)</td><td style="text-align: left">Verificado en ejecución</td></tr>
+<tr><td style="text-align: left"><code>reinterpret_cast&lt;T&gt;(x)</code></td><td style="text-align: left">Reinterpretar bits/punteros a bajo nivel (hardware, serialización)</td><td style="text-align: left">Muy peligroso (UB fácil)</td></tr>
+</tbody>
+</table>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;cstdint&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-comment">// 1. División entera vs flotante</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">int</span> <span class="tok-var">a</span> <span class="tok-op">=</span> <span class="tok-num">7</span><span class="tok-op">;</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">int</span> <span class="tok-var">b</span> <span class="tok-op">=</span> <span class="tok-num">2</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Entera: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">(</span><span class="tok-var">a</span> <span class="tok-op">/</span> <span class="tok-var">b</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span> <span class="tok-comment">// 3</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Real:   &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">(</span><span class="tok-kw-decl">static_cast</span><span class="tok-op">&lt;</span><span class="tok-type-prim">double</span><span class="tok-op">&gt;(</span><span class="tok-var">a</span><span class="tok-op">)</span> <span class="tok-op">/</span> <span class="tok-var">b</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span> <span class="tok-comment">// 3.5</span>
+
+    <span class="tok-comment">// 2. Operadores bit a bit (banderas)</span>
+    <span class="tok-kw-decl">constexpr</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">uint8_t</span> <span class="tok-macro">FLAG_READ</span>  <span class="tok-op">=</span> <span class="tok-num">1u</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-num">0</span><span class="tok-op">;</span> <span class="tok-comment">// 0001</span>
+    <span class="tok-kw-decl">constexpr</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">uint8_t</span> <span class="tok-macro">FLAG_WRITE</span> <span class="tok-op">=</span> <span class="tok-num">1u</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-num">1</span><span class="tok-op">;</span> <span class="tok-comment">// 0010</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">uint8_t</span> <span class="tok-var">permisos</span> <span class="tok-op">=</span> <span class="tok-macro">FLAG_READ</span> <span class="tok-op">|</span> <span class="tok-macro">FLAG_WRITE</span><span class="tok-op">;</span>
+
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">((</span><span class="tok-var">permisos</span> <span class="tok-op">&amp;</span> <span class="tok-macro">FLAG_WRITE</span><span class="tok-op">)</span> <span class="tok-op">!=</span> <span class="tok-num">0</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Tiene permiso de escritura\n&quot;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-var">permisos</span> <span class="tok-op">&amp;=</span> <span class="tok-kw-decl">static_cast</span><span class="tok-op">&lt;</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">uint8_t</span><span class="tok-op">&gt;(~</span><span class="tok-type-class">FLAG_READ</span><span class="tok-op">);</span> <span class="tok-comment">// Apaga FLAG_READ</span>
+
+    <span class="tok-comment">// 3. Evaluación en cortocircuito</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">int</span><span class="tok-op">*</span> <span class="tok-var">ptr</span> <span class="tok-op">=</span> <span class="tok-lit">nullptr</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">ptr</span> <span class="tok-op">!=</span> <span class="tok-lit">nullptr</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-op">*</span><span class="tok-var">ptr</span> <span class="tok-op">&gt;</span> <span class="tok-num">0</span><span class="tok-op">)</span> <span class="tok-op">{</span> <span class="tok-comment">// Seguro: no desreferencia si ptr == nullptr</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">*</span><span class="tok-var">ptr</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>No uses casts estilo C <code>(int)x</code>:</strong> ocultan qué tipo de conversión se realiza y pueden comportarse como <code>reinterpret_cast</code> o <code>const_cast</code> sin avisar.</li>
+  <li><strong>Cuidado con la división entera:</strong> <code>7 / 2</code> siempre da <code>3</code>.</li>
+  <li><strong>No confundas <code>=</code> (asignación) con <code>==</code> (comparación).</strong></li>
+  <li><strong>No compares flotantes con <code>==</code></strong> cuando vengan de cálculos aritméticos (usa tolerancia <code>epsilon</code>).</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Variables%2C%20constantes%20y%20%C3%A1mbito%20%28const%2C%20constexpr%2C%20auto%29.html">Variables, Constantes y Ámbito (const, Constexpr, Auto)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Control%20de%20flujo%20%28if%2C%20switch%20y%20bucles%29.html">Control de Flujo (if, Switch y Bucles)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

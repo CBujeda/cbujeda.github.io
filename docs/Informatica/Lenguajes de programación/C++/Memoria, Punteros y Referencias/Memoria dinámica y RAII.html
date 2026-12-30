@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memoria Dinámica y RAII</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/">Memoria, Punteros y Referencias</a> / <strong>Memoria Dinámica y RAII</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Stack%2C%20Heap%2C%20punteros%20y%20referencias.html">Stack, Heap, Punteros y Referencias</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Memoria%20din%C3%A1mica%20y%20RAII.html" aria-current="page">Memoria Dinámica y RAII</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Smart%20Pointers%20%28unique_ptr%2C%20shared_ptr%2C%20weak_ptr%29.html">Smart Pointers (unique Ptr, Shared Ptr, Weak Ptr)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Sem%C3%A1ntica%20de%20movimiento%20%28move%20y%20Regla%20de%20Cero-Cinco%29.html">Semántica de Movimiento (move y Regla de Cero Cinco)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Memoria Dinámica y RAII</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>En C++ moderno, la memoria dinámica (y cualquier otro recurso: ficheros, sockets, mutex) se gestiona mediante <strong>RAII</strong> (<em>Resource Acquisition Is Initialization</em>): el recurso se adquiere en el <strong>constructor</strong> de un objeto y se libera automáticamente en su <strong>destructor</strong> cuando sale de ámbito, incluso si se lanza una excepción.</p>
+<h2>Ejemplo práctico (RAII propio vs <code>new</code>/<code>delete</code> manual)</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;cstddef&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;utility&gt;</span>
+
+<span class="tok-kw-decl">class</span> <span class="tok-type-class">BufferEnteros</span> <span class="tok-op">{</span>
+<span class="tok-kw-decl">public</span><span class="tok-op">:</span>
+    <span class="tok-kw-decl">explicit</span> <span class="tok-type-class">BufferEnteros</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span> <span class="tok-var">n</span><span class="tok-op">)</span> <span class="tok-op">:</span> <span class="tok-fn">datos_</span><span class="tok-op">(</span><span class="tok-kw-decl">new</span> <span class="tok-type-prim">int</span><span class="tok-op">[</span><span class="tok-var">n</span><span class="tok-op">]{}),</span> <span class="tok-fn">tam_</span><span class="tok-op">(</span><span class="tok-var">n</span><span class="tok-op">)</span> <span class="tok-op">{}</span>
+
+    <span class="tok-op">~</span><span class="tok-type-class">BufferEnteros</span><span class="tok-op">()</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+        <span class="tok-kw-decl">delete</span><span class="tok-op">[]</span> <span class="tok-member">datos_</span><span class="tok-op">;</span> <span class="tok-comment">// Liberación garantizada al salir de ámbito</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-comment">// Evitar doble liberación deshabilitando copia (o implementar copia profunda)</span>
+    <span class="tok-type-class">BufferEnteros</span><span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">BufferEnteros</span><span class="tok-op">&amp;)</span> <span class="tok-op">=</span> <span class="tok-kw-decl">delete</span><span class="tok-op">;</span>
+    <span class="tok-type-class">BufferEnteros</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">=(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">BufferEnteros</span><span class="tok-op">&amp;)</span> <span class="tok-op">=</span> <span class="tok-kw-decl">delete</span><span class="tok-op">;</span>
+
+    <span class="tok-type-class">BufferEnteros</span><span class="tok-op">(</span><span class="tok-type-class">BufferEnteros</span><span class="tok-op">&amp;&amp;</span> <span class="tok-var">otro</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span>
+        <span class="tok-op">:</span> <span class="tok-fn">datos_</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">exchange</span><span class="tok-op">(</span><span class="tok-var">otro</span><span class="tok-op">.</span><span class="tok-member">datos_</span><span class="tok-op">,</span> <span class="tok-lit">nullptr</span><span class="tok-op">)),</span>
+          <span class="tok-fn">tam_</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">exchange</span><span class="tok-op">(</span><span class="tok-var">otro</span><span class="tok-op">.</span><span class="tok-member">tam_</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">))</span> <span class="tok-op">{}</span>
+
+    <span class="tok-type-prim">int</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">[](</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span> <span class="tok-var">i</span><span class="tok-op">)</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">datos_</span><span class="tok-op">[</span><span class="tok-var">i</span><span class="tok-op">];</span> <span class="tok-op">}</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span> <span class="tok-fn">tamano</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">tam_</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+
+<span class="tok-kw-decl">private</span><span class="tok-op">:</span>
+    <span class="tok-type-prim">int</span><span class="tok-op">*</span> <span class="tok-member">datos_</span> <span class="tok-op">=</span> <span class="tok-lit">nullptr</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span> <span class="tok-member">tam_</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">};</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-type-class">BufferEnteros</span> <span class="tok-fn">buf</span><span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">);</span>
+    <span class="tok-var">buf</span><span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-num">42</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;buf[0] = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">buf</span><span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot; (tam &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">buf</span><span class="tok-op">.</span><span class="tok-fn">tamano</span><span class="tok-op">()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;)\n&quot;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span> <span class="tok-comment">// ~BufferEnteros() libera automáticamente sin fugas</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Empareja siempre <code>new</code> con <code>delete</code> y <code>new[]</code> con <code>delete[]</code></strong> (si es que no puedes evitarlos).</li>
+  <li><strong>En código de aplicación evita <code>new</code>/<code>delete</code> directos:</strong> usa <code>std::vector</code>, <code>std::string</code>, <code>std::unique_ptr</code> y <code>std::fstream</code>, que ya aplican RAII.</li>
+  <li><strong>Activa AddressSanitizer (<code>-fsanitize=address,undefined</code>)</strong> en tus tests para detectar fugas y <em>use-after-free</em> automáticamente.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Stack%2C%20Heap%2C%20punteros%20y%20referencias.html">Stack, Heap, Punteros y Referencias</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Smart%20Pointers%20%28unique_ptr%2C%20shared_ptr%2C%20weak_ptr%29.html">Smart Pointers (unique Ptr, Shared Ptr, Weak Ptr)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

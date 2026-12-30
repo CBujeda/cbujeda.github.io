@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listas Variantes enlazadas, iteradores e implementación en C++</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Estructuras%20de%20Datos/">Estructuras de Datos</a> / <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/">Estructuras Lineales</a> / <strong>Listas Variantes enlazadas, iteradores e implementación en C++</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Pila%20%28Stack%29.html">Pila (Stack) Concepto LIFO, especificación e implementación en C++</a>
+        </li>
+        <li>
+          <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Cola%20%28Queue%29.html">Cola (Queue) Concepto FIFO, buffer circular e implementación en C++</a>
+        </li>
+        <li>
+          <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Listas.html" aria-current="page">Listas Variantes enlazadas, iteradores e implementación en C++</a>
+        </li>
+        <li>
+          <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Diccionario%20%28lista%20ordenada%29.html">Diccionario (lista ordenada) Especificación, invariante de orden e implementación en C++</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Listas Variantes enlazadas, iteradores e implementación en C++</h1>
+
+<div class="latex-pdf-toolbar">
+  <a class="latex-btn" href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Listas-pdf.html">Ver versión PDF</a>
+  <a class="latex-btn" href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Listas.pdf" download>Descargar PDF</a>
+</div>
+<div class="latex-html-content">
+
+<div class='maketitle'>
+                                                                                       
+                                                                                       
+                                                                                       
+                                                                                       
+
+<h1 class='titleHead'>Listas<br />
+Variantes enlazadas, iteradores e implementación en C++</h1>
+ <div class='author'><span class='ecrm-1200'>Informática — Estructuras de Datos</span></div>
+<br />
+<div class='date'></div>
+</div>
+
+<h3 class='sectionHead' id='concepto-de-lista-posicional'><span class='titlemark'>1.   </span>   <a id='x1-10001'></a>Concepto de Lista posicional</h3>
+<!-- l. 45 --><p class='noindent'>A diferencia de las pilas y las colas (que restringen el acceso a los extremos), una <span class='ecbx-1095'>lista </span>es una
+secuencia lineal en la que se puede insertar, consultar y eliminar elementos en <span class='ecbx-1095'>cualquier
+posición</span>.
+</p><!-- l. 47 --><p class='noindent'>En las listas enlazadas no existe acceso aleatorio por índice en <span class='mathjax-inline'>\(O(1)\)</span> (no se puede calcular la dirección del
+elemento <span class='mathjax-inline'>\(i\)</span> con aritmética de punteros). En su lugar, las posiciones se representan mediante <span class='ecbx-1095'>iteradores</span>:
+objetos ligeros que encapsulan un puntero a un nodo concreto y permiten avanzar, retroceder y operar
+en <span class='mathjax-inline'>\(O(1)\)</span> alrededor de esa posición.
+
+</p>
+<h3 class='sectionHead' id='especificacion-del-tad-listat'><span class='titlemark'>2.   </span>   <a id='x1-20002'></a>Especificación del TAD <span class='ectt-1095'>Lista&lt;T&gt;</span></h3>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ecbx-1095'>Dominio: </span>secuencias finitas <span class='mathjax-inline'>\([e_0, e_1, \dots , e_{n-1}]\)</span> de elementos de tipo <span class='ectt-1095'>T </span>(<span class='mathjax-inline'>\(n \ge 0\)</span>), junto con un rango semiabierto de
+     iteradores <span class='mathjax-inline'>\([\texttt {inicio()}, \texttt {fin()})\)</span>.
+     </li>
+     <li class='itemize'><span class='ecbx-1095'>Invariante:  </span><span class='ectt-1095'>fin() </span>actúa  como  posición  sentinela  <span class='ecti-1095'>posterior  al  último  elemento  </span>(no
+     desreferenciable).  La  lista  tiene  exactamente  <span class='ectt-1095'>tam_ </span>nodos  de  datos  enlazados  de  forma
+     consistente en ambos sentidos (en una lista doble).
+                                                                                       
+                                                                                       
+     </li>
+     <li class='itemize'>
+     <!-- l. 54 --><p class='noindent'><span class='ecbx-1095'>Operaciones principales:</span> </p>
+          <ul class='itemize2'>
+          <li class='itemize'><span class='ectt-1095'>insertar(pos, x) </span>(modificadora):  inserta  <span class='mathjax-inline'>\(x\)  </span><span class='ecti-1095'>antes  </span>del  iterador  <span class='ectt-1095'>pos </span>y  devuelve  un
+          iterador al nuevo elemento. No invalida los demás iteradores.
+          </li>
+          <li class='itemize'><span class='ectt-1095'>eliminar(pos) </span>(modificadora): con <span class='ectt-1095'>pos != fin()</span>, elimina el elemento apuntado y
+          devuelve el iterador al siguiente. Solo invalida el iterador eliminado.
+          </li>
+          <li class='itemize'><span class='ectt-1095'>insertarInicio(x)  </span>/  <span class='ectt-1095'>insertarFinal(x)</span>:  casos  particulares  de  <span class='ectt-1095'>insertar  </span>en
+          <span class='ectt-1095'>inicio() </span>y <span class='ectt-1095'>fin()</span>.
+          </li>
+          <li class='itemize'><span class='ectt-1095'>inicio() </span>/ <span class='ectt-1095'>fin() </span>(observadoras): devuelven iteradores al primer elemento y al límite
+          final, respectivamente.
+          </li>
+          <li class='itemize'><span class='ectt-1095'>estaVacia() </span>y <span class='ectt-1095'>tamano() </span>(observadoras): consultan si <span class='mathjax-inline'>\(n = 0\)</span> y devuelven <span class='mathjax-inline'>\(n\)</span>.</li></ul>
+     </li></ul>
+
+<h3 class='sectionHead' id='variantes-de-listas-enlazadas'><span class='titlemark'>3.   </span>   <a id='x1-30003'></a>Variantes de listas enlazadas</h3>
+<!-- l. 66 --><p class='noindent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-3002x1'><span class='ecbx-1095'>Lista simplemente enlazada: </span>cada nodo almacena <span class='ectt-1095'>dato </span>y un único puntero <span class='ectt-1095'>sig</span>. Ocupa
+     menos memoria, pero solo permite recorrer hacia delante y borrar un nodo requiere conocer
+     el nodo anterior.
+     </li>
+<li class='enumerate' id='x1-3004x2'><span class='ecbx-1095'>Lista doblemente enlazada: </span>cada nodo guarda <span class='ectt-1095'>ant</span>, <span class='ectt-1095'>dato </span>y <span class='ectt-1095'>sig</span>. Permite recorrer en
+     ambos sentidos y borrar cualquier nodo conocido en <span class='mathjax-inline'>\(O(1)\)</span>, a costa de un puntero extra por nodo.
+     </li>
+<li class='enumerate' id='x1-3006x3'><span class='ecbx-1095'>Lista circular doblemente enlazada con nodo centinela: </span>añade un único nodo ficticio
+     <span class='ectt-1095'>centinela_ </span>cuyos punteros cierran el anillo (<span class='ectt-1095'>centinela_-&gt;sig </span>es el primer elemento y
+     <span class='ectt-1095'>centinela_-&gt;ant </span>es el último; cuando la lista está vacía, ambos apuntan a <span class='ectt-1095'>centinela_</span>).
+     Esta decisión elimina todos los casos especiales de lista vacía, primer elemento y último
+     elemento.</li></ol>
+<figure class='figure' id='x1-30071'><span id='comparacion-estructural-entre-lista-simple-lista-doble-y-lista-circular-doble-con-nodo-centinela'></span> 
+
+                                                                                       
+                                                                                       
+
+                                                                                       
+                                                                                       
+<!-- l. 74 --><p class='noindent'><img alt='PIC' height='418' src='figuras/listas_variantes.png' width='418' />
+</p>
+<figcaption class='caption'><span class='id'>Figura 1: </span><span class='content'>Comparación estructural entre lista simple, lista doble y lista circular doble con nodo
+centinela.</span></figcaption><!-- tex4ht:label?: x1-30071  -->
+                                                                                       
+                                                                                       
+</figure>
+<div class='center'>
+<!-- l. 78 --><p class='noindent'>
+</p>
+<div class='tabular'>
+ <table class='tabular' id='TBL-2'><colgroup id='TBL-2-1g'><col id='TBL-2-1' /><col id='TBL-2-2' /><col id='TBL-2-3' /><col id='TBL-2-4' /><col id='TBL-2-5' /></colgroup><tr id='TBL-2-1-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-1-1' style='white-space:normal; text-align:left;'><!-- l. 81 --><p class='noindent'><span class='ecbx-1095'>Operación</span>             </p></td><td class='td11' id='TBL-2-1-2' style='white-space:normal; text-align:left;'> <!-- l. 81 --><p class='noindent'><span class='ecbx-1095'>Simple</span>           </p></td><td class='td11' id='TBL-2-1-3' style='white-space:normal; text-align:left;'> <!-- l. 81 --><p class='noindent'><span class='ecbx-1095'>Doble      (con
+ cent.)</span>              </p></td><td class='td11' id='TBL-2-1-4' style='white-space:normal; text-align:left;'> <!-- l. 81 --><p class='noindent'><span class='ecbx-1095'>Vector
+ contiguo</span>          </p></td><td class='td10' id='TBL-2-1-5' style='white-space:normal; text-align:left;'> <!-- l. 81 --><p class='noindent'><span class='ecbx-1095'>Nota</span>            </p></td>
+
+</tr><tr id='TBL-2-2-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-2-1' style='white-space:normal; text-align:left;'><!-- l. 83 --><p class='noindent'>Acceso por índice <span class='mathjax-inline'>\([i]\)</span>      </p></td><td class='td11' id='TBL-2-2-2' style='white-space:normal; text-align:left;'> <!-- l. 83 --><p class='noindent'><span class='mathjax-inline'>\(O(n)\)</span>               </p></td><td class='td11' id='TBL-2-2-3' style='white-space:normal; text-align:left;'> <!-- l. 83 --><p class='noindent'><span class='mathjax-inline'>\(O(n)\)</span>                </p></td><td class='td11' id='TBL-2-2-4' style='white-space:normal; text-align:left;'> <!-- l. 83 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>                </p></td><td class='td10' id='TBL-2-2-5' style='white-space:normal; text-align:left;'> <!-- l. 83 --><p class='noindent'>Ventaja       del
+  vector             </p></td>
+</tr><tr id='TBL-2-3-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-3-1' style='white-space:normal; text-align:left;'><!-- l. 84 --><p class='noindent'>Insertar al inicio         </p></td><td class='td11' id='TBL-2-3-2' style='white-space:normal; text-align:left;'> <!-- l. 84 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>               </p></td><td class='td11' id='TBL-2-3-3' style='white-space:normal; text-align:left;'> <!-- l. 84 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>                </p></td><td class='td11' id='TBL-2-3-4' style='white-space:normal; text-align:left;'> <!-- l. 84 --><p class='noindent'><span class='mathjax-inline'>\(O(n)\)</span>                </p></td><td class='td10' id='TBL-2-3-5' style='white-space:normal; text-align:left;'> <!-- l. 84 --><p class='noindent'>Desplaza vector </p></td>
+</tr><tr id='TBL-2-4-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-4-1' style='white-space:normal; text-align:left;'><!-- l. 85 --><p class='noindent'>Insertar al final           </p></td><td class='td11' id='TBL-2-4-2' style='white-space:normal; text-align:left;'> <!-- l. 85 --><p class='noindent'><span class='mathjax-inline'>\(O(n)\)</span> / <span class='mathjax-inline'>\(O(1)^*\)</span>                   </p></td><td class='td11' id='TBL-2-4-3' style='white-space:normal; text-align:left;'> <!-- l. 85 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>                </p></td><td class='td11' id='TBL-2-4-4' style='white-space:normal; text-align:left;'> <!-- l. 85 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span> amort.               </p></td><td class='td10' id='TBL-2-4-5' style='white-space:normal; text-align:left;'> <!-- l. 85 --><p class='noindent'><span class='mathjax-inline'>\(^*\)</span>Con      puntero
+  cola                </p></td>
+</tr><tr id='TBL-2-5-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-5-1' style='white-space:normal; text-align:left;'><!-- l. 86 --><p class='noindent'>Insertar con iterador    </p></td><td class='td11' id='TBL-2-5-2' style='white-space:normal; text-align:left;'> <!-- l. 86 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span> tras <span class='ectt-1095'>pos</span>       </p></td><td class='td11' id='TBL-2-5-3' style='white-space:normal; text-align:left;'> <!-- l. 86 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span> antes de <span class='ectt-1095'>pos</span>    </p></td><td class='td11' id='TBL-2-5-4' style='white-space:normal; text-align:left;'> <!-- l. 86 --><p class='noindent'><span class='mathjax-inline'>\(O(n)\)</span>                </p></td><td class='td10' id='TBL-2-5-5' style='white-space:normal; text-align:left;'> <!-- l. 86 --><p class='noindent'>Sin     desplazar
+  nodos              </p></td>
+</tr><tr id='TBL-2-6-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-6-1' style='white-space:normal; text-align:left;'><!-- l. 87 --><p class='noindent'>Eliminar con iterador   </p></td><td class='td11' id='TBL-2-6-2' style='white-space:normal; text-align:left;'> <!-- l. 87 --><p class='noindent'><span class='mathjax-inline'>\(O(n)\)</span> sin <span class='ectt-1095'>ant</span>        </p></td><td class='td11' id='TBL-2-6-3' style='white-space:normal; text-align:left;'> <!-- l. 87 --><p class='noindent'><span class='mathjax-inline'>\(O(1)\)</span>                </p></td><td class='td11' id='TBL-2-6-4' style='white-space:normal; text-align:left;'> <!-- l. 87 --><p class='noindent'><span class='mathjax-inline'>\(O(n)\)</span>                </p></td><td class='td10' id='TBL-2-6-5' style='white-space:normal; text-align:left;'> <!-- l. 87 --><p class='noindent'>2  reenlaces  en
+  doble              </p></td>
+</tr><tr id='TBL-2-7-' style='vertical-align:baseline;'><td class='td01' id='TBL-2-7-1' style='white-space:normal; text-align:left;'><!-- l. 88 --><p class='noindent'>Recorrido secuencial    </p></td><td class='td11' id='TBL-2-7-2' style='white-space:normal; text-align:left;'> <!-- l. 88 --><p class='noindent'><span class='mathjax-inline'>\(O(n)\)</span> lento               </p></td><td class='td11' id='TBL-2-7-3' style='white-space:normal; text-align:left;'> <!-- l. 88 --><p class='noindent'><span class='mathjax-inline'>\(O(n)\)</span> lento                 </p></td><td class='td11' id='TBL-2-7-4' style='white-space:normal; text-align:left;'> <!-- l. 88 --><p class='noindent'><span class='mathjax-inline'>\(O(n)\)</span> muy rápido        </p></td><td class='td10' id='TBL-2-7-5' style='white-space:normal; text-align:left;'> <!-- l. 88 --><p class='noindent'>Caché contigua </p></td>
+
+</tr></table>                                                                                                     </div></div>
+
+<h3 class='sectionHead' id='mecanica-de-reenlaces-de-punteros'><span class='titlemark'>4.   </span>   <a id='x1-40004'></a>Mecánica de reenlaces de punteros</h3>
+<!-- l. 95 --><p class='noindent'>En una lista doblemente enlazada con centinela, <span class='ecbx-1095'>todo </span>nodo válido tiene siempre un antecesor <span class='ectt-1095'>A =
+B-&gt;ant </span>no nulo y un sucesor no nulo. Por eso, insertar un nuevo nodo <span class='ectt-1095'>X </span>antes de <span class='ectt-1095'>B </span>se reduce siempre a
+cuatro asignaciones, en un orden seguro para no perder referencias:
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-4002x1'><span class='ectt-1095'>X-&gt;ant = A</span>
+     </li>
+<li class='enumerate' id='x1-4004x2'><span class='ectt-1095'>X-&gt;sig = B</span>
+     </li>
+<li class='enumerate' id='x1-4006x3'><span class='ectt-1095'>A-&gt;sig = X</span>
+     </li>
+<li class='enumerate' id='x1-4008x4'><span class='ectt-1095'>B-&gt;ant = X</span></li></ol>
+<!-- l. 103 --><p class='noindent'>Eliminar un nodo <span class='ectt-1095'>X </span>(distinto del centinela) se reduce a dos asignaciones y la liberación de memoria:
+<span class='ectt-1095'>A-&gt;sig = B</span>, <span class='ectt-1095'>B-&gt;ant = A </span>y <span class='ectt-1095'>delete X</span>.
+</p>
+<figure class='figure' id='x1-40092'><span id='reenlaces-exactos-en-insercion-antes-de-b-y-eliminacion-del-nodo-x-en-una-lista-doblemente-enlazada'></span> 
+
+                                                                                       
+                                                                                       
+
+                                                                                       
+                                                                                       
+<!-- l. 107 --><p class='noindent'><img alt='PIC' height='418' src='figuras/lista_doble_operaciones.png' width='418' />
+</p>
+<figcaption class='caption'><span class='id'>Figura 2:  </span><span class='content'>Reenlaces  exactos  en  inserción  antes  de  <span class='ectt-1095'>B </span>y  eliminación  del  nodo  <span class='ectt-1095'>X </span>en  una  lista
+doblemente enlazada.</span></figcaption><!-- tex4ht:label?: x1-40092  -->
+                                                                                       
+                                                                                       
+</figure>
+
+<h3 class='sectionHead' id='implementacion-en-c'><span class='titlemark'>5.   </span>   <a id='x1-50005'></a>Implementación en C++</h3>
+
+<h4 class='subsectionHead' id='lista-circular-doblemente-enlazada-con-centinela-listadoblehpp'><span class='titlemark'>5.1.   </span>   <a id='x1-60005.1'></a>Lista circular doblemente enlazada con centinela (<span class='ectt-1095'>ListaDoble.hpp</span>)</h4>
+<!-- l. 115 -->
+
+<pre class='lstlisting code-lang-cpp' id='listing-1'><span class='label'><a id='x1-6001r1'></a><span class='ecrm-0600'>1</span></span><span class="tok-preproc">#ifndef</span> <span class="tok-macro">LISTA_DOBLE_HPP</span>
+<span class='label'><a id='x1-6002r2'></a><span class='ecrm-0600'>2</span></span><span class="tok-preproc">#define</span> <span class="tok-macro">LISTA_DOBLE_HPP</span>
+<span class='label'><a id='x1-6003r3'></a><span class='ecrm-0600'>3</span></span>
+<span class='label'><a id='x1-6004r4'></a><span class='ecrm-0600'>4</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;cstddef&gt;</span>
+<span class='label'><a id='x1-6005r5'></a><span class='ecrm-0600'>5</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;stdexcept&gt;</span>
+<span class='label'><a id='x1-6006r6'></a><span class='ecrm-0600'>6</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;utility&gt;</span>
+<span class='label'><a id='x1-6007r7'></a><span class='ecrm-0600'>7</span></span>
+<span class='label'><a id='x1-6008r8'></a><span class='ecrm-0600'>8</span></span><span class="tok-kw-decl">template</span> <span class="tok-op">&lt;</span><span class="tok-kw-decl">typename</span> <span class="tok-type-class">T</span><span class="tok-op">&gt;</span>
+<span class='label'><a id='x1-6009r9'></a><span class='ecrm-0600'>9</span></span><span class="tok-kw-decl">class</span> <span class="tok-type-class">ListaDoble</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6010r10'></a><span class='ecrm-0600'>10</span></span><span class="tok-kw-decl">private</span><span class="tok-op">:</span>
+<span class='label'><a id='x1-6011r11'></a><span class='ecrm-0600'>11</span></span>    <span class="tok-kw-decl">struct</span> <span class="tok-type-class">Nodo</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6012r12'></a><span class='ecrm-0600'>12</span></span>        <span class="tok-type-class">T</span> <span class="tok-var">dato</span><span class="tok-op">{};</span>
+<span class='label'><a id='x1-6013r13'></a><span class='ecrm-0600'>13</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">ant</span> <span class="tok-op">=</span> <span class="tok-lit">nullptr</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6014r14'></a><span class='ecrm-0600'>14</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">sig</span> <span class="tok-op">=</span> <span class="tok-lit">nullptr</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6015r15'></a><span class='ecrm-0600'>15</span></span>
+<span class='label'><a id='x1-6016r16'></a><span class='ecrm-0600'>16</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">()</span> <span class="tok-op">=</span> <span class="tok-kw-decl">default</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6017r17'></a><span class='ecrm-0600'>17</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">(</span><span class="tok-type-class">T</span> <span class="tok-var">d</span><span class="tok-op">,</span> <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">a</span><span class="tok-op">,</span> <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">s</span><span class="tok-op">)</span> <span class="tok-op">:</span> <span class="tok-fn">dato</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">move</span><span class="tok-op">(</span><span class="tok-var">d</span><span class="tok-op">)),</span> <span class="tok-fn">ant</span><span class="tok-op">(</span><span class="tok-var">a</span><span class="tok-op">),</span> <span class="tok-fn">sig</span><span class="tok-op">(</span><span class="tok-var">s</span><span class="tok-op">)</span> <span class="tok-op">{}</span>
+<span class='label'><a id='x1-6018r18'></a><span class='ecrm-0600'>18</span></span>    <span class="tok-op">};</span>
+<span class='label'><a id='x1-6019r19'></a><span class='ecrm-0600'>19</span></span>
+<span class='label'><a id='x1-6020r20'></a><span class='ecrm-0600'>20</span></span><span class="tok-kw-decl">public</span><span class="tok-op">:</span>
+<span class='label'><a id='x1-6021r21'></a><span class='ecrm-0600'>21</span></span>    <span class="tok-kw-decl">class</span> <span class="tok-type-class">Iterador</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6022r22'></a><span class='ecrm-0600'>22</span></span>    <span class="tok-kw-decl">public</span><span class="tok-op">:</span>
+<span class='label'><a id='x1-6023r23'></a><span class='ecrm-0600'>23</span></span>        <span class="tok-kw-decl">explicit</span> <span class="tok-type-class">Iterador</span><span class="tok-op">(</span><span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">ptr</span> <span class="tok-op">=</span> <span class="tok-lit">nullptr</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">:</span> <span class="tok-fn">actual_</span><span class="tok-op">(</span><span class="tok-var">ptr</span><span class="tok-op">)</span> <span class="tok-op">{}</span>
+<span class='label'><a id='x1-6024r24'></a><span class='ecrm-0600'>24</span></span>
+<span class='label'><a id='x1-6025r25'></a><span class='ecrm-0600'>25</span></span>        <span class="tok-type-class">T</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">*()</span> <span class="tok-kw-decl">const</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">actual_</span><span class="tok-op">-&gt;</span><span class="tok-member">dato</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-6026r26'></a><span class='ecrm-0600'>26</span></span>        <span class="tok-type-class">T</span><span class="tok-op">*</span> <span class="tok-kw-decl">operator</span><span class="tok-op">-&gt;()</span> <span class="tok-kw-decl">const</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-op">&amp;</span><span class="tok-member">actual_</span><span class="tok-op">-&gt;</span><span class="tok-member">dato</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-6027r27'></a><span class='ecrm-0600'>27</span></span>
+<span class='label'><a id='x1-6028r28'></a><span class='ecrm-0600'>28</span></span>        <span class="tok-type-class">Iterador</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">++()</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6029r29'></a><span class='ecrm-0600'>29</span></span>            <span class="tok-member">actual_</span> <span class="tok-op">=</span> <span class="tok-member">actual_</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6030r30'></a><span class='ecrm-0600'>30</span></span>            <span class="tok-kw-ctrl">return</span> <span class="tok-op">*</span><span class="tok-lit">this</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6031r31'></a><span class='ecrm-0600'>31</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-6032r32'></a><span class='ecrm-0600'>32</span></span>
+<span class='label'><a id='x1-6033r33'></a><span class='ecrm-0600'>33</span></span>        <span class="tok-type-class">Iterador</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">--()</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6034r34'></a><span class='ecrm-0600'>34</span></span>            <span class="tok-member">actual_</span> <span class="tok-op">=</span> <span class="tok-member">actual_</span><span class="tok-op">-&gt;</span><span class="tok-member">ant</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6035r35'></a><span class='ecrm-0600'>35</span></span>            <span class="tok-kw-ctrl">return</span> <span class="tok-op">*</span><span class="tok-lit">this</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6036r36'></a><span class='ecrm-0600'>36</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-6037r37'></a><span class='ecrm-0600'>37</span></span>
+<span class='label'><a id='x1-6038r38'></a><span class='ecrm-0600'>38</span></span>        <span class="tok-type-prim">bool</span> <span class="tok-kw-decl">operator</span><span class="tok-op">==(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">Iterador</span><span class="tok-op">&amp;</span> <span class="tok-var">otro</span><span class="tok-op">)</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6039r39'></a><span class='ecrm-0600'>39</span></span>            <span class="tok-kw-ctrl">return</span> <span class="tok-member">actual_</span> <span class="tok-op">==</span> <span class="tok-var">otro</span><span class="tok-op">.</span><span class="tok-member">actual_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6040r40'></a><span class='ecrm-0600'>40</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-6041r41'></a><span class='ecrm-0600'>41</span></span>
+<span class='label'><a id='x1-6042r42'></a><span class='ecrm-0600'>42</span></span>        <span class="tok-type-prim">bool</span> <span class="tok-kw-decl">operator</span><span class="tok-op">!=(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">Iterador</span><span class="tok-op">&amp;</span> <span class="tok-var">otro</span><span class="tok-op">)</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6043r43'></a><span class='ecrm-0600'>43</span></span>            <span class="tok-kw-ctrl">return</span> <span class="tok-member">actual_</span> <span class="tok-op">!=</span> <span class="tok-var">otro</span><span class="tok-op">.</span><span class="tok-member">actual_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6044r44'></a><span class='ecrm-0600'>44</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-6045r45'></a><span class='ecrm-0600'>45</span></span>
+<span class='label'><a id='x1-6046r46'></a><span class='ecrm-0600'>46</span></span>    <span class="tok-kw-decl">private</span><span class="tok-op">:</span>
+<span class='label'><a id='x1-6047r47'></a><span class='ecrm-0600'>47</span></span>        <span class="tok-kw-decl">friend</span> <span class="tok-kw-decl">class</span> <span class="tok-type-class">ListaDoble</span><span class="tok-op">&lt;</span><span class="tok-type-class">T</span><span class="tok-op">&gt;;</span>
+<span class='label'><a id='x1-6048r48'></a><span class='ecrm-0600'>48</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-member">actual_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6049r49'></a><span class='ecrm-0600'>49</span></span>    <span class="tok-op">};</span>
+<span class='label'><a id='x1-6050r50'></a><span class='ecrm-0600'>50</span></span>
+<span class='label'><a id='x1-6051r51'></a><span class='ecrm-0600'>51</span></span>    <span class="tok-type-class">ListaDoble</span><span class="tok-op">()</span> <span class="tok-op">:</span> <span class="tok-fn">centinela_</span><span class="tok-op">(</span><span class="tok-kw-decl">new</span> <span class="tok-type-class">Nodo</span><span class="tok-op">())</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6052r52'></a><span class='ecrm-0600'>52</span></span>        <span class="tok-member">centinela_</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span> <span class="tok-op">=</span> <span class="tok-member">centinela_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6053r53'></a><span class='ecrm-0600'>53</span></span>        <span class="tok-member">centinela_</span><span class="tok-op">-&gt;</span><span class="tok-member">ant</span> <span class="tok-op">=</span> <span class="tok-member">centinela_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6054r54'></a><span class='ecrm-0600'>54</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-6055r55'></a><span class='ecrm-0600'>55</span></span>
+<span class='label'><a id='x1-6056r56'></a><span class='ecrm-0600'>56</span></span>    <span class="tok-op">~</span><span class="tok-type-class">ListaDoble</span><span class="tok-op">()</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6057r57'></a><span class='ecrm-0600'>57</span></span>        <span class="tok-fn">limpiar</span><span class="tok-op">();</span>
+<span class='label'><a id='x1-6058r58'></a><span class='ecrm-0600'>58</span></span>        <span class="tok-kw-decl">delete</span> <span class="tok-member">centinela_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6059r59'></a><span class='ecrm-0600'>59</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-6060r60'></a><span class='ecrm-0600'>60</span></span>
+<span class='label'><a id='x1-6061r61'></a><span class='ecrm-0600'>61</span></span>    <span class="tok-type-class">ListaDoble</span><span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">ListaDoble</span><span class="tok-op">&amp;</span> <span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-op">:</span> <span class="tok-type-class">ListaDoble</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6062r62'></a><span class='ecrm-0600'>62</span></span>        <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">p</span> <span class="tok-op">=</span> <span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">centinela_</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">;</span> <span class="tok-var">p</span> <span class="tok-op">!=</span> <span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">centinela_</span><span class="tok-op">;</span> <span class="tok-var">p</span> <span class="tok-op">=</span> <span class="tok-var">p</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6063r63'></a><span class='ecrm-0600'>63</span></span>            <span class="tok-fn">insertarFinal</span><span class="tok-op">(</span><span class="tok-var">p</span><span class="tok-op">-&gt;</span><span class="tok-member">dato</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6064r64'></a><span class='ecrm-0600'>64</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-6065r65'></a><span class='ecrm-0600'>65</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-6066r66'></a><span class='ecrm-0600'>66</span></span>
+<span class='label'><a id='x1-6067r67'></a><span class='ecrm-0600'>67</span></span>    <span class="tok-type-class">ListaDoble</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">=(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">ListaDoble</span><span class="tok-op">&amp;</span> <span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6068r68'></a><span class='ecrm-0600'>68</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-lit">this</span> <span class="tok-op">!=</span> <span class="tok-op">&amp;</span><span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6069r69'></a><span class='ecrm-0600'>69</span></span>            <span class="tok-type-class">ListaDoble</span> <span class="tok-fn">copia</span><span class="tok-op">(</span><span class="tok-var">otra</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6070r70'></a><span class='ecrm-0600'>70</span></span>            <span class="tok-fn">intercambiar</span><span class="tok-op">(</span><span class="tok-var">copia</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6071r71'></a><span class='ecrm-0600'>71</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-6072r72'></a><span class='ecrm-0600'>72</span></span>        <span class="tok-kw-ctrl">return</span> <span class="tok-op">*</span><span class="tok-lit">this</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6073r73'></a><span class='ecrm-0600'>73</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-6074r74'></a><span class='ecrm-0600'>74</span></span>
+<span class='label'><a id='x1-6075r75'></a><span class='ecrm-0600'>75</span></span>    <span class="tok-type-class">ListaDoble</span><span class="tok-op">(</span><span class="tok-type-class">ListaDoble</span><span class="tok-op">&amp;&amp;</span> <span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">:</span> <span class="tok-type-class">ListaDoble</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6076r76'></a><span class='ecrm-0600'>76</span></span>        <span class="tok-fn">intercambiar</span><span class="tok-op">(</span><span class="tok-var">otra</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6077r77'></a><span class='ecrm-0600'>77</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-6078r78'></a><span class='ecrm-0600'>78</span></span>
+<span class='label'><a id='x1-6079r79'></a><span class='ecrm-0600'>79</span></span>    <span class="tok-type-class">ListaDoble</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">=(</span><span class="tok-type-class">ListaDoble</span><span class="tok-op">&amp;&amp;</span> <span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6080r80'></a><span class='ecrm-0600'>80</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-lit">this</span> <span class="tok-op">!=</span> <span class="tok-op">&amp;</span><span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6081r81'></a><span class='ecrm-0600'>81</span></span>            <span class="tok-fn">limpiar</span><span class="tok-op">();</span>
+<span class='label'><a id='x1-6082r82'></a><span class='ecrm-0600'>82</span></span>            <span class="tok-fn">intercambiar</span><span class="tok-op">(</span><span class="tok-var">otra</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6083r83'></a><span class='ecrm-0600'>83</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-6084r84'></a><span class='ecrm-0600'>84</span></span>        <span class="tok-kw-ctrl">return</span> <span class="tok-op">*</span><span class="tok-lit">this</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6085r85'></a><span class='ecrm-0600'>85</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-6086r86'></a><span class='ecrm-0600'>86</span></span>
+<span class='label'><a id='x1-6087r87'></a><span class='ecrm-0600'>87</span></span>    <span class="tok-type-class">Iterador</span> <span class="tok-fn">inicio</span><span class="tok-op">()</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-type-class">Iterador</span><span class="tok-op">(</span><span class="tok-member">centinela_</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">);</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-6088r88'></a><span class='ecrm-0600'>88</span></span>    <span class="tok-type-class">Iterador</span> <span class="tok-fn">fin</span><span class="tok-op">()</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-type-class">Iterador</span><span class="tok-op">(</span><span class="tok-member">centinela_</span><span class="tok-op">);</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-6089r89'></a><span class='ecrm-0600'>89</span></span>
+<span class='label'><a id='x1-6090r90'></a><span class='ecrm-0600'>90</span></span>    <span class="tok-type-prim">bool</span> <span class="tok-fn">estaVacia</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">tam_</span> <span class="tok-op">==</span> <span class="tok-num">0</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-6091r91'></a><span class='ecrm-0600'>91</span></span>    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span> <span class="tok-fn">tamano</span><span class="tok-op">()</span> <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span> <span class="tok-kw-ctrl">return</span> <span class="tok-member">tam_</span><span class="tok-op">;</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-6092r92'></a><span class='ecrm-0600'>92</span></span>
+<span class='label'><a id='x1-6093r93'></a><span class='ecrm-0600'>93</span></span>    <span class="tok-comment">// Inserta un nuevo nodo ANTES de pos en O(1) sin casos especiales</span>
+<span class='label'><a id='x1-6094r94'></a><span class='ecrm-0600'>94</span></span>    <span class="tok-type-class">Iterador</span> <span class="tok-fn">insertar</span><span class="tok-op">(</span><span class="tok-type-class">Iterador</span> <span class="tok-var">pos</span><span class="tok-op">,</span> <span class="tok-type-class">T</span> <span class="tok-var">valor</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6095r95'></a><span class='ecrm-0600'>95</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">siguiente</span> <span class="tok-op">=</span> <span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">actual_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6096r96'></a><span class='ecrm-0600'>96</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">anterior</span> <span class="tok-op">=</span> <span class="tok-var">siguiente</span><span class="tok-op">-&gt;</span><span class="tok-member">ant</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6097r97'></a><span class='ecrm-0600'>97</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">nuevo</span> <span class="tok-op">=</span> <span class="tok-kw-decl">new</span> <span class="tok-type-class">Nodo</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">move</span><span class="tok-op">(</span><span class="tok-var">valor</span><span class="tok-op">),</span> <span class="tok-var">anterior</span><span class="tok-op">,</span> <span class="tok-var">siguiente</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6098r98'></a><span class='ecrm-0600'>98</span></span>        <span class="tok-var">anterior</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span> <span class="tok-op">=</span> <span class="tok-var">nuevo</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6099r99'></a><span class='ecrm-0600'>99</span></span>        <span class="tok-var">siguiente</span><span class="tok-op">-&gt;</span><span class="tok-member">ant</span> <span class="tok-op">=</span> <span class="tok-var">nuevo</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6100r100'></a><span class='ecrm-0600'>100</span></span>        <span class="tok-op">++</span><span class="tok-member">tam_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6101r101'></a><span class='ecrm-0600'>101</span></span>        <span class="tok-kw-ctrl">return</span> <span class="tok-type-class">Iterador</span><span class="tok-op">(</span><span class="tok-var">nuevo</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6102r102'></a><span class='ecrm-0600'>102</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-6103r103'></a><span class='ecrm-0600'>103</span></span>
+<span class='label'><a id='x1-6104r104'></a><span class='ecrm-0600'>104</span></span>    <span class="tok-comment">// Elimina el nodo apuntado por pos en O(1) y devuelve el siguiente</span>
+<span class='label'><a id='x1-6105r105'></a><span class='ecrm-0600'>105</span></span>    <span class="tok-type-class">Iterador</span> <span class="tok-fn">eliminar</span><span class="tok-op">(</span><span class="tok-type-class">Iterador</span> <span class="tok-var">pos</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6106r106'></a><span class='ecrm-0600'>106</span></span>        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">actual_</span> <span class="tok-op">==</span> <span class="tok-member">centinela_</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6107r107'></a><span class='ecrm-0600'>107</span></span>            <span class="tok-kw-ctrl">throw</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">out_of_range</span><span class="tok-op">(</span><span class="tok-str">&quot;eliminar() sobre iterador fin()&quot;</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6108r108'></a><span class='ecrm-0600'>108</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-6109r109'></a><span class='ecrm-0600'>109</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">borrar</span> <span class="tok-op">=</span> <span class="tok-var">pos</span><span class="tok-op">.</span><span class="tok-member">actual_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6110r110'></a><span class='ecrm-0600'>110</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">anterior</span> <span class="tok-op">=</span> <span class="tok-var">borrar</span><span class="tok-op">-&gt;</span><span class="tok-member">ant</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6111r111'></a><span class='ecrm-0600'>111</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">siguiente</span> <span class="tok-op">=</span> <span class="tok-var">borrar</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6112r112'></a><span class='ecrm-0600'>112</span></span>        <span class="tok-var">anterior</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span> <span class="tok-op">=</span> <span class="tok-var">siguiente</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6113r113'></a><span class='ecrm-0600'>113</span></span>        <span class="tok-var">siguiente</span><span class="tok-op">-&gt;</span><span class="tok-member">ant</span> <span class="tok-op">=</span> <span class="tok-var">anterior</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6114r114'></a><span class='ecrm-0600'>114</span></span>        <span class="tok-kw-decl">delete</span> <span class="tok-var">borrar</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6115r115'></a><span class='ecrm-0600'>115</span></span>        <span class="tok-op">--</span><span class="tok-member">tam_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6116r116'></a><span class='ecrm-0600'>116</span></span>        <span class="tok-kw-ctrl">return</span> <span class="tok-type-class">Iterador</span><span class="tok-op">(</span><span class="tok-var">siguiente</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6117r117'></a><span class='ecrm-0600'>117</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-6118r118'></a><span class='ecrm-0600'>118</span></span>
+<span class='label'><a id='x1-6119r119'></a><span class='ecrm-0600'>119</span></span>    <span class="tok-type-prim">void</span> <span class="tok-fn">insertarInicio</span><span class="tok-op">(</span><span class="tok-type-class">T</span> <span class="tok-var">valor</span><span class="tok-op">)</span> <span class="tok-op">{</span> <span class="tok-fn">insertar</span><span class="tok-op">(</span><span class="tok-fn">inicio</span><span class="tok-op">(),</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">move</span><span class="tok-op">(</span><span class="tok-var">valor</span><span class="tok-op">));</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-6120r120'></a><span class='ecrm-0600'>120</span></span>    <span class="tok-type-prim">void</span> <span class="tok-fn">insertarFinal</span><span class="tok-op">(</span><span class="tok-type-class">T</span> <span class="tok-var">valor</span><span class="tok-op">)</span> <span class="tok-op">{</span> <span class="tok-fn">insertar</span><span class="tok-op">(</span><span class="tok-fn">fin</span><span class="tok-op">(),</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">move</span><span class="tok-op">(</span><span class="tok-var">valor</span><span class="tok-op">));</span> <span class="tok-op">}</span>
+<span class='label'><a id='x1-6121r121'></a><span class='ecrm-0600'>121</span></span>
+<span class='label'><a id='x1-6122r122'></a><span class='ecrm-0600'>122</span></span>    <span class="tok-type-prim">void</span> <span class="tok-fn">limpiar</span><span class="tok-op">()</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6123r123'></a><span class='ecrm-0600'>123</span></span>        <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">p</span> <span class="tok-op">=</span> <span class="tok-member">centinela_</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6124r124'></a><span class='ecrm-0600'>124</span></span>        <span class="tok-kw-ctrl">while</span> <span class="tok-op">(</span><span class="tok-var">p</span> <span class="tok-op">!=</span> <span class="tok-member">centinela_</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6125r125'></a><span class='ecrm-0600'>125</span></span>            <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-var">borrar</span> <span class="tok-op">=</span> <span class="tok-var">p</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6126r126'></a><span class='ecrm-0600'>126</span></span>            <span class="tok-var">p</span> <span class="tok-op">=</span> <span class="tok-var">p</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6127r127'></a><span class='ecrm-0600'>127</span></span>            <span class="tok-kw-decl">delete</span> <span class="tok-var">borrar</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6128r128'></a><span class='ecrm-0600'>128</span></span>        <span class="tok-op">}</span>
+<span class='label'><a id='x1-6129r129'></a><span class='ecrm-0600'>129</span></span>        <span class="tok-member">centinela_</span><span class="tok-op">-&gt;</span><span class="tok-member">sig</span> <span class="tok-op">=</span> <span class="tok-member">centinela_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6130r130'></a><span class='ecrm-0600'>130</span></span>        <span class="tok-member">centinela_</span><span class="tok-op">-&gt;</span><span class="tok-member">ant</span> <span class="tok-op">=</span> <span class="tok-member">centinela_</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6131r131'></a><span class='ecrm-0600'>131</span></span>        <span class="tok-member">tam_</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6132r132'></a><span class='ecrm-0600'>132</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-6133r133'></a><span class='ecrm-0600'>133</span></span>
+<span class='label'><a id='x1-6134r134'></a><span class='ecrm-0600'>134</span></span>    <span class="tok-type-prim">void</span> <span class="tok-fn">intercambiar</span><span class="tok-op">(</span><span class="tok-type-class">ListaDoble</span><span class="tok-op">&amp;</span> <span class="tok-var">otra</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-6135r135'></a><span class='ecrm-0600'>135</span></span>        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">swap</span><span class="tok-op">(</span><span class="tok-member">centinela_</span><span class="tok-op">,</span> <span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">centinela_</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6136r136'></a><span class='ecrm-0600'>136</span></span>        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">swap</span><span class="tok-op">(</span><span class="tok-member">tam_</span><span class="tok-op">,</span> <span class="tok-var">otra</span><span class="tok-op">.</span><span class="tok-member">tam_</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-6137r137'></a><span class='ecrm-0600'>137</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-6138r138'></a><span class='ecrm-0600'>138</span></span>
+<span class='label'><a id='x1-6139r139'></a><span class='ecrm-0600'>139</span></span><span class="tok-kw-decl">private</span><span class="tok-op">:</span>
+<span class='label'><a id='x1-6140r140'></a><span class='ecrm-0600'>140</span></span>    <span class="tok-type-class">Nodo</span><span class="tok-op">*</span> <span class="tok-member">centinela_</span> <span class="tok-op">=</span> <span class="tok-lit">nullptr</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6141r141'></a><span class='ecrm-0600'>141</span></span>    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-prim">size_t</span> <span class="tok-member">tam_</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-6142r142'></a><span class='ecrm-0600'>142</span></span><span class="tok-op">};</span>
+<span class='label'><a id='x1-6143r143'></a><span class='ecrm-0600'>143</span></span>
+<span class='label'><a id='x1-6144r144'></a><span class='ecrm-0600'>144</span></span><span class="tok-preproc">#endif</span> <span class="tok-comment">// LISTA_DOBLE_HPP</span></pre>
+
+<h4 class='subsectionHead' id='ejemplo-de-uso-desde-el-cliente-maincpp'><span class='titlemark'>5.2.   </span>   <a id='x1-70005.2'></a>Ejemplo de uso desde el cliente (<span class='ectt-1095'>main.cpp</span>)</h4>
+<!-- l. 264 -->
+
+<pre class='lstlisting code-lang-cpp' id='listing-2'><span class='label'><a id='x1-7001r1'></a><span class='ecrm-0600'>1</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&quot;ListaDoble.hpp&quot;</span>
+<span class='label'><a id='x1-7002r2'></a><span class='ecrm-0600'>2</span></span>
+<span class='label'><a id='x1-7003r3'></a><span class='ecrm-0600'>3</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class='label'><a id='x1-7004r4'></a><span class='ecrm-0600'>4</span></span><span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+<span class='label'><a id='x1-7005r5'></a><span class='ecrm-0600'>5</span></span>
+<span class='label'><a id='x1-7006r6'></a><span class='ecrm-0600'>6</span></span><span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7007r7'></a><span class='ecrm-0600'>7</span></span>    <span class="tok-type-class">ListaDoble</span><span class="tok-op">&lt;</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">&gt;</span> <span class="tok-var">lista</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7008r8'></a><span class='ecrm-0600'>8</span></span>    <span class="tok-var">lista</span><span class="tok-op">.</span><span class="tok-fn">insertarFinal</span><span class="tok-op">(</span><span class="tok-str">&quot;A&quot;</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7009r9'></a><span class='ecrm-0600'>9</span></span>    <span class="tok-var">lista</span><span class="tok-op">.</span><span class="tok-fn">insertarFinal</span><span class="tok-op">(</span><span class="tok-str">&quot;C&quot;</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7010r10'></a><span class='ecrm-0600'>10</span></span>
+<span class='label'><a id='x1-7011r11'></a><span class='ecrm-0600'>11</span></span>    <span class="tok-comment">// Inserta &quot;B&quot; justo antes de &quot;C&quot;</span>
+<span class='label'><a id='x1-7012r12'></a><span class='ecrm-0600'>12</span></span>    <span class="tok-kw-decl">auto</span> <span class="tok-var">it</span> <span class="tok-op">=</span> <span class="tok-var">lista</span><span class="tok-op">.</span><span class="tok-fn">inicio</span><span class="tok-op">();</span>
+<span class='label'><a id='x1-7013r13'></a><span class='ecrm-0600'>13</span></span>    <span class="tok-op">++</span><span class="tok-var">it</span><span class="tok-op">;</span> <span class="tok-comment">// Ahora apunta a &quot;C&quot;</span>
+<span class='label'><a id='x1-7014r14'></a><span class='ecrm-0600'>14</span></span>    <span class="tok-var">lista</span><span class="tok-op">.</span><span class="tok-fn">insertar</span><span class="tok-op">(</span><span class="tok-var">it</span><span class="tok-op">,</span> <span class="tok-str">&quot;B&quot;</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7015r15'></a><span class='ecrm-0600'>15</span></span>
+<span class='label'><a id='x1-7016r16'></a><span class='ecrm-0600'>16</span></span>    <span class="tok-comment">// Elimina &quot;B&quot; y recorre hacia delante</span>
+<span class='label'><a id='x1-7017r17'></a><span class='ecrm-0600'>17</span></span>    <span class="tok-op">--</span><span class="tok-var">it</span><span class="tok-op">;</span> <span class="tok-comment">// Ahora apunta a &quot;B&quot;</span>
+<span class='label'><a id='x1-7018r18'></a><span class='ecrm-0600'>18</span></span>    <span class="tok-var">lista</span><span class="tok-op">.</span><span class="tok-fn">eliminar</span><span class="tok-op">(</span><span class="tok-var">it</span><span class="tok-op">);</span>
+<span class='label'><a id='x1-7019r19'></a><span class='ecrm-0600'>19</span></span>
+<span class='label'><a id='x1-7020r20'></a><span class='ecrm-0600'>20</span></span>    <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-kw-decl">auto</span> <span class="tok-var">p</span> <span class="tok-op">=</span> <span class="tok-var">lista</span><span class="tok-op">.</span><span class="tok-fn">inicio</span><span class="tok-op">();</span> <span class="tok-var">p</span> <span class="tok-op">!=</span> <span class="tok-var">lista</span><span class="tok-op">.</span><span class="tok-fn">fin</span><span class="tok-op">();</span> <span class="tok-op">++</span><span class="tok-var">p</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+<span class='label'><a id='x1-7021r21'></a><span class='ecrm-0600'>21</span></span>        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">*</span><span class="tok-var">p</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">’</span> <span class="tok-op">’;</span>
+<span class='label'><a id='x1-7022r22'></a><span class='ecrm-0600'>22</span></span>    <span class="tok-op">}</span>
+<span class='label'><a id='x1-7023r23'></a><span class='ecrm-0600'>23</span></span>    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">’\</span><span class="tok-var">n</span><span class="tok-op">’;</span> <span class="tok-comment">// Salida: A C</span>
+<span class='label'><a id='x1-7024r24'></a><span class='ecrm-0600'>24</span></span>    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class='label'><a id='x1-7025r25'></a><span class='ecrm-0600'>25</span></span><span class="tok-op">}</span></pre>
+
+<h3 class='sectionHead' id='equivalentes-en-la-stl-y-localidad-de-cache'><span class='titlemark'>6.   </span>   <a id='x1-80006'></a>Equivalentes en la STL y localidad de caché</h3>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ectt-1095'>std::list&lt;T&gt; </span>(<span class='ectt-1095'>&lt;list&gt;</span>):  lista  doblemente  enlazada  con  estabilidad  de  iteradores  y
+     referencias; incluye operaciones propias como <span class='ectt-1095'>splice </span>(transferir subrangos en <span class='mathjax-inline'>\(O(1)\)</span> sin copiar
+     elementos).
+     </li>
+     <li class='itemize'><span class='ectt-1095'>std::forward_list&lt;T&gt; </span>(<span class='ectt-1095'>&lt;forward_list&gt;</span>):  lista  simplemente  enlazada  pensada  para
+     minimizar el uso de memoria (ofrece <span class='ectt-1095'>insert_after </span>y <span class='ectt-1095'>erase_after</span>).
+     </li>
+     <li class='itemize'><span class='ecbx-1095'>¿Lista o </span><span class='ectt-1095'>std::vector</span><span class='ecbx-1095'>? </span>Aunque sobre el papel insertar en medio cuesta <span class='mathjax-inline'>\(O(1)\)</span> en lista y <span class='mathjax-inline'>\(O(n)\)</span> en
+     vector, los procesadores modernos favorecen enormemente la memoria contigua. Por eso,
+     salvo que se necesiten <span class='ecti-1095'>estabilidad estricta de iteradores/referencias </span>o frecuentes operaciones
+     <span class='ectt-1095'>splice</span>, <span class='ectt-1095'>std::vector </span>suele rendir mejor para tamaños pequeños o medianos.</li></ul>
+
+                                                                                       
+                                                                                       
+<h3 class='sectionHead' id='resumen'><span class='titlemark'>7.   </span>   <a id='x1-90007'></a>Resumen</h3>
+     <ul class='itemize1'>
+     <li class='itemize'>Una <span class='ecbx-1095'>lista enlazada </span>ofrece inserción y eliminación en <span class='mathjax-inline'>\(O(1)\)</span> en cualquier posición conocida
+     mediante un <span class='ecbx-1095'>iterador</span>, sin desplazar el resto de elementos.
+     </li>
+     <li class='itemize'>El uso de un <span class='ecbx-1095'>nodo centinela circular </span>en la lista doblemente enlazada elimina los casos
+     especiales en inserción, eliminación y extremos.
+     </li>
+     <li class='itemize'>Carece de acceso aleatorio <span class='mathjax-inline'>\(O(1)\)</span> y presenta peor localidad de caché que <span class='ectt-1095'>std::vector</span>.
+     </li>
+     <li class='itemize'>En C++ estándar se dispone de <span class='ectt-1095'>std::list&lt;T&gt; </span>y <span class='ectt-1095'>std::forward_list&lt;T&gt;</span>.</li></ul>
+ 
+
+</div>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Cola%20%28Queue%29.html">Cola (Queue) Concepto FIFO, buffer circular e implementación en C++</a></span>
+        <span>Siguiente: <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20Lineales/Diccionario%20%28lista%20ordenada%29.html">Diccionario (lista ordenada) Especificación, invariante de orden e implementación en C++</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

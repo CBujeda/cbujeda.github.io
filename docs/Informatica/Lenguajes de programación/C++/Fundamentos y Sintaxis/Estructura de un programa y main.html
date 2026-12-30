@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estructura de Un Programa y Main</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/">Fundamentos y Sintaxis</a> / <strong>Estructura de Un Programa y Main</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Estructura%20de%20un%20programa%20y%20main.html" aria-current="page">Estructura de Un Programa y Main</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Variables%2C%20constantes%20y%20%C3%A1mbito%20%28const%2C%20constexpr%2C%20auto%29.html">Variables, Constantes y Ámbito (const, Constexpr, Auto)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Operadores%20y%20conversiones%20%28casts%29.html">Operadores y Conversiones (casts)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Control%20de%20flujo%20%28if%2C%20switch%20y%20bucles%29.html">Control de Flujo (if, Switch y Bucles)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Estructura de Un Programa y Main</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Todo programa ejecutable en C++ arranca en la función <code>main</code>. Es el punto de entrada que el sistema operativo invoca al lanzar el binario y devuelve un código de estado (<code>0</code> indica éxito; distinto de <code>0</code> indica error).</p>
+<h2>Sintaxis básica</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-comment">// Forma sin argumentos</span>
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-comment">// Forma con argumentos de línea de comandos</span>
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">argc</span><span class="tok-op">,</span> <span class="tok-type-prim">char</span><span class="tok-op">*</span> <span class="tok-var">argv</span><span class="tok-op">[])</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<ul>
+  <li><code>argc</code>: número de argumentos recibidos (siempre <code>&gt;= 1</code>, porque <code>argv[0]</code> es el nombre/ruta del programa).</li>
+  <li><code>argv</code>: array de cadenas estilo C (<code>const char*</code> / <code>char*</code>) con cada argumento.</li>
+</ul>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string_view&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">argc</span><span class="tok-op">,</span> <span class="tok-type-prim">char</span><span class="tok-op">*</span> <span class="tok-var">argv</span><span class="tok-op">[])</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Programa: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">argv</span><span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">argc</span> <span class="tok-op">&lt;</span> <span class="tok-num">2</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cerr</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Uso: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">argv</span><span class="tok-op">[</span><span class="tok-num">0</span><span class="tok-op">]</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot; &lt;nombre&gt;\n&quot;</span><span class="tok-op">;</span>
+        <span class="tok-kw-ctrl">return</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string_view</span> <span class="tok-var">nombre</span> <span class="tok-op">=</span> <span class="tok-var">argv</span><span class="tok-op">[</span><span class="tok-num">1</span><span class="tok-op">];</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Hola, &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">nombre</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;!\n&quot;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<pre><code class="language-bash">g++ -std=c++20 -Wall -Wextra main.cpp -o saludo
+./saludo Ada
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong><code>void main()</code> no es estándar en C++:</strong> usa siempre <code>int main()</code>.</li>
+  <li><strong>No omitas <code>return</code> de error</strong> cuando el programa falle: scripts y CI dependen del código de salida.</li>
+  <li><strong>Usa <code>std::string_view</code></strong> al leer <code>argv[i]</code> para evitar copias innecesarias.</li>
+  <li><strong>Evita <code>using namespace std;</code></strong> en cabeceras y acostúmbrate a escribir <code>std::</code> explícitamente.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Estructuras%20de%20Datos/Estructuras%20de%20Grafos/Grafos%20y%20representaciones.html">Grafos y Representaciones</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Variables%2C%20constantes%20y%20%C3%A1mbito%20%28const%2C%20constexpr%2C%20auto%29.html">Variables, Constantes y Ámbito (const, Constexpr, Auto)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stack, Heap, Punteros y Referencias</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/">Memoria, Punteros y Referencias</a> / <strong>Stack, Heap, Punteros y Referencias</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Stack%2C%20Heap%2C%20punteros%20y%20referencias.html" aria-current="page">Stack, Heap, Punteros y Referencias</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Memoria%20din%C3%A1mica%20y%20RAII.html">Memoria Dinámica y RAII</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Smart%20Pointers%20%28unique_ptr%2C%20shared_ptr%2C%20weak_ptr%29.html">Smart Pointers (unique Ptr, Shared Ptr, Weak Ptr)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Sem%C3%A1ntica%20de%20movimiento%20%28move%20y%20Regla%20de%20Cero-Cinco%29.html">Semántica de Movimiento (move y Regla de Cero Cinco)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Stack, Heap, Punteros y Referencias</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Comprender dónde viven los datos (<strong>Stack</strong> vs <strong>Heap</strong>) y cómo referirse a ellos (<strong>puntero</strong> vs <strong>referencia</strong>) es la base para escribir C++ rápido y seguro sin fugas de memoria.</p>
+<figure>
+  <img src="stack_vs_heap.png" alt="Diagrama comparando memoria Stack (x, referencia r y puntero p) y Heap (new int(99))">
+  <figcaption>Variables locales en el Stack, alias mediante referencia (<code>int&amp;</code>) y puntero (<code>int*</code>) apuntando a un bloque en el Heap.</figcaption>
+</figure>
+<h2>Comparativa: puntero vs referencia</h2>
+<table>
+<thead>
+<tr><th style="text-align: left">Aspecto</th><th style="text-align: left">Referencia (<code>T&amp;</code>)</th><th style="text-align: left">Puntero (<code>T*</code>)</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Puede ser nulo (<code>nullptr</code>)</td><td style="text-align: left"><strong>No</strong></td><td style="text-align: left">Sí</td></tr>
+<tr><td style="text-align: left">Puede reasignarse a otro objeto</td><td style="text-align: left"><strong>No</strong></td><td style="text-align: left">Sí</td></tr>
+<tr><td style="text-align: left">Sintaxis de uso</td><td style="text-align: left">Directa (<code>r</code>)</td><td style="text-align: left">Desreferencia (<code>*p</code>, <code>p-&gt;</code>)</td></tr>
+<tr><td style="text-align: left">Uso ideal</td><td style="text-align: left">Parámetros y alias garantizados</td><td style="text-align: left">Relaciones opcionales o no propietarias</td></tr>
+</tbody>
+</table>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-type-prim">int</span> <span class="tok-var">x</span> <span class="tok-op">=</span> <span class="tok-num">42</span><span class="tok-op">;</span>     <span class="tok-comment">// Stack</span>
+    <span class="tok-type-prim">int</span><span class="tok-op">&amp;</span> <span class="tok-var">r</span> <span class="tok-op">=</span> <span class="tok-var">x</span><span class="tok-op">;</span>     <span class="tok-comment">// Alias de x (misma dirección)</span>
+    <span class="tok-type-prim">int</span><span class="tok-op">*</span> <span class="tok-var">p</span> <span class="tok-op">=</span> <span class="tok-op">&amp;</span><span class="tok-var">x</span><span class="tok-op">;</span>    <span class="tok-comment">// Puntero que guarda la dirección de x</span>
+
+    <span class="tok-var">r</span> <span class="tok-op">=</span> <span class="tok-num">100</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;x = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">x</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;, *p = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">*</span><span class="tok-var">p</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span> <span class="tok-comment">// 100, 100</span>
+
+    <span class="tok-var">p</span> <span class="tok-op">=</span> <span class="tok-lit">nullptr</span><span class="tok-op">;</span>    <span class="tok-comment">// Válido: un puntero puede no apuntar a nada</span>
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">p</span> <span class="tok-op">!=</span> <span class="tok-lit">nullptr</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">*</span><span class="tok-var">p</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Nunca desreferencies un puntero nulo (<code>nullptr</code>) ni no inicializado:</strong> causa <em>segmentation fault</em> o UB.</li>
+  <li><strong>Inicializa siempre los punteros</strong> (al menos a <code>nullptr</code>).</li>
+  <li><strong>Usa referencias cuando el objeto siempre exista</strong>, y punteros crudos <strong>solo como observadores no propietarios</strong> (para propiedad en Heap usa smart pointers).</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/Punteros%20a%20funci%C3%B3n%20y%20function.html">Punteros a Función y Function</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Memoria%2C%20Punteros%20y%20Referencias/Memoria%20din%C3%A1mica%20y%20RAII.html">Memoria Dinámica y RAII</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

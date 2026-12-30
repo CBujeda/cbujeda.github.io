@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contenedores Secuenciales (array, Vector, Deque, List)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/">Biblioteca Estándar (STL)</a> / <strong>Contenedores Secuenciales (array, Vector, Deque, List)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/Contenedores%20secuenciales%20%28array%2C%20vector%2C%20deque%2C%20list%29.html" aria-current="page">Contenedores Secuenciales (array, Vector, Deque, List)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/Contenedores%20asociativos%20y%20hash%20%28map%2C%20set%2C%20unordered_map%29.html">Contenedores Asociativos y Hash (map, Set, Unordered Map)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/Adaptadores%20%28stack%2C%20queue%2C%20priority_queue%29.html">Adaptadores (stack, Queue, Priority Queue)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/Iteradores%20y%20Rangos%20%28ranges%29.html">Iteradores y Rangos (ranges)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/Algoritmos%20y%20num%C3%A9rico%20%28algorithm%2C%20numeric%29.html">Algoritmos y Numérico (algorithm, Numeric)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/Utilidades%20%28chrono%2C%20random%2C%20filesystem%2C%20regex%29.html">Utilidades (chrono, Random, Filesystem, Regex)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Contenedores Secuenciales (array, Vector, Deque, List)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Almacenan colecciones ordenadas por posición. Elegir el contenedor adecuado depende de si el tamaño es fijo, de dónde insertas/borras y de la localidad de caché.</p>
+<table>
+<thead>
+<tr><th style="text-align: left">Contenedor</th><th style="text-align: left">Cabecera</th><th style="text-align: left">Memoria</th><th style="text-align: left">Acceso <code>[i]</code></th><th style="text-align: left">Insertar inicio / medio / final</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>std::array&lt;T, N&gt;</code></td><td style="text-align: left"><code>&lt;array&gt;</code></td><td style="text-align: left">Contigua (Stack, fija)</td><td style="text-align: left">$O(1)$</td><td style="text-align: left">Tamaño fijo</td></tr>
+<tr><td style="text-align: left"><code>std::vector&lt;T&gt;</code></td><td style="text-align: left"><code>&lt;vector&gt;</code></td><td style="text-align: left">Contigua (dinámica)</td><td style="text-align: left">$O(1)$</td><td style="text-align: left">$O(n)$ / $O(n)$ / $O(1)$ amort.</td></tr>
+<tr><td style="text-align: left"><code>std::deque&lt;T&gt;</code></td><td style="text-align: left"><code>&lt;deque&gt;</code></td><td style="text-align: left">Por bloques</td><td style="text-align: left">$O(1)$</td><td style="text-align: left">$O(1)$ / $O(n)$ / $O(1)$</td></tr>
+<tr><td style="text-align: left"><code>std::list&lt;T&gt;</code></td><td style="text-align: left"><code>&lt;list&gt;</code></td><td style="text-align: left">Nodos dobles</td><td style="text-align: left">$O(n)$</td><td style="text-align: left">$O(1)$ / $O(1)^*$ / $O(1)$</td></tr>
+</tbody>
+</table>
+<p>$^*$Con iterador apuntando a la posición.</p>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;array&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;vector&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">array</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">&gt;</span> <span class="tok-var">fijo</span><span class="tok-op">{</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">,</span> <span class="tok-num">3</span><span class="tok-op">};</span>
+
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">vector</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;</span> <span class="tok-var">v</span><span class="tok-op">;</span>
+    <span class="tok-var">v</span><span class="tok-op">.</span><span class="tok-fn">reserve</span><span class="tok-op">(</span><span class="tok-num">10</span><span class="tok-op">);</span> <span class="tok-comment">// Evita realojos si conoces el tamaño aproximado</span>
+    <span class="tok-var">v</span><span class="tok-op">.</span><span class="tok-fn">push_back</span><span class="tok-op">(</span><span class="tok-num">10</span><span class="tok-op">);</span>
+    <span class="tok-var">v</span><span class="tok-op">.</span><span class="tok-fn">push_back</span><span class="tok-op">(</span><span class="tok-num">20</span><span class="tok-op">);</span>
+    <span class="tok-var">v</span><span class="tok-op">.</span><span class="tok-fn">emplace_back</span><span class="tok-op">(</span><span class="tok-num">30</span><span class="tok-op">);</span>
+
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;fijo[1] = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">fijo</span><span class="tok-op">[</span><span class="tok-num">1</span><span class="tok-op">]</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;, v.at(2) = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">v</span><span class="tok-op">.</span><span class="tok-fn">at</span><span class="tok-op">(</span><span class="tok-num">2</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Usa <code>std::vector&lt;T&gt;</code> por defecto:</strong> gracias a la caché contigua suele superar a <code>std::list</code> incluso con inserciones intermedias moderadas.</li>
+  <li><strong>No guardes punteros o iteradores a elementos de un <code>std::vector</code></strong> si luego haces <code>push_back</code>: una realocación los invalida todos.</li>
+  <li><strong>Usa <code>.at(i)</code></strong> cuando quieras comprobación de límites con excepción <code>std::out_of_range</code>.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/Errores%20sin%20excepciones%20%28optional%2C%20error_code%2C%20assert%29.html">Errores sin Excepciones (optional, Error Code, Assert)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/Contenedores%20asociativos%20y%20hash%20%28map%2C%20set%2C%20unordered_map%29.html">Contenedores Asociativos y Hash (map, Set, Unordered Map)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

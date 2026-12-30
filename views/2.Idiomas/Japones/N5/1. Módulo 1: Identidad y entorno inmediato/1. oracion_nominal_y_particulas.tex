@@ -1,0 +1,178 @@
+% !TEX program = lualatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\ifdefined\HCode
+  \usepackage{fontspec}
+  \newcommand{\furi}[2]{\HCode{<ruby>}#1\HCode{<rt>}#2\HCode{</rt></ruby>}}
+\else
+  \usepackage{luatexja}
+  \usepackage{luatexja-fontspec}
+  \usepackage{luatexja-ruby}
+  \setmainfont{Noto Sans}
+  \setmainjfont{Noto Sans CJK JP}
+  \usepackage[a4paper,margin=2.5cm]{geometry}
+  \newcommand{\furi}[2]{\ruby{#1}{#2}}
+\fi
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Módulo 1 — Lección 1\\La oración nominal y las primeras partículas}
+\author{Curso de Japonés (JLPT N5)}
+\date{}
+
+\begin{document}
+\maketitle
+
+A partir del Módulo 1 dejamos atrás el \emph{rōmaji} y leemos directamente en \emph{hiragana} y \emph{katakana}. En esta lección aprenderás a construir oraciones de identidad y pertenencia en los \textbf{cuatro tiempos corteses}, hacer preguntas, negar y añadir matices naturales con las primeras partículas.
+
+\section{La estructura básica: A は B です}
+
+Para decir «A es B» (identidad, nacionalidad, profesión o estado), el japonés coloca el \textbf{tema} seguido de la partícula \textbf{は} (que se lee \emph{wa}), después el atributo o nombre, y cierra siempre con la cópula cortés \textbf{です}.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  \textbf{Japonés} & \textbf{Traducción natural} \\
+  \midrule
+  わたし\textbf{は} がくせい \textbf{です}。 & Yo soy estudiante. \\
+  たなかさん\textbf{は} せんせい \textbf{です}。 & El señor / la señora Tanaka es profesor/a. \\
+  これ\textbf{は} ほん \textbf{です}。 & Esto es un libro. \\
+  マリアさん\textbf{は} スペインじん \textbf{です}。 & María es española. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/estructura_oracion_wa_desu.png}
+  \caption{Comparación del orden español frente al japonés en la oración nominal y cuadro de los cuatro tiempos corteses de です.}
+\end{figure}
+
+\begin{quote}
+\textbf{Clave fundamental: は marca el tema, no el sujeto.} Su sentido literal se parece a «en cuanto a A, …». Por eso, cuando ya está claro de quién se habla (especialmente «yo» o «tú»), en japonés natural \textbf{se omite el tema}:
+\begin{itemize}
+  \item がくせい です。 (\emph{Soy estudiante.})
+  \item せんせい ですか。 (\emph{¿Es usted profesor/a?})
+\end{itemize}
+\textbf{Evita abusar de あなた:} traducir literalmente «tú / usted» con あなた suena distante o brusco en japonés. Usa siempre el \textbf{apellido + さん} o simplemente omite el tema.
+\end{quote}
+
+\section{Los cuatro tiempos corteses de です}
+
+El japonés no distingue entre presente y futuro en esta forma (\textbf{no pasado}) y no conjuga por persona (sirve igual para yo, tú, él o nosotros).
+
+\begin{center}
+\begin{tabular}{@{}lp{5.8cm}p{4.6cm}@{}}
+  \toprule
+  \textbf{Tiempo y polaridad} & \textbf{Forma cortés} & \textbf{Ejemplo} \\
+  \midrule
+  No pasado afirmativo & \textbf{です} & きょうは げつようび \textbf{です}。\\
+  & & \emph{Hoy es lunes.} \\
+  No pasado negativo & \textbf{じゃありません} \newline {\small (formal / escrito: \textbf{ではありません})} & がくせい \textbf{じゃありません}。\\
+  & & \emph{No soy estudiante.} \\
+  Pasado afirmativo & \textbf{でした} & きのうは にちようび \textbf{でした}。\\
+  & & \emph{Ayer fue domingo.} \\
+  Pasado negativo & \textbf{じゃありませんでした} \newline {\small (formal / escrito: \textbf{ではありませんでした})} & せんせい \textbf{じゃありませんでした}。\\
+  & & \emph{No era profesor/a.} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Matiz de registro:} \textbf{じゃありません} es lo más habitual en conversación cotidiana y en exámenes orales; \textbf{ではありません} suena más formal y es frecuente en textos escritos, carteles y correos formales. Ambas son totalmente correctas en N5.
+
+\section{Preguntas con か y respuestas naturales}
+
+Para convertir una afirmación en pregunta basta con añadir la partícula \textbf{か} al final (no se altera el orden de las palabras y suele prescindirse del signo «?» si se usa el punto japonés 「。」).
+
+\begin{itemize}
+  \item たなかさん\textbf{は} せんせい \textbf{ですか}。 — \emph{¿Tanaka es profesor?}
+  \item \textbf{はい、そうです。} — \emph{Sí, así es.} (más natural que repetir la frase completa).
+  \item \textbf{いいえ、ちがいます。} — \emph{No, no es así / se equivoca.}
+  \item \textbf{いいえ、せんせい じゃありません。がくせい です。} — \emph{No, no es profesor. Es estudiante.}
+\end{itemize}
+
+Si la pregunta incluye un interrogativo (como だれ, なん o どこ), \textbf{no} se responde con はい/いいえ, sino directamente con el dato:
+\begin{quote}
+\textbf{A:} あの ひとは だれですか。 \emph{(¿Quién es aquella persona?)}\\
+\textbf{B:} やまださん です。 \emph{(Es el señor Yamada.)}
+\end{quote}
+
+\section{Partícula も: «también» y «tampoco»}
+
+La partícula \textbf{も} sustituye por completo a \textbf{は} (nunca se escribe 「はも」) para indicar que la misma afirmación o negación se aplica también a un nuevo tema.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  \textbf{Contexto} & \textbf{Ejemplo} \\
+  \midrule
+  Afirmativo («también») & わたしは がくせいです。カルロスさん\textbf{も} がくせいです。\\
+  & \emph{Yo soy estudiante. Carlos \textbf{también} es estudiante.} \\
+  Negativo («tampoco») & わたしは にほんじん じゃありません。アンナさん\textbf{も} にほんじん じゃありません。\\
+  & \emph{Yo no soy japonés/a. Anna \textbf{tampoco} es japonesa.} \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Partícula の: posesión, pertenencia y uso pronominal}
+
+La partícula \textbf{の} une dos sustantivos con un orden \textbf{inverso al español}: el modificador o poseedor va primero y el núcleo (el objeto principal) va siempre al final.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/particula_no_posesion.png}
+  \caption{Orden inverso de la construcción A の B, encadenamiento de modificadores y uso pronominal de の.}
+\end{figure}
+
+Sus tres usos esenciales en este módulo son:
+\begin{enumerate}
+  \item \textbf{Posesión o autoría:} わたしの ほん (\emph{mi libro}), せんせいの くるま (\emph{el coche del profesor}).
+  \item \textbf{Origen, afiliación o temática:} にほんの だいがく (\emph{una universidad de Japón}), にほんごの ほん (\emph{un libro de japonés}), カメラの ざっし (\emph{una revista de cámaras}).
+  \item \textbf{Uso pronominal (evitar repeticiones):} cuando el objeto ya se mencionó o está a la vista, se omite tras の:
+    \begin{quote}
+    \textbf{A:} これは だれの かばんですか。 \emph{(¿De quién es este bolso?)}\\
+    \textbf{B:} わたし\textbf{の} です。 \emph{(Es \textbf{el mío}.)}
+    \end{quote}
+\end{enumerate}
+
+\section{Partículas finales ね y よ}
+
+Aunque las profundizaremos en módulos posteriores, estas dos partículas aparecen en casi cualquier conversación real desde el primer día:
+
+\begin{itemize}
+  \item \textbf{ね} (confirmación, empatía, «¿verdad? / ¿no?»): el hablante supone que el oyente está de acuerdo o busca cercanía.
+    \begin{quote}
+    きょうは あつい です\textbf{ね}。 \emph{(Hoy hace calor, ¿verdad?)}
+    \end{quote}
+  \item \textbf{よ} (información nueva, énfasis suave, aviso): el hablante comunica algo que cree que el oyente no sabe.
+    \begin{quote}
+    これは せんせいの ほん です\textbf{よ}。 \emph{(Oye, este es el libro del profesor.)}
+    \end{quote}
+\end{itemize}
+
+\section{Errores frecuentes de hispanohablantes}
+
+\begin{center}
+\begin{tabular}{@{}p{4.3cm}p{4.2cm}p{5.5cm}@{}}
+  \toprule
+  \textbf{Error habitual} & \textbf{Forma correcta} & \textbf{Por qué ocurre} \\
+  \midrule
+  わたしは \textbf{ある} がくせい & わたしは がくせい \textbf{です}。 & El verbo ある significa «existir/haber» (Módulo 5), no «ser». \\
+  わたしは も がくせい です & わたし\textbf{も} がくせい です。 & も reemplaza a は; nunca van juntas. \\
+  ほんの わたし & \textbf{わたしの ほん} & En español decimos «libro mío», pero en japonés el núcleo va al final. \\
+  わたしは〜 (en cada frase) & (omitir わたしは) & En japonés repetir el tema ya conocido suena artificial. \\
+  あなたは せんせい ですか & \textbf{たなかさんは} せんせい ですか & Es mucho más natural usar el apellido + さん u omitir el tema. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

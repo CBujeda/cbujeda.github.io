@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tipos Modernos de Utilidad (optional, Variant, Pair, Tuple)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Tipos de Datos</a> / <strong>Tipos Modernos de Utilidad (optional, Variant, Pair, Tuple)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Enteros%20y%20tama%C3%B1os%20fijos%20%28int%2C%20size_t%2C%20cstdint%29.html">Enteros y Tamaños Fijos (int, Size T, Cstdint)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Flotantes%20%28float%20y%20double%29.html">Flotantes (float y Double)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Booleanos%20y%20caracteres%20%28bool%2C%20char%29.html">Booleanos y Caracteres (bool, Char)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Cadenas%20%28string%20y%20string_view%29.html">Cadenas (string y String View)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Tipos%20modernos%20de%20utilidad%20%28optional%2C%20variant%2C%20pair%2C%20tuple%29.html" aria-current="page">Tipos Modernos de Utilidad (optional, Variant, Pair, Tuple)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Tipos Modernos de Utilidad (optional, Variant, Pair, Tuple)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>La biblioteca estándar de C++17 incluye tipos algebraicos ligeros que hacen explícita la ausencia de valor, la alternancia entre tipos y la agrupación de datos sin necesidad de crear un <code>struct</code> para cada caso:</p>
+<table>
+<thead>
+<tr><th style="text-align: left">Tipo</th><th style="text-align: left">Cabecera</th><th style="text-align: left">Qué modela</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left"><code>std::optional&lt;T&gt;</code></td><td style="text-align: left"><code>&lt;optional&gt;</code></td><td style="text-align: left">Un valor de tipo <code>T</code> <strong>o nada</strong> (<code>std::nullopt</code>)</td></tr>
+<tr><td style="text-align: left"><code>std::variant&lt;A, B, ...&gt;</code></td><td style="text-align: left"><code>&lt;variant&gt;</code></td><td style="text-align: left"><strong>Exactamente uno</strong> de los tipos listados (unión segura)</td></tr>
+<tr><td style="text-align: left"><code>std::pair&lt;A, B&gt;</code></td><td style="text-align: left"><code>&lt;utility&gt;</code></td><td style="text-align: left">Dos valores agrupados (<code>.first</code>, <code>.second</code>)</td></tr>
+<tr><td style="text-align: left"><code>std::tuple&lt;A, B, C...&gt;</code></td><td style="text-align: left"><code>&lt;tuple&gt;</code></td><td style="text-align: left">N valores heterogéneos agrupados</td></tr>
+</tbody>
+</table>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;optional&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;tuple&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;variant&gt;</span>
+
+<span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">optional</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;</span> <span class="tok-fn">dividir</span><span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">a</span><span class="tok-op">,</span> <span class="tok-type-prim">int</span> <span class="tok-var">b</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">b</span> <span class="tok-op">==</span> <span class="tok-num">0</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw-ctrl">return</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">nullopt</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-var">a</span> <span class="tok-op">/</span> <span class="tok-var">b</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">tuple</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">,</span> <span class="tok-type-prim">int</span><span class="tok-op">,</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">&gt;</span> <span class="tok-fn">stats</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-op">{</span><span class="tok-num">10</span><span class="tok-op">,</span> <span class="tok-num">20</span><span class="tok-op">,</span> <span class="tok-str">&quot;ok&quot;</span><span class="tok-op">};</span>
+<span class="tok-op">}</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-comment">// 1. std::optional</span>
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-kw-decl">auto</span> <span class="tok-var">r</span> <span class="tok-op">=</span> <span class="tok-fn">dividir</span><span class="tok-op">(</span><span class="tok-num">10</span><span class="tok-op">,</span> <span class="tok-num">2</span><span class="tok-op">))</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Resultado: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">*</span><span class="tok-var">r</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Fallback: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">dividir</span><span class="tok-op">(</span><span class="tok-num">5</span><span class="tok-op">,</span> <span class="tok-num">0</span><span class="tok-op">).</span><span class="tok-fn">value_or</span><span class="tok-op">(-</span><span class="tok-num">1</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+
+    <span class="tok-comment">// 2. std::variant + std::visit</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">variant</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">,</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span><span class="tok-op">&gt;</span> <span class="tok-var">dato</span> <span class="tok-op">=</span> <span class="tok-str">&quot;texto&quot;</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">visit</span><span class="tok-op">([](</span><span class="tok-kw-decl">const</span> <span class="tok-kw-decl">auto</span><span class="tok-op">&amp;</span> <span class="tok-var">v</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Variant contiene: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">v</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">},</span> <span class="tok-var">dato</span><span class="tok-op">);</span>
+
+    <span class="tok-comment">// 3. Structured bindings (C++17) con tuple/pair</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">auto</span> <span class="tok-op">[</span><span class="tok-var">minimo</span><span class="tok-op">,</span> <span class="tok-var">maximo</span><span class="tok-op">,</span> <span class="tok-var">estado</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-fn">stats</span><span class="tok-op">();</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">minimo</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;..&quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">maximo</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot; (&quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">estado</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;)\n&quot;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>No desreferencies <code>*opt</code> sin comprobar <code>opt.has_value()</code></strong> (o usa <code>.value_or(defecto)</code>): desreferenciar un <code>optional</code> vacío es UB.</li>
+  <li><strong>Prefiere un <code>struct</code> con nombres claros</strong> frente a <code>std::tuple</code> o <code>std::pair</code> en APIs públicas cuando haya más de dos campos o sus significados no sean obvios.</li>
+  <li><strong>Prefiere <code>std::variant</code> frente a <code>union</code> clásica:</strong> sabe en todo momento qué tipo está activo y gestiona destructores correctamente.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Cadenas%20%28string%20y%20string_view%29.html">Cadenas (string y String View)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Funciones/Declaraci%C3%B3n%2C%20par%C3%A1metros%20y%20sobrecarga.html">Declaración, Parámetros y Sobrecarga</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

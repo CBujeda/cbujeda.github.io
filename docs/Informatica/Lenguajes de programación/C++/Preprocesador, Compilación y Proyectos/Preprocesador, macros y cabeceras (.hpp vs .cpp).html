@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preprocesador, Macros y Cabeceras (.hpp Vs .cpp)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/">Preprocesador, Compilación y Proyectos</a> / <strong>Preprocesador, Macros y Cabeceras (.hpp Vs .cpp)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/Preprocesador%2C%20macros%20y%20cabeceras%20%28.hpp%20vs%20.cpp%29.html" aria-current="page">Preprocesador, Macros y Cabeceras (.hpp Vs .cpp)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/Namespaces%20y%20organizaci%C3%B3n%20modular.html">Namespaces y Organización Modular</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/Compilaci%C3%B3n%20con%20g%2B%2B%2C%20CMake%20y%20Sanitizers%20%28ASan-UBSan%29.html">Compilación con G++, CMake y Sanitizers (ASan UBSan)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Preprocesador, Macros y Cabeceras (.hpp Vs .cpp)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>El <strong>preprocesador</strong> transforma el texto del archivo fuente antes de compilar (<code>#include</code>, <code>#define</code>, <code>#ifndef</code>, <code>#if</code>). Separar el código en <strong>cabeceras (<code>.hpp</code>)</strong> con declaraciones e <strong>implementaciones (<code>.cpp</code>)</strong> con definiciones acelera la compilación y mantiene limpio el diseño modular.</p>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-comment">// matematica.hpp</span>
+<span class="tok-preproc">#ifndef</span> <span class="tok-macro">MATEMATICA_HPP</span>
+<span class="tok-preproc">#define</span> <span class="tok-macro">MATEMATICA_HPP</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">sumar</span><span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">a</span><span class="tok-op">,</span> <span class="tok-type-prim">int</span> <span class="tok-var">b</span><span class="tok-op">);</span>
+
+<span class="tok-preproc">#endif</span> <span class="tok-comment">// MATEMATICA_HPP</span>
+</code></pre>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-comment">// matematica.cpp</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&quot;matematica.hpp&quot;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">sumar</span><span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">a</span><span class="tok-op">,</span> <span class="tok-type-prim">int</span> <span class="tok-var">b</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-var">a</span> <span class="tok-op">+</span> <span class="tok-var">b</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-comment">// main.cpp</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&quot;matematica.hpp&quot;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-fn">sumar</span><span class="tok-op">(</span><span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">4</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<pre><code class="language-bash">g++ -std=c++20 -Wall -Wextra main.cpp matematica.cpp -o app
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Protege siempre las cabeceras</strong> con <code>#pragma once</code> o <em>include guards</em> (<code>#ifndef</code> / <code>#define</code> / <code>#endif</code>).</li>
+  <li><strong>Evita macros tipo función (<code>#define MAX(a,b) ...</code>):</strong> evalúan sus argumentos varias veces y no respetan tipos; usa <code>constexpr</code> o plantillas.</li>
+  <li><strong>Orden de <code>#include</code>:</strong> primero la cabecera propia <code>&quot;mi_clase.hpp&quot;</code> (comprueba que es autosuficiente), después cabeceras de librerías y por último la STL.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Tareas%20as%C3%ADncronas%20%28async%2C%20future%2C%20promise%29.html">Tareas Asíncronas (async, Future, Promise)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Preprocesador%2C%20Compilaci%C3%B3n%20y%20Proyectos/Namespaces%20y%20organizaci%C3%B3n%20modular.html">Namespaces y Organización Modular</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

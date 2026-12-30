@@ -1,0 +1,102 @@
+/* Semantic syntax-highlighting palette for static code blocks (.tok-*). /
+   Paleta semántica de resaltado de sintaxis para bloques de código estáticos (.tok-*). */
+
+:root {
+  --code-kw-ctrl: #9d0006;
+  --code-kw-decl: #0f5c6e;
+  --code-type-prim: #0b7285;
+  --code-type-class: #7b2d8e;
+  --code-ns: #5f4b8b;
+  --code-fn: #1d4ed8;
+  --code-member: #7c4a03;
+  --code-var: #1c1c1c;
+  --code-macro: #a61e4d;
+  --code-preproc: #c2410c;
+  --code-str: #256c3a;
+  --code-num: #b45309;
+  --code-lit: #9c36b5;
+  --code-comment: #6b675e;
+  --code-op: #4f4b43;
+}
+
+/* Control flow keywords / Palabras clave de control de flujo */
+.tok-kw-ctrl {
+  color: var(--code-kw-ctrl);
+  font-weight: bold;
+}
+
+/* Declaration keywords and modifiers / Palabras clave de declaración y modificadores */
+.tok-kw-decl {
+  color: var(--code-kw-decl);
+  font-weight: bold;
+}
+
+/* Primitive scalar types / Tipos escalares primitivos */
+.tok-type-prim {
+  color: var(--code-type-prim);
+}
+
+/* Classes, structs, STL containers, and template type parameters /
+   Clases, structs, contenedores STL y parámetros de tipo de plantilla */
+.tok-type-class {
+  color: var(--code-type-class);
+  font-weight: 600;
+}
+
+/* Namespaces before :: / Espacios de nombres antes de :: */
+.tok-ns {
+  color: var(--code-ns);
+}
+
+/* Functions and methods / Funciones y métodos */
+.tok-fn {
+  color: var(--code-fn);
+}
+
+/* Member variables and fields / Variables miembro y campos */
+.tok-member {
+  color: var(--code-member);
+}
+
+/* Local variables and parameters / Variables locales y parámetros */
+.tok-var {
+  color: var(--code-var);
+}
+
+/* Macros and ALL_CAPS constants / Macros y constantes en MAYÚSCULAS */
+.tok-macro {
+  color: var(--code-macro);
+}
+
+/* Preprocessor directives / Directivas de preprocesador */
+.tok-preproc {
+  color: var(--code-preproc);
+  font-weight: bold;
+}
+
+/* String, char, and #include header literals / Literales de cadena, carácter y cabeceras #include */
+.tok-str {
+  color: var(--code-str);
+}
+
+/* Numeric literals / Literales numéricos */
+.tok-num {
+  color: var(--code-num);
+}
+
+/* Boolean, null, and this literals / Literales booleanos, nulos y this */
+.tok-lit {
+  color: var(--code-lit);
+  font-weight: bold;
+}
+
+/* Line and block comments / Comentarios de línea y de bloque */
+.tok-comment {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+/* Operators and punctuation / Operadores y puntuación */
+.tok-op {
+  color: var(--code-op);
+}

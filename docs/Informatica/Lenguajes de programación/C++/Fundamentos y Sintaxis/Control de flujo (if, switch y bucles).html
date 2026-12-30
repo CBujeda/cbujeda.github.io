@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Flujo (if, Switch y Bucles)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/">Fundamentos y Sintaxis</a> / <strong>Control de Flujo (if, Switch y Bucles)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Estructura%20de%20un%20programa%20y%20main.html">Estructura de Un Programa y Main</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Variables%2C%20constantes%20y%20%C3%A1mbito%20%28const%2C%20constexpr%2C%20auto%29.html">Variables, Constantes y Ámbito (const, Constexpr, Auto)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Operadores%20y%20conversiones%20%28casts%29.html">Operadores y Conversiones (casts)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Control%20de%20flujo%20%28if%2C%20switch%20y%20bucles%29.html" aria-current="page">Control de Flujo (if, Switch y Bucles)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Control de Flujo (if, Switch y Bucles)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Las estructuras de control dirigen el flujo de ejecución del programa: condicionales (<code>if</code>/<code>else</code>, <code>switch</code>), bucles (<code>for</code>, <em>range-based <code>for</code></em>, <code>while</code>, <code>do-while</code>) y saltos controlados (<code>break</code>, <code>continue</code>).</p>
+<h2>Sintaxis básica</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-comment">// if con inicializador (C++17)</span>
+<span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-kw-decl">auto</span> <span class="tok-var">x</span> <span class="tok-op">=</span> <span class="tok-num">10</span><span class="tok-op">;</span> <span class="tok-var">x</span> <span class="tok-op">&gt;</span> <span class="tok-num">5</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-comment">// x solo existe en el if/else</span>
+<span class="tok-op">}</span>
+
+<span class="tok-comment">// Bucle range-based for (preferido para recorrer contenedores)</span>
+<span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-kw-decl">const</span> <span class="tok-kw-decl">auto</span><span class="tok-op">&amp;</span> <span class="tok-var">elem</span> <span class="tok-op">:</span> <span class="tok-var">contenedor</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-comment">// lee sin copiar</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;vector&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">vector</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;</span> <span class="tok-var">valores</span><span class="tok-op">{</span><span class="tok-num">3</span><span class="tok-op">,</span> <span class="tok-num">8</span><span class="tok-op">,</span> <span class="tok-op">-</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-num">12</span><span class="tok-op">,</span> <span class="tok-num">5</span><span class="tok-op">};</span>
+
+    <span class="tok-comment">// Range-based for con continue y break</span>
+    <span class="tok-type-prim">int</span> <span class="tok-var">sumaPositivos</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">v</span> <span class="tok-op">:</span> <span class="tok-var">valores</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">v</span> <span class="tok-op">&lt;</span> <span class="tok-num">0</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            <span class="tok-kw-ctrl">continue</span><span class="tok-op">;</span> <span class="tok-comment">// Salta negativos</span>
+        <span class="tok-op">}</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">v</span> <span class="tok-op">&gt;</span> <span class="tok-num">10</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            <span class="tok-kw-ctrl">break</span><span class="tok-op">;</span> <span class="tok-comment">// Detiene el recorrido al superar 10</span>
+        <span class="tok-op">}</span>
+        <span class="tok-var">sumaPositivos</span> <span class="tok-op">+=</span> <span class="tok-var">v</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Suma: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">sumaPositivos</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span> <span class="tok-comment">// 11</span>
+
+    <span class="tok-comment">// switch con [[fallthrough]] explícito cuando sea intencional</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">char</span> <span class="tok-var">opcion</span> <span class="tok-op">=</span> <span class="tok-str">&#39;b&#39;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">switch</span> <span class="tok-op">(</span><span class="tok-var">opcion</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw-ctrl">case</span> <span class="tok-str">&#39;a&#39;</span><span class="tok-op">:</span>
+        <span class="tok-kw-ctrl">case</span> <span class="tok-str">&#39;b&#39;</span><span class="tok-op">:</span>
+            <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Opción válida (a o b)\n&quot;</span><span class="tok-op">;</span>
+            <span class="tok-kw-ctrl">break</span><span class="tok-op">;</span>
+        <span class="tok-kw-ctrl">case</span> <span class="tok-str">&#39;c&#39;</span><span class="tok-op">:</span>
+            <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Opción c\n&quot;</span><span class="tok-op">;</span>
+            <span class="tok-kw-ctrl">break</span><span class="tok-op">;</span>
+        <span class="tok-kw-decl">default</span><span class="tok-op">:</span>
+            <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Desconocida\n&quot;</span><span class="tok-op">;</span>
+            <span class="tok-kw-ctrl">break</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Usa llaves <code>{}</code> siempre</strong> en <code>if</code>/<code>for</code>/<code>while</code>, aunque solo haya una línea: evita bugs silenciosos al añadir código después.</li>
+  <li><strong>No olvides <code>break</code> en cada <code>case</code></strong> de un <code>switch</code>; si la caída (<em>fallthrough</em>) es intencional, anótala con <code>[[fallthrough]];</code>.</li>
+  <li><strong>Prefiere <code>for (const auto&amp; x : v)</code></strong> frente a índices manuales cuando no necesites la posición <code>i</code>.</li>
+  <li><strong>Cuidado con modificar un contenedor</strong> (ej. <code>push_back</code>/<code>erase</code>) mientras lo recorres con <em>range-based <code>for</code></em>: puede invalidar iteradores.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Fundamentos%20y%20Sintaxis/Operadores%20y%20conversiones%20%28casts%29.html">Operadores y Conversiones (casts)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Tipos%20de%20Datos/Enteros%20y%20tama%C3%B1os%20fijos%20%28int%2C%20size_t%2C%20cstdint%29.html">Enteros y Tamaños Fijos (int, Size T, Cstdint)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

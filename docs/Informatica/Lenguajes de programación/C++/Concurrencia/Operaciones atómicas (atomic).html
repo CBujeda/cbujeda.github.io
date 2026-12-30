@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operaciones Atómicas (atomic)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/">Concurrencia</a> / <strong>Operaciones Atómicas (atomic)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Threads%20%28thread%20y%20jthread%29.html">Threads (thread y Jthread)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Mutex%2C%20locks%20y%20condition_variable.html">Mutex, Locks y Condition Variable</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Operaciones%20at%C3%B3micas%20%28atomic%29.html" aria-current="page">Operaciones Atómicas (atomic)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Tareas%20as%C3%ADncronas%20%28async%2C%20future%2C%20promise%29.html">Tareas Asíncronas (async, Future, Promise)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Operaciones Atómicas (atomic)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p><strong><code>std::atomic&lt;T&gt;</code></strong> (<code>&lt;atomic&gt;</code>) permite leer, escribir y actualizar variables simples (contadores, banderas de parada) entre varios hilos <strong>sin usar un mutex</strong>, evitando <em>data races</em> con soporte directo de instrucciones hardware atómicas.</p>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;atomic&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;thread&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;vector&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">atomic</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;</span> <span class="tok-var">contador</span><span class="tok-op">{</span><span class="tok-num">0</span><span class="tok-op">};</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">atomic</span><span class="tok-op">&lt;</span><span class="tok-type-prim">bool</span><span class="tok-op">&gt;</span> <span class="tok-var">parar</span><span class="tok-op">{</span><span class="tok-lit">false</span><span class="tok-op">};</span>
+
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">vector</span><span class="tok-op">&lt;</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">thread</span><span class="tok-op">&gt;</span> <span class="tok-var">hilos</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">i</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span> <span class="tok-var">i</span> <span class="tok-op">&lt;</span> <span class="tok-num">4</span><span class="tok-op">;</span> <span class="tok-op">++</span><span class="tok-var">i</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-var">hilos</span><span class="tok-op">.</span><span class="tok-fn">emplace_back</span><span class="tok-op">([&amp;</span><span class="tok-var">contador</span><span class="tok-op">]()</span> <span class="tok-op">{</span>
+            <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-type-prim">int</span> <span class="tok-var">k</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span> <span class="tok-var">k</span> <span class="tok-op">&lt;</span> <span class="tok-num">25000</span><span class="tok-op">;</span> <span class="tok-op">++</span><span class="tok-var">k</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+                <span class="tok-var">contador</span><span class="tok-op">.</span><span class="tok-fn">fetch_add</span><span class="tok-op">(</span><span class="tok-num">1</span><span class="tok-op">,</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">memory_order_relaxed</span><span class="tok-op">);</span>
+            <span class="tok-op">}</span>
+        <span class="tok-op">});</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">for</span> <span class="tok-op">(</span><span class="tok-kw-decl">auto</span><span class="tok-op">&amp;</span> <span class="tok-var">h</span> <span class="tok-op">:</span> <span class="tok-var">hilos</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-var">h</span><span class="tok-op">.</span><span class="tok-fn">join</span><span class="tok-op">();</span>
+    <span class="tok-op">}</span>
+    <span class="tok-var">parar</span><span class="tok-op">.</span><span class="tok-fn">store</span><span class="tok-op">(</span><span class="tok-lit">true</span><span class="tok-op">);</span>
+
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Total: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">contador</span><span class="tok-op">.</span><span class="tok-fn">load</span><span class="tok-op">()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;, parar=&quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">boolalpha</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">parar</span><span class="tok-op">.</span><span class="tok-fn">load</span><span class="tok-op">()</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Usa el orden de memoria por defecto (<code>seq_cst</code>)</strong> salvo que hayas medido un cuello de botella y comprendas bien <code>acquire</code>/<code>release</code>/<code>relaxed</code>.</li>
+  <li><strong>Dos operaciones atómicas seguidas no son atómicas juntas:</strong> si necesitas mantener un invariante entre varios campos o un contenedor (<code>std::vector</code>), usa <code>std::mutex</code>.</li>
+  <li><strong>No uses <code>volatile</code> para concurrencia:</strong> en C++ <code>volatile</code> no ofrece atomicidad ni sincronización entre hilos (solo sirve para registros hardware/MMIO).</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Mutex%2C%20locks%20y%20condition_variable.html">Mutex, Locks y Condition Variable</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Concurrencia/Tareas%20as%C3%ADncronas%20%28async%2C%20future%2C%20promise%29.html">Tareas Asíncronas (async, Future, Promise)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

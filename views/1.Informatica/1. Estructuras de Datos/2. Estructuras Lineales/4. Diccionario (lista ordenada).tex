@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\lstset{
+  language=C++,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{teal},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{black!20},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Diccionario (lista ordenada)\\Especificación, invariante de orden e implementación en C++}
+\author{Informática --- Estructuras de Datos}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Concepto de Diccionario (Mapa)}
+
+Un \textbf{diccionario} (también llamado \textbf{mapa} o \emph{array asociativo}) almacena una colección de pares \textbf{clave--valor} $(k, v)$ donde cada clave $k$ es \textbf{única} y permite recuperar, actualizar o eliminar el valor $v$ asociado.
+
+A diferencia de un \emph{conjunto} (\emph{set}), que únicamente responde si un elemento pertenece o no a la colección, el diccionario asocia información adicional a cada clave. Además, el TAD Diccionario define \emph{qué} operaciones están disponibles, independientemente de si por debajo se implementa con una lista ordenada, un array ordenado, un árbol equilibrado (AVL / rojo-negro) o una tabla hash.
+
+\section{Especificación del TAD \texttt{Diccionario<K, V>}}
+
+En esta variante ordenada se exige que el dominio de claves \texttt{K} disponga de una relación de \textbf{orden total estricto} ($<$), lo que permite comparar cualquier par de claves y recorrerlas en orden creciente.
+
+\subsection{Especificación operacional}
+
+\begin{itemize}
+  \item \textbf{Dominio:} funciones parciales finitas $d: K \rightharpoonup V$ (ninguna clave aparece repetida).
+  \item \textbf{Operaciones:}
+    \begin{itemize}
+      \item \texttt{Diccionario()} (constructora): crea el diccionario vacío ($n = 0$).
+      \item \texttt{insertar(k, v)} (modificadora): si $k$ no existe, añade el par $(k, v)$ y aumenta $n$ en $1$; si $k$ ya existe, sustituye su valor por $v$ manteniendo $n$ invariante.
+      \item \texttt{buscar(k)} (observadora): devuelve un puntero (o valor opcional) al valor asociado a $k$, o \texttt{nullptr} si $k$ no está presente.
+      \item \texttt{contiene(k)} (observadora): devuelve \texttt{true} si existe una entrada con clave $k$.
+      \item \texttt{eliminar(k)} (modificadora): si $k$ existe, borra su entrada, decrementa $n$ en $1$ y devuelve \texttt{true}; en otro caso devuelve \texttt{false}.
+      \item \texttt{estaVacio()} y \texttt{tamano()} (observadoras): consultan si $n = 0$ y devuelven $n$.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Especificación algebraica}
+
+Partiendo de \texttt{vacio()} e \texttt{insertar(d, k, v)}:
+
+\begin{align*}
+  \mathrm{contiene}(\mathrm{vacio}(), k) &= \mathrm{false} \\
+  \mathrm{contiene}(\mathrm{insertar}(d, k_1, v), k_2) &= \begin{cases} \mathrm{true} & \text{si } k_1 = k_2 \\ \mathrm{contiene}(d, k_2) & \text{si } k_1 \neq k_2 \end{cases} \\
+  \mathrm{buscar}(\mathrm{insertar}(d, k_1, v), k_2) &= \begin{cases} v & \text{si } k_1 = k_2 \\ \mathrm{buscar}(d, k_2) & \text{si } k_1 \neq k_2 \end{cases} \\
+  \mathrm{eliminar}(\mathrm{vacio}(), k) &= \mathrm{vacio}() \\
+  \mathrm{eliminar}(\mathrm{insertar}(d, k_1, v), k_2) &= \begin{cases} \mathrm{eliminar}(d, k_2) & \text{si } k_1 = k_2 \\ \mathrm{insertar}(\mathrm{eliminar}(d, k_2), k_1, v) & \text{si } k_1 \neq k_2 \end{cases}
+\end{align*}
+
+\section{Implementación mediante lista enlazada ordenada}
+
+Al materializar el diccionario con una lista simplemente enlazada cuyos nodos se mantienen siempre ordenados de forma estricta por clave, se impone el siguiente \textbf{invariante de representación}:
+\[
+  k_1 < k_2 < \dots < k_n.
+\]
+No hay claves duplicadas y cada operación modificadora preserva este orden.
+
+\subsection{Corte temprano (\emph{early exit})}
+
+Durante una búsqueda, inserción o borrado de la clave $k$, el recorrido avanza mientras \texttt{act != nullptr} y \texttt{act->clave < k}. En cuanto se encuentra un nodo con \texttt{act->clave > k}, se sabe con certeza que $k$ \textbf{no puede aparecer más adelante} y la búsqueda termina inmediatamente.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/diccionario_lista_ordenada.png}
+  \caption{Lista simplemente enlazada ordenada con invariante estricto y corte temprano al buscar la clave \texttt{30}.}
+\end{figure}
+
+\subsection{¿Por qué no admite búsqueda binaria en $O(\log n)$?}
+
+Aunque las claves estén ordenadas, una lista enlazada carece de acceso aleatorio en $O(1)$: alcanzar el punto medio de una sublista de tamaño $m$ requiere $O(m)$ pasos. Por tanto, incluso intentando dividir el rango a la mitad, el coste total sigue siendo lineal $O(n)$ (solo con constante mejor en búsquedas fallidas frente a una lista desordenada).
+
+\subsection{Inserción de clave nueva vs.\ actualización}
+
+Manteniendo dos punteros (\texttt{ant} y \texttt{act}) durante el recorrido:
+\begin{itemize}
+  \item Si \texttt{act != nullptr} y \texttt{act->clave == k}, se actualiza \texttt{act->valor} \emph{in situ} sin reservar ningún nodo nuevo.
+  \item En caso contrario, se crea el nodo y se enlaza entre \texttt{ant} y \texttt{act} (si \texttt{ant == nullptr}, se convierte en la nueva cabeza).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/diccionario_insercion.png}
+  \caption{Dos casos de \texttt{insertar}: inserción ordenada de clave nueva y actualización \emph{in situ} de clave existente.}
+\end{figure}
+
+\section{Comparativa con otras implementaciones del TAD Diccionario}
+
+\begin{center}
+\begin{tabular}{@{}p{3.9cm}p{2.3cm}p{2.3cm}p{2.3cm}p{3.8cm}@{}}
+  \toprule
+  \textbf{Estructura} & \textbf{Buscar} & \textbf{Insertar} & \textbf{Eliminar} & \textbf{Orden / Observación} \\
+  \midrule
+  Lista desordenada & $O(n)$ & $O(n)^*$ & $O(n)$ & $^*$Comprobar duplicados \\
+  \textbf{Lista ordenada} & $O(n)$ & $O(n)$ & $O(n)$ & Ordenada; corte temprano \\
+  Array ordenado & $O(\log n)$ & $O(n)$ & $O(n)$ & Búsqueda binaria; desplaza \\
+  Árbol AVL / RB & $O(\log n)$ & $O(\log n)$ & $O(\log n)$ & Ordenada (\texttt{std::map}) \\
+  Tabla hash & $O(1)$ med. & $O(1)$ med. & $O(1)$ med. & Sin orden (\texttt{unordered\_map}) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Implementación en C++}
+
+\subsection{Clase \texttt{DiccionarioListaOrdenada<K, V>} (\texttt{DiccionarioListaOrdenada.hpp})}
+
+\begin{lstlisting}[language=C++]
+#ifndef DICCIONARIO_LISTA_ORDENADA_HPP
+#define DICCIONARIO_LISTA_ORDENADA_HPP
+
+#include <cstddef>
+#include <utility>
+
+template <typename K, typename V>
+class DiccionarioListaOrdenada {
+public:
+    DiccionarioListaOrdenada() noexcept = default;
+    ~DiccionarioListaOrdenada() noexcept { limpiar(); }
+
+    DiccionarioListaOrdenada(const DiccionarioListaOrdenada& otro) {
+        if (otro.cabeza_ == nullptr) {
+            return;
+        }
+        cabeza_ = new Nodo(otro.cabeza_->clave, otro.cabeza_->valor, nullptr);
+        Nodo* dst = cabeza_;
+        for (Nodo* src = otro.cabeza_->sig; src != nullptr; src = src->sig) {
+            dst->sig = new Nodo(src->clave, src->valor, nullptr);
+            dst = dst->sig;
+        }
+        tam_ = otro.tam_;
+    }
+
+    DiccionarioListaOrdenada& operator=(const DiccionarioListaOrdenada& otro) {
+        if (this != &otro) {
+            DiccionarioListaOrdenada copia(otro);
+            intercambiar(copia);
+        }
+        return *this;
+    }
+
+    DiccionarioListaOrdenada(DiccionarioListaOrdenada&& otro) noexcept
+        : cabeza_(std::exchange(otro.cabeza_, nullptr)),
+          tam_(std::exchange(otro.tam_, 0)) {}
+
+    DiccionarioListaOrdenada& operator=(DiccionarioListaOrdenada&& otro) noexcept {
+        if (this != &otro) {
+            limpiar();
+            cabeza_ = std::exchange(otro.cabeza_, nullptr);
+            tam_ = std::exchange(otro.tam_, 0);
+        }
+        return *this;
+    }
+
+    // Inserta (clave, valor) manteniendo k1 < k2 < ... < kn.
+    // Devuelve true si se creo una entrada nueva, false si se actualizo.
+    bool insertar(const K& clave, V valor) {
+        Nodo* ant = nullptr;
+        Nodo* act = cabeza_;
+
+        while (act != nullptr && act->clave < clave) {
+            ant = act;
+            act = act->sig;
+        }
+
+        if (act != nullptr && !(clave < act->clave)) {
+            // La clave ya existe: actualizar valor in situ
+            act->valor = std::move(valor);
+            return false;
+        }
+
+        Nodo* nuevo = new Nodo(clave, std::move(valor), act);
+        if (ant == nullptr) {
+            cabeza_ = nuevo;
+        } else {
+            ant->sig = nuevo;
+        }
+        ++tam_;
+        return true;
+    }
+
+    // Busqueda con corte temprano: devuelve nullptr si no existe
+    V* buscar(const K& clave) noexcept {
+        Nodo* act = cabeza_;
+        while (act != nullptr && act->clave < clave) {
+            act = act->sig;
+        }
+        if (act != nullptr && !(clave < act->clave)) {
+            return &act->valor;
+        }
+        return nullptr;
+    }
+
+    const V* buscar(const K& clave) const noexcept {
+        const Nodo* act = cabeza_;
+        while (act != nullptr && act->clave < clave) {
+            act = act->sig;
+        }
+        if (act != nullptr && !(clave < act->clave)) {
+            return &act->valor;
+        }
+        return nullptr;
+    }
+
+    bool contiene(const K& clave) const noexcept {
+        return buscar(clave) != nullptr;
+    }
+
+    bool eliminar(const K& clave) noexcept {
+        Nodo* ant = nullptr;
+        Nodo* act = cabeza_;
+
+        while (act != nullptr && act->clave < clave) {
+            ant = act;
+            act = act->sig;
+        }
+
+        if (act == nullptr || (clave < act->clave)) {
+            return false; // No existe (corte temprano)
+        }
+
+        if (ant == nullptr) {
+            cabeza_ = act->sig;
+        } else {
+            ant->sig = act->sig;
+        }
+        delete act;
+        --tam_;
+        return true;
+    }
+
+    // Recorre las entradas en orden creciente de clave
+    template <typename Fn>
+    void paraCada(Fn&& fn) const {
+        for (const Nodo* p = cabeza_; p != nullptr; p = p->sig) {
+            fn(p->clave, p->valor);
+        }
+    }
+
+    bool estaVacio() const noexcept { return tam_ == 0; }
+    std::size_t tamano() const noexcept { return tam_; }
+
+    void limpiar() noexcept {
+        while (cabeza_ != nullptr) {
+            Nodo* borrar = cabeza_;
+            cabeza_ = cabeza_->sig;
+            delete borrar;
+        }
+        tam_ = 0;
+    }
+
+    void intercambiar(DiccionarioListaOrdenada& otro) noexcept {
+        std::swap(cabeza_, otro.cabeza_);
+        std::swap(tam_, otro.tam_);
+    }
+
+private:
+    struct Nodo {
+        K clave;
+        V valor;
+        Nodo* sig;
+        Nodo(K k, V v, Nodo* s)
+            : clave(std::move(k)), valor(std::move(v)), sig(s) {}
+    };
+
+    Nodo* cabeza_ = nullptr;
+    std::size_t tam_ = 0;
+};
+
+#endif // DICCIONARIO_LISTA_ORDENADA_HPP
+\end{lstlisting}
+
+\emph{Nota de diseño:} la igualdad se comprueba usando únicamente el operador \texttt{<} mediante \texttt{!(a < b) \&\& !(b < a)} (equivalencia estricta), igual que en los contenedores ordenados de la STL. Así el tipo \texttt{K} solo necesita implementar \texttt{operator<}.
+
+\subsection{Ejemplo de uso (\texttt{main.cpp})}
+
+\begin{lstlisting}[language=C++]
+#include "DiccionarioListaOrdenada.hpp"
+
+#include <iostream>
+#include <string>
+
+int main() {
+    DiccionarioListaOrdenada<int, std::string> alumnos;
+    alumnos.insertar(40, "Marta");
+    alumnos.insertar(10, "Ana");
+    alumnos.insertar(60, "Sol");
+    alumnos.insertar(25, "Luis");
+    alumnos.insertar(25, "Lucas"); // Actualiza in situ sin duplicar
+
+    if (const auto* nombre = alumnos.buscar(30)) {
+        std::cout << "30 -> " << *nombre << '\n';
+    } else {
+        std::cout << "30 no encontrado (corte temprano en 40)\n";
+    }
+
+    alumnos.eliminar(40);
+    alumnos.paraCada([](int clave, const std::string& valor) {
+        std::cout << clave << ": " << valor << '\n';
+    });
+    return 0;
+}
+\end{lstlisting}
+
+\section{¿Cuándo conviene y qué ofrece la STL?}
+
+La lista ordenada es muy útil desde el punto de vista didáctico y resulta aceptable únicamente cuando el número de elementos es pequeño ($n \lesssim 50$), se exige ordenación al recorrer y no se desea la complejidad de un árbol equilibrado. Para volúmenes mayores, la STL ofrece:
+\begin{itemize}
+  \item \textbf{\texttt{std::map<K, V>}} (\texttt{<map>}): árbol rojo-negro equilibrado que mantiene las claves ordenadas con costes garantizados $O(\log n)$.
+  \item \textbf{\texttt{std::unordered\_map<K, V>}} (\texttt{<unordered\_map>}): tabla hash con coste medio $O(1)$ cuando no se necesita recorrer las claves en orden.
+\end{itemize}
+
+\section{Resumen}
+
+\begin{itemize}
+  \item Un \textbf{diccionario} asocia claves únicas a valores; requiere comparar claves (y orden total estricto en su variante ordenada).
+  \item La \textbf{lista ordenada} mantiene el invariante $k_1 < k_2 < \dots < k_n$, permitiendo \textbf{corte temprano} en búsquedas y borrados, pero no búsqueda binaria $O(\log n)$.
+  \item Todas las operaciones de búsqueda, inserción y eliminación tienen complejidad $O(n)$ en el peor caso.
+  \item En producción se prefiere \texttt{std::map<K, V>} ($O(\log n)$ ordenado) o \texttt{std::unordered\_map<K, V>} ($O(1)$ medio sin orden).
+\end{itemize}
+
+\end{document}

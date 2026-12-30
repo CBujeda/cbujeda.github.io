@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobrecarga de Operadores</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/">Estructuras y Tipos Compuestos</a> / <strong>Sobrecarga de Operadores</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Structs%20y%20agregados.html">Structs y Agregados</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Enumeraciones%20y%20uniones%20%28enum%20class%2C%20union%29.html">Enumeraciones y Uniones (enum Class, Union)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Clases%2C%20constructores%20y%20encapsulaci%C3%B3n.html">Clases, Constructores y Encapsulación</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Herencia%20y%20polimorfismo%20%28virtual%2C%20override%29.html">Herencia y Polimorfismo (virtual, Override)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Sobrecarga%20de%20operadores.html" aria-current="page">Sobrecarga de Operadores</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Sobrecarga de Operadores</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>La <strong>sobrecarga de operadores</strong> permite que tipos definidos por el usuario se usen con sintaxis natural (<code>a + b</code>, <code>a == b</code>, <code>a &lt; b</code>, <code>std::cout &lt;&lt; a</code>). En C++20, el operador <em>spaceship</em> (<code>operator&lt;=&gt;</code>) genera automáticamente <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>.</p>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;compare&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+
+<span class="tok-kw-decl">struct</span> <span class="tok-type-class">Vec2</span> <span class="tok-op">{</span>
+    <span class="tok-type-prim">double</span> <span class="tok-var">x</span> <span class="tok-op">=</span> <span class="tok-num">0.0</span><span class="tok-op">;</span>
+    <span class="tok-type-prim">double</span> <span class="tok-var">y</span> <span class="tok-op">=</span> <span class="tok-num">0.0</span><span class="tok-op">;</span>
+
+    <span class="tok-comment">// Operadores == y != generados automáticamente (C++20)</span>
+    <span class="tok-type-prim">bool</span> <span class="tok-kw-decl">operator</span><span class="tok-op">==(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">Vec2</span><span class="tok-op">&amp;)</span> <span class="tok-kw-decl">const</span> <span class="tok-op">=</span> <span class="tok-kw-decl">default</span><span class="tok-op">;</span>
+    <span class="tok-kw-decl">auto</span> <span class="tok-kw-decl">operator</span><span class="tok-op">&lt;=&gt;(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">Vec2</span><span class="tok-op">&amp;)</span> <span class="tok-kw-decl">const</span> <span class="tok-op">=</span> <span class="tok-kw-decl">default</span><span class="tok-op">;</span>
+
+    <span class="tok-type-class">Vec2</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">+=(</span><span class="tok-kw-decl">const</span> <span class="tok-type-class">Vec2</span><span class="tok-op">&amp;</span> <span class="tok-var">otro</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+        <span class="tok-var">x</span> <span class="tok-op">+=</span> <span class="tok-var">otro</span><span class="tok-op">.</span><span class="tok-member">x</span><span class="tok-op">;</span>
+        <span class="tok-var">y</span> <span class="tok-op">+=</span> <span class="tok-var">otro</span><span class="tok-op">.</span><span class="tok-member">y</span><span class="tok-op">;</span>
+        <span class="tok-kw-ctrl">return</span> <span class="tok-op">*</span><span class="tok-lit">this</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw-decl">friend</span> <span class="tok-type-class">Vec2</span> <span class="tok-kw-decl">operator</span><span class="tok-op">+(</span><span class="tok-type-class">Vec2</span> <span class="tok-var">lhs</span><span class="tok-op">,</span> <span class="tok-kw-decl">const</span> <span class="tok-type-class">Vec2</span><span class="tok-op">&amp;</span> <span class="tok-var">rhs</span><span class="tok-op">)</span> <span class="tok-kw-decl">noexcept</span> <span class="tok-op">{</span>
+        <span class="tok-var">lhs</span> <span class="tok-op">+=</span> <span class="tok-var">rhs</span><span class="tok-op">;</span>
+        <span class="tok-kw-ctrl">return</span> <span class="tok-var">lhs</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+
+    <span class="tok-kw-decl">friend</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">ostream</span><span class="tok-op">&amp;</span> <span class="tok-kw-decl">operator</span><span class="tok-op">&lt;&lt;(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">ostream</span><span class="tok-op">&amp;</span> <span class="tok-var">os</span><span class="tok-op">,</span> <span class="tok-kw-decl">const</span> <span class="tok-type-class">Vec2</span><span class="tok-op">&amp;</span> <span class="tok-var">v</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw-ctrl">return</span> <span class="tok-var">os</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;(&#39;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">v</span><span class="tok-op">.</span><span class="tok-member">x</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;, &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">v</span><span class="tok-op">.</span><span class="tok-member">y</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;)&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+<span class="tok-op">};</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-class">Vec2</span> <span class="tok-var">a</span><span class="tok-op">{</span><span class="tok-num">1.0</span><span class="tok-op">,</span> <span class="tok-num">2.0</span><span class="tok-op">};</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-class">Vec2</span> <span class="tok-var">b</span><span class="tok-op">{</span><span class="tok-num">3.0</span><span class="tok-op">,</span> <span class="tok-num">4.0</span><span class="tok-op">};</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;a + b = &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">(</span><span class="tok-var">a</span> <span class="tok-op">+</span> <span class="tok-var">b</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">boolalpha</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;a &lt; b? &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">(</span><span class="tok-var">a</span> <span class="tok-op">&lt;</span> <span class="tok-var">b</span><span class="tok-op">)</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>No sobrecargues operadores con significados sorprendentes</strong> (ej. <code>+</code> que borre elementos): la sintaxis debe ser intuitiva.</li>
+  <li><strong>Implementa <code>operator+</code> en términos de <code>operator+=</code></strong> como función <em>friend</em>/no miembro para mantener simetría en conversiones.</li>
+  <li><strong>No sobrecargues <code>&amp;&amp;</code>, <code>||</code> ni <code>,</code>:</strong> pierden el cortocircuito y el orden garantizado de evaluación.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Estructuras%20y%20Tipos%20Compuestos/Herencia%20y%20polimorfismo%20%28virtual%2C%20override%29.html">Herencia y Polimorfismo (virtual, Override)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Plantillas%20y%20Programaci%C3%B3n%20Gen%C3%A9rica/Plantillas%20de%20funci%C3%B3n%20y%20clase.html">Plantillas de Función y Clase</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

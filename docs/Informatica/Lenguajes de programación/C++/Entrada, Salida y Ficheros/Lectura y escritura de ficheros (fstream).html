@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lectura y Escritura de Ficheros (fstream)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/">Entrada, Salida y Ficheros</a> / <strong>Lectura y Escritura de Ficheros (fstream)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/Consola%20y%20formateo%20%28iostream%2C%20iomanip%2C%20format%29.html">Consola y Formateo (iostream, Iomanip, Format)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/Lectura%20y%20escritura%20de%20ficheros%20%28fstream%29.html" aria-current="page">Lectura y Escritura de Ficheros (fstream)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/Streams%20en%20memoria%20%28stringstream%29.html">Streams en Memoria (stringstream)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Lectura y Escritura de Ficheros (fstream)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>La cabecera <code>&lt;fstream&gt;</code> ofrece <code>std::ifstream</code> (lectura), <code>std::ofstream</code> (escritura) y <code>std::fstream</code> (lectura/escritura). Todos aplican <strong>RAII</strong>, cerrando el fichero automáticamente al destruirse.</p>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;fstream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string&gt;</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span> <span class="tok-var">ruta</span> <span class="tok-op">=</span> <span class="tok-str">&quot;ejemplo.txt&quot;</span><span class="tok-op">;</span>
+
+    <span class="tok-comment">// Escritura (texto)</span>
+    <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">ofstream</span> <span class="tok-fn">out</span><span class="tok-op">(</span><span class="tok-var">ruta</span><span class="tok-op">);</span>
+        <span class="tok-kw-ctrl">if</span> <span class="tok-op">(!</span><span class="tok-var">out</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+            <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cerr</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;No se pudo abrir para escritura\n&quot;</span><span class="tok-op">;</span>
+            <span class="tok-kw-ctrl">return</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+        <span class="tok-op">}</span>
+        <span class="tok-var">out</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Linea 1\nLinea 2\n&quot;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span> <span class="tok-comment">// Se cierra automáticamente aquí</span>
+
+    <span class="tok-comment">// Lectura línea a línea</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">ifstream</span> <span class="tok-fn">in</span><span class="tok-op">(</span><span class="tok-var">ruta</span><span class="tok-op">);</span>
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(!</span><span class="tok-var">in</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cerr</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;No se pudo abrir para lectura\n&quot;</span><span class="tok-op">;</span>
+        <span class="tok-kw-ctrl">return</span> <span class="tok-num">1</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string</span> <span class="tok-var">linea</span><span class="tok-op">;</span>
+    <span class="tok-kw-ctrl">while</span> <span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">getline</span><span class="tok-op">(</span><span class="tok-var">in</span><span class="tok-op">,</span> <span class="tok-var">linea</span><span class="tok-op">))</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;&gt; &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-var">linea</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>Comprueba siempre <code>if (!in)</code> / <code>if (!out)</code></strong> después de abrir un fichero.</li>
+  <li><strong>Para datos binarios</strong> (imágenes, structs serializados), añade <code>std::ios::binary</code> al abrir el stream.</li>
+  <li><strong>Nunca uses <code>while (!in.eof())</code>:</strong> genera una iteración extra con datos repetidos; usa siempre <code>while (std::getline(in, linea))</code> o <code>while (in &gt;&gt; x)</code>.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/Consola%20y%20formateo%20%28iostream%2C%20iomanip%2C%20format%29.html">Consola y Formateo (iostream, Iomanip, Format)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Entrada%2C%20Salida%20y%20Ficheros/Streams%20en%20memoria%20%28stringstream%29.html">Streams en Memoria (stringstream)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

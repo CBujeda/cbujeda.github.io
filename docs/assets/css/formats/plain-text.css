@@ -1,0 +1,10 @@
+/* Styles for plain text (.txt) documents. /
+   Estilos para documentos de texto plano (.txt). */
+
+pre.plain-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 1rem;
+  border: 2px solid var(--fg);
+  background-color: var(--surface);
+}

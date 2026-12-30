@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Errores sin Excepciones (optional, Error Code, Assert)</title>
+  <!-- KaTeX para renderizado matemático LaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
+  <!-- Hoja de estilos desde /assets -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="site-banner">
+      <a class="site-mark" href="/" aria-label="Volver al inicio">CB</a>
+      <div class="site-heading">
+        <p class="site-kicker">ARCHIVO PERSONAL <span aria-hidden="true">/</span> WIKIB</p>
+        <p class="site-title">CBUJEDA / ARCHIVO DIGITAL</p>
+      </div>
+      <span class="site-status"><span class="site-status-light" aria-hidden="true"></span> <a href="https://cbujeda.com/">Main Web</a></span>
+    </div>
+    <nav aria-label="Hilos de Ariadna">
+      <a href="/">Inicio</a> / <a href="/Informatica/">Informatica</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/">Lenguajes de Programación</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/">C++</a> / <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/">Manejo de Errores</a> / <strong>Errores sin Excepciones (optional, Error Code, Assert)</strong>
+    </nav>
+  </header>
+
+  <aside>
+    <h2><a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/">Directorio</a></h2>
+    <nav aria-label="Archivos del directorio">
+      <ul>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/Excepciones%20%28try%2C%20catch%2C%20throw%29.html">Excepciones (try, Catch, Throw)</a>
+        </li>
+        <li>
+          <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/Errores%20sin%20excepciones%20%28optional%2C%20error_code%2C%20assert%29.html" aria-current="page">Errores sin Excepciones (optional, Error Code, Assert)</a>
+        </li>
+
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Errores sin Excepciones (optional, Error Code, Assert)</h1>
+
+<h2>Qué es y para qué sirve</h2>
+<p>Cuando un fallo es <strong>frecuente y esperado</strong> (por ejemplo, una clave ausente, un entero mal formateado o un fichero que no existe) o trabajas con <code>-fno-exceptions</code>, conviene devolver explícitamente el estado en el tipo de retorno (<code>std::optional</code>, <code>std::error_code</code>) y reservar <code>assert</code> para errores de programación internos.</p>
+<h2>Comparativa de estrategias</h2>
+<table>
+<thead>
+<tr><th style="text-align: left">Estrategia</th><th style="text-align: left">Cuándo usarla</th></tr>
+</thead>
+<tbody>
+<tr><td style="text-align: left">Excepciones (<code>throw</code>)</td><td style="text-align: left">Invariantes rotos en constructores, errores poco frecuentes que deben propagarse lejos</td></tr>
+<tr><td style="text-align: left"><code>std::optional&lt;T&gt;</code></td><td style="text-align: left">Una consulta puede no devolver resultado (y no hace falta detallar el motivo)</td></tr>
+<tr><td style="text-align: left"><code>std::error_code</code> / <code>struct Resultado</code></td><td style="text-align: left">Se necesita el motivo exacto del fallo sin overhead de excepciones</td></tr>
+<tr><td style="text-align: left"><code>assert(cond)</code> (<code>&lt;cassert&gt;</code>)</td><td style="text-align: left">Comprobar invariantes internos solo en Debug (se desactiva con <code>-DNDEBUG</code>)</td></tr>
+</tbody>
+</table>
+<h2>Ejemplo práctico</h2>
+<pre><code class="language-cpp code-lang-cpp"><span class="tok-preproc">#include</span> <span class="tok-str">&lt;cassert&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;charconv&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;iostream&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;optional&gt;</span>
+<span class="tok-preproc">#include</span> <span class="tok-str">&lt;string_view&gt;</span>
+
+<span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">optional</span><span class="tok-op">&lt;</span><span class="tok-type-prim">int</span><span class="tok-op">&gt;</span> <span class="tok-fn">leerEntero</span><span class="tok-op">(</span><span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-type-class">string_view</span> <span class="tok-var">texto</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+    <span class="tok-type-prim">int</span> <span class="tok-var">valor</span> <span class="tok-op">=</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">char</span><span class="tok-op">*</span> <span class="tok-var">inicio</span> <span class="tok-op">=</span> <span class="tok-var">texto</span><span class="tok-op">.</span><span class="tok-fn">data</span><span class="tok-op">();</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-type-prim">char</span><span class="tok-op">*</span> <span class="tok-var">fin</span> <span class="tok-op">=</span> <span class="tok-var">inicio</span> <span class="tok-op">+</span> <span class="tok-var">texto</span><span class="tok-op">.</span><span class="tok-fn">size</span><span class="tok-op">();</span>
+    <span class="tok-kw-decl">const</span> <span class="tok-kw-decl">auto</span> <span class="tok-op">[</span><span class="tok-var">ptr</span><span class="tok-op">,</span> <span class="tok-var">ec</span><span class="tok-op">]</span> <span class="tok-op">=</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-fn">from_chars</span><span class="tok-op">(</span><span class="tok-var">inicio</span><span class="tok-op">,</span> <span class="tok-var">fin</span><span class="tok-op">,</span> <span class="tok-var">valor</span><span class="tok-op">);</span>
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-var">ec</span> <span class="tok-op">!=</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">errc</span><span class="tok-op">{}</span> <span class="tok-op">||</span> <span class="tok-var">ptr</span> <span class="tok-op">!=</span> <span class="tok-var">fin</span><span class="tok-op">)</span> <span class="tok-op">{</span>
+        <span class="tok-kw-ctrl">return</span> <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">nullopt</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-var">valor</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+
+<span class="tok-type-prim">int</span> <span class="tok-fn">main</span><span class="tok-op">()</span> <span class="tok-op">{</span>
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(</span><span class="tok-kw-decl">auto</span> <span class="tok-var">n</span> <span class="tok-op">=</span> <span class="tok-fn">leerEntero</span><span class="tok-op">(</span><span class="tok-str">&quot;1234&quot;</span><span class="tok-op">))</span> <span class="tok-op">{</span>
+        <span class="tok-fn">assert</span><span class="tok-op">(*</span><span class="tok-var">n</span> <span class="tok-op">==</span> <span class="tok-num">1234</span><span class="tok-op">);</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Leido: &quot;</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-op">*</span><span class="tok-var">n</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&#39;\n&#39;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">if</span> <span class="tok-op">(!</span><span class="tok-fn">leerEntero</span><span class="tok-op">(</span><span class="tok-str">&quot;12abc&quot;</span><span class="tok-op">).</span><span class="tok-fn">has_value</span><span class="tok-op">())</span> <span class="tok-op">{</span>
+        <span class="tok-ns">std</span><span class="tok-op">::</span><span class="tok-var">cout</span> <span class="tok-op">&lt;&lt;</span> <span class="tok-str">&quot;Entrada invalida rechazada limpiamente\n&quot;</span><span class="tok-op">;</span>
+    <span class="tok-op">}</span>
+    <span class="tok-kw-ctrl">return</span> <span class="tok-num">0</span><span class="tok-op">;</span>
+<span class="tok-op">}</span>
+</code></pre>
+<h2>Errores frecuentes y buenas prácticas</h2>
+<ul>
+  <li><strong>No pongas efectos secundarios dentro de <code>assert(...)</code>:</strong> en compilaciones Release (<code>-DNDEBUG</code>) la expresión entera desaparece.</li>
+  <li><strong>No uses valores mágicos (<code>-1</code>, <code>0</code>) para indicar errores</strong> cuando <code>std::optional&lt;T&gt;</code> deja explícita la ausencia en el sistema de tipos.</li>
+</ul>
+
+
+    <footer>
+      <nav aria-label="Navegación secuencial">
+        <span>&larr; Anterior: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Manejo%20de%20Errores/Excepciones%20%28try%2C%20catch%2C%20throw%29.html">Excepciones (try, Catch, Throw)</a></span>
+        <span>Siguiente: <a href="/Informatica/Lenguajes%20de%20programaci%C3%B3n/C%2B%2B/Biblioteca%20Est%C3%A1ndar%20%28STL%29/Contenedores%20secuenciales%20%28array%2C%20vector%2C%20deque%2C%20list%29.html">Contenedores Secuenciales (array, Vector, Deque, List)</a> &rarr;</span>
+      </nav>
+    </footer>
+
+  </main>
+  <script src="/assets/js/course.js" defer></script>
+</body>
+</html>

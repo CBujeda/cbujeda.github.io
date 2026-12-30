@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"
-    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}, {left: '\\begin{equation}', right: '\\end{equation}', display: true}, {left: '\\begin{equation*}', right: '\\end{equation*}', display: true}, {left: '\\begin{align}', right: '\\end{align}', display: true}, {left: '\\begin{align*}', right: '\\end{align*}', display: true}, {left: '\\begin{gather}', right: '\\end{gather}', display: true}, {left: '\\begin{gather*}', right: '\\end{gather*}', display: true}]});"></script>
   <!-- Hoja de estilos desde /assets -->
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
@@ -32,10 +32,13 @@
     <nav aria-label="Archivos del directorio">
       <ul>
         <li>
+          <a href="/Informatica/">Informatica</a>
+        </li>
+        <li>
           <a href="/Idiomas/">Idiomas</a>
         </li>
         <li>
-          <a href="/Informatica/">Informatica</a>
+          <a href="/Otros/">Otros</a>
         </li>
 
       </ul>
@@ -67,10 +70,13 @@
   </div>
   <ul class="mainPageFormatLink">
   <li>
+    <a href="/Informatica/"><span>Informatica</span></a>
+  </li>
+  <li>
     <a href="/Idiomas/"><span>Idiomas</span></a>
   </li>
   <li>
-    <a href="/Informatica/"><span>Informatica</span></a>
+    <a href="/Otros/"><span>Otros</span></a>
   </li>
 </ul>
 

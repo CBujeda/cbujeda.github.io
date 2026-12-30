@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,shorthands=off]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\lstset{
+  language=C++,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray}\itshape,
+  stringstyle=\color{teal},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{black!20},
+  breaklines=true,
+  showstringspaces=false,
+  tabsize=4
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\title{Tipos Abstractos de Datos (TAD)\\Concepto, especificación e implementación en C++}
+\author{Informática --- Estructuras de Datos}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Concepto de Tipo Abstracto de Datos}
+
+Un \textbf{Tipo Abstracto de Datos (TAD)} es un modelo matemático compuesto por un \textbf{dominio de valores} y un conjunto de \textbf{operaciones} definidas sobre esos valores, junto con las reglas que describen su comportamiento.
+
+Su característica esencial es la \textbf{abstracción de datos}: quien utiliza el TAD únicamente conoce \emph{qué} operaciones existen y \emph{qué} hacen (\textbf{interfaz}), sin depender de \emph{cómo} se almacenan los datos ni de \emph{cómo} se programan los algoritmos internamente (\textbf{implementación}).
+
+En otras palabras:
+\begin{itemize}
+  \item El \textbf{TAD} define el contrato público (vista lógica o conceptual).
+  \item La \textbf{estructura de datos} es la representación concreta en memoria que materializa ese TAD (vista física).
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}p{4.5cm}p{5.5cm}p{5.5cm}@{}}
+  \toprule
+  \textbf{Aspecto} & \textbf{TAD} & \textbf{Estructura de datos} \\
+  \midrule
+  Pregunta que responde & ¿Qué operaciones ofrece y cómo se comportan? & ¿Cómo se organizan y manipulan los datos en memoria? \\
+  Nivel & Abstracto (conceptual) & Concreto (implementación) \\
+  Dependencia del lenguaje & Independiente & Dependiente (punteros, \texttt{std::vector}, arrays, etc.) \\
+  Ejemplo & Diccionario (insertar, buscar, borrar) & Lista enlazada ordenada, tabla hash o árbol AVL \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Esta separación permite sustituir una implementación por otra más eficiente (por ejemplo, cambiar una lista por una tabla hash) \textbf{sin modificar el código cliente} que usa el TAD.
+
+\section{Especificación de un TAD}
+
+Especificar un TAD consiste en describir de forma precisa e inequívoca qué valores admite y qué efecto produce cada operación. Existen dos partes principales en una especificación:
+
+\begin{enumerate}
+  \item \textbf{Signatura (sintaxis):} nombre del tipo, dominios auxiliares y cabecera de cada operación (tipos de entrada y salida).
+  \item \textbf{Semántica (comportamiento):} significado exacto de cada operación, ya sea de forma \emph{operacional} o \emph{algebraica}.
+\end{enumerate}
+
+\subsection{Clasificación de las operaciones}
+
+\begin{itemize}
+  \item \textbf{Constructoras (o generadoras):} crean nuevos valores del TAD (por ejemplo, crear un racional a partir de numerador y denominador).
+  \item \textbf{Modificadoras:} alteran el estado de un valor existente del TAD.
+  \item \textbf{Observadoras (o consultoras):} devuelven información sobre un valor del TAD sin modificarlo.
+\end{itemize}
+
+\subsection{Especificación operacional}
+
+Define cada operación mediante su contrato lógico:
+
+\begin{itemize}
+  \item \textbf{Precondición (\texttt{Pre}):} condición que debe cumplirse \emph{antes} de invocar la operación para que su resultado esté garantizado.
+  \item \textbf{Postcondición (\texttt{Post}):} estado o valor que la operación garantiza \emph{después} de ejecutarse si se cumplió la precondición.
+  \item \textbf{Invariante de representación:} propiedad que debe mantenerse cierta para \emph{todo} objeto válido del TAD en todo momento (tras su construcción y después de cada operación modificadora).
+\end{itemize}
+
+\subsection{Especificación algebraica}
+
+En lugar de describir el estado interno, relaciona unas operaciones con otras mediante \textbf{ecuaciones o axiomas}. Por ejemplo, para un TAD \texttt{Racional} con operaciones \texttt{crear(n, d)}, \texttt{num(r)}, \texttt{den(r)} y \texttt{sumar(r1, r2)}:
+
+\begin{align*}
+  \mathrm{num}(\mathrm{crear}(n, d)) &= n \quad (d \neq 0) \\
+  \mathrm{den}(\mathrm{crear}(n, d)) &= d \quad (d \neq 0) \\
+  \mathrm{sumar}(\mathrm{crear}(n_1, d_1), \mathrm{crear}(n_2, d_2)) &= \mathrm{crear}(n_1 d_2 + n_2 d_1,\; d_1 d_2) \quad (d_1, d_2 \neq 0)
+\end{align*}
+
+Este enfoque es completamente independiente del lenguaje de programación y de la memoria.
+
+\subsection{Ejemplo completo de especificación: TAD \texttt{Racional}}
+
+Un número racional $q \in \mathbb{Q}$ se representa conceptualmente como una fracción $\frac{n}{d}$ con $n, d \in \mathbb{Z}$ y $d \neq 0$.
+
+\begin{itemize}
+  \item \textbf{Dominio:} $\mathbb{Q} = \{ n/d \mid n, d \in \mathbb{Z},\; d \neq 0 \}$.
+  \item \textbf{Invariante (en forma canónica):}
+    \begin{enumerate}
+      \item $d > 0$ (el signo siempre se guarda en el numerador).
+      \item $\gcd(|n|, d) = 1$ (la fracción está irreducible).
+    \end{enumerate}
+  \item \textbf{Operaciones:}
+    \begin{itemize}
+      \item \texttt{Racional(n, d)} (constructora):\\
+        \texttt{Pre:} $d \neq 0$.\\
+        \texttt{Post:} crea el racional irreducible equivalente a $n/d$ con denominador positivo.
+      \item \texttt{numerador()} (observadora):\\
+        \texttt{Pre:} cierto.\\
+        \texttt{Post:} devuelve el numerador $n$ de la fracción irreducible.
+      \item \texttt{denominador()} (observadora):\\
+        \texttt{Pre:} cierto.\\
+        \texttt{Post:} devuelve el denominador $d > 0$ de la fracción irreducible.
+      \item \texttt{sumar(otro)} (observadora/constructora):\\
+        \texttt{Pre:} cierto.\\
+        \texttt{Post:} devuelve un nuevo \texttt{Racional} igual a $\text{this} + \text{otro}$, ya simplificado.
+      \item \texttt{simplificar()} (privada/auxiliar):\\
+        \texttt{Pre:} $d \neq 0$.\\
+        \texttt{Post:} restablece el invariante ($d > 0$ y $\gcd(|n|, d) = 1$).
+    \end{itemize}
+\end{itemize}
+
+\section{Implementación en C++}
+
+En C++, un TAD se implementa habitualmente mediante una \textbf{clase} (\texttt{class}), separando:
+
+\begin{itemize}
+  \item La \textbf{interfaz} en un archivo de cabecera (\texttt{.hpp}).
+  \item La \textbf{implementación} en un archivo fuente (\texttt{.cpp}).
+\end{itemize}
+
+La palabra clave \texttt{private} oculta los atributos internos (garantizando la encapsulación), mientras que \texttt{public} expone únicamente las operaciones del contrato. Además, las operaciones observadoras deben marcarse como \texttt{const} para indicar que no modifican el objeto.
+
+\subsection{Interfaz (\texttt{Racional.hpp})}
+
+\begin{lstlisting}[language=C++]
+#ifndef RACIONAL_HPP
+#define RACIONAL_HPP
+
+class Racional {
+public:
+    // Constructora: precondicion d != 0 (lanza std::invalid_argument si d == 0)
+    explicit Racional(int num = 0, int den = 1);
+
+    // Observadoras (no modifican el estado del objeto)
+    int numerador() const noexcept;
+    int denominador() const noexcept;
+    double aDecimal() const noexcept;
+
+    // Operaciones aritmeticas (devuelven un nuevo Racional simplificado)
+    Racional sumar(const Racional& otro) const;
+    bool igualA(const Racional& otro) const noexcept;
+
+private:
+    // Representacion interna oculta al cliente
+    int num_;
+    int den_;
+
+    // Mantiene el invariante: den_ > 0 y gcd(|num_|, den_) == 1
+    void normalizar();
+};
+
+#endif // RACIONAL_HPP
+\end{lstlisting}
+
+\subsection{Implementación (\texttt{Racional.cpp})}
+
+\begin{lstlisting}[language=C++]
+#include "Racional.hpp"
+
+#include <numeric>   // std::gcd (C++17)
+#include <stdexcept> // std::invalid_argument
+
+Racional::Racional(int num, int den) : num_(num), den_(den) {
+    if (den_ == 0) {
+        throw std::invalid_argument("El denominador no puede ser cero");
+    }
+    normalizar();
+}
+
+int Racional::numerador() const noexcept {
+    return num_;
+}
+
+int Racional::denominador() const noexcept {
+    return den_;
+}
+
+double Racional::aDecimal() const noexcept {
+    return static_cast<double>(num_) / static_cast<double>(den_);
+}
+
+Racional Racional::sumar(const Racional& otro) const {
+    const int n = num_ * otro.den_ + otro.num_ * den_;
+    const int d = den_ * otro.den_;
+    return Racional(n, d); // El constructor ya normaliza el resultado
+}
+
+bool Racional::igualA(const Racional& otro) const noexcept {
+    // Gracias al invariante de forma canonica, la comparacion es directa
+    return num_ == otro.num_ && den_ == otro.den_;
+}
+
+void Racional::normalizar() {
+    if (den_ < 0) {
+        num_ = -num_;
+        den_ = -den_;
+    }
+    const int g = std::gcd(num_, den_); // Siempre >= 1 cuando den_ > 0
+    num_ /= g;
+    den_ /= g;
+}
+\end{lstlisting}
+
+\subsection{Uso desde el programa cliente (\texttt{main.cpp})}
+
+El código cliente solo incluye la cabecera \texttt{Racional.hpp} y utiliza la interfaz pública, sin acceder ni depender de \texttt{num\_} o \texttt{den\_}:
+
+\begin{lstlisting}[language=C++]
+#include "Racional.hpp"
+#include <iostream>
+
+int main() {
+    const Racional a(2, 4);   // Internamente se almacena como 1/2
+    const Racional b(1, -6);  // Internamente se almacena como -1/6
+    const Racional c = a.sumar(b); // Resultado: 1/3
+
+    std::cout << c.numerador() << "/" << c.denominador()
+              << " = " << c.aDecimal() << '\n';
+    return 0;
+}
+\end{lstlisting}
+
+\section{Buenas prácticas de diseño de TAD en C++}
+
+\begin{center}
+\begin{tabular}{@{}p{4.2cm}p{10.8cm}@{}}
+  \toprule
+  \textbf{Principio} & \textbf{Aplicación práctica en C++} \\
+  \midrule
+  Ocultación de información & Declarar todos los atributos en \texttt{private} y exponer solo las operaciones necesarias en \texttt{public}. \\
+  Respeto del invariante & Validar precondiciones en los constructores y mantener el invariante en cada método modificador. \\
+  Uso de \texttt{const} & Marcar como \texttt{const} todas las operaciones observadoras y pasar objetos grandes por referencia constante (\texttt{const T\&}). \\
+  Gestión de errores & Comprobar precondiciones críticas y lanzar excepciones estándar (ej.\ \texttt{std::invalid\_argument}, \texttt{std::out\_of\_range}) o usar \texttt{assert} en invariantes internos. \\
+  Independencia de uso & Evitar exponer punteros o referencias mutables a atributos internos que permitan al cliente romper el invariante. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Resumen}
+
+\begin{itemize}
+  \item Un \textbf{TAD} separa el \emph{qué} (interfaz y comportamiento) del \emph{cómo} (estructura de datos e implementación).
+  \item Su \textbf{especificación} establece las operaciones (constructoras, modificadoras, observadoras), las pre/postcondiciones y el invariante de representación.
+  \item En \textbf{C++}, se implementa mediante una \texttt{class} dividida en \texttt{.hpp} (interfaz) y \texttt{.cpp} (implementación), protegiendo los datos con \texttt{private} y garantizando el contrato mediante \texttt{const} y validaciones.
+\end{itemize}
+
+\end{document}
